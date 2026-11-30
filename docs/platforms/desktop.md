@@ -312,7 +312,7 @@ Each step is one round trip through the tunnel, so a suite is slower over a netw
 The driver has a Dockerfile for a Linux Host with Xvfb and the sample apps:
 
 ```shell
-$ git clone --branch v0.1.4 https://github.com/chinmayajha/appium-xa11y-driver
+$ git clone --branch v0.1.5 https://github.com/chinmayajha/appium-xa11y-driver
 $ docker build -f appium-xa11y-driver/docker/linux/Dockerfile -t appium-xa11y-linux appium-xa11y-driver
 $ docker run -d --name appium -p 127.0.0.1:4723:4723 appium-xa11y-linux
 ```
@@ -571,7 +571,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: chinmayajha/appium-xa11y-driver
-          ref: v0.1.4
+          ref: v0.1.5
           path: xa11y-driver
       - name: Start the Linux Host
         run: |

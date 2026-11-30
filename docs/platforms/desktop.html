@@ -252,9 +252,9 @@ elements_sources:
 <p>Each step is one round trip through the tunnel, so a suite is slower over a network. To write and try a suite, run Optics on your computer. For CI and long suites, run Optics on the Host.</p>
 <h3 id="run-a-linux-host-in-docker">Run a Linux Host in Docker<a class="anchor" href="#run-a-linux-host-in-docker" aria-label="Link to this section">#</a></h3>
 <p>The driver has a Dockerfile for a Linux Host with Xvfb and the sample apps:</p>
-<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="git clone --branch v0.1.4 https://github.com/chinmayajha/appium-xa11y-driver
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="git clone --branch v0.1.5 https://github.com/chinmayajha/appium-xa11y-driver
 docker build -f appium-xa11y-driver/docker/linux/Dockerfile -t appium-xa11y-linux appium-xa11y-driver
-docker run -d --name appium -p 127.0.0.1:4723:4723 appium-xa11y-linux">Copy</button><pre><code><span class="prompt">$</span> <b>git</b> clone <span class="c-info">--branch</span> v0.1.4 https://github.com/chinmayajha/appium-xa11y-driver
+docker run -d --name appium -p 127.0.0.1:4723:4723 appium-xa11y-linux">Copy</button><pre><code><span class="prompt">$</span> <b>git</b> clone <span class="c-info">--branch</span> v0.1.5 https://github.com/chinmayajha/appium-xa11y-driver
 <span class="prompt">$</span> <b>docker</b> build <span class="c-info">-f</span> appium-xa11y-driver/docker/linux/Dockerfile <span class="c-info">-t</span> appium-xa11y-linux appium-xa11y-driver
 <span class="prompt">$</span> <b>docker</b> run <span class="c-info">-d</span> <span class="c-info">--name</span> appium <span class="c-info">-p</span> 127.0.0.1:4723:4723 appium-xa11y-linux</code></pre></figure>
 <p>The container has <code class="ic">mousepad</code> and <code class="ic">gnome-calculator</code>. To test your own app, install it in an image that starts from this one.</p>
@@ -386,7 +386,7 @@ Type a note, check it, then write the steps as an Optics suite in ./notes.</code
       - uses: actions/checkout@v4
         with:
           repository: chinmayajha/appium-xa11y-driver
-          ref: v0.1.4
+          ref: v0.1.5
           path: xa11y-driver
       - name: Start the Linux Host
         run: |
@@ -405,7 +405,7 @@ Type a note, check it, then write the steps as an Optics suite in ./notes.</code
       - <span class="c-mod">uses</span><span class="c-dim">:</span> actions/checkout@v4
         <span class="c-mod">with</span><span class="c-dim">:</span>
           <span class="c-mod">repository</span><span class="c-dim">:</span> chinmayajha/appium-xa11y-driver
-          <span class="c-mod">ref</span><span class="c-dim">:</span> v0.1.4
+          <span class="c-mod">ref</span><span class="c-dim">:</span> v0.1.5
           <span class="c-mod">path</span><span class="c-dim">:</span> xa11y-driver
       - <span class="c-mod">name</span><span class="c-dim">:</span> Start the Linux Host
         <span class="c-mod">run</span><span class="c-dim">:</span> |
