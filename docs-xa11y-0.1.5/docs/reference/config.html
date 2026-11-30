@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>config.yaml · Optics Framework docs</title>
+  <meta name="description" content="Every setting in a project's config.yaml.">
+  <meta name="ai-summary" content="Every setting in a project's config.yaml.">
+  <link rel="canonical" href="https://optics-framework.org/docs/reference/config">
+  <link rel="alternate" type="text/markdown" href="config.md" title="This page as Markdown">
+  <meta property="og:title" content="config.yaml · Optics Framework docs">
+  <meta property="og:description" content="Every setting in a project's config.yaml.">
+  <meta property="og:image" content="https://optics-framework.org/media/optics-og.jpg">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../../logo.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Set the theme before first paint so there is no flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("optics-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="../../styles.css?v=045d3afd85">
+  <link rel="stylesheet" href="../../docs.css?v=381c853657">
+  <link rel="stylesheet" href="../../scenes.css?v=dfaca74b88">
+</head>
+<body class="docs layout-wide" data-docs-root="../../docs/"><!--email_off-->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav docs-nav">
+    <div class="docs-bar">
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="../../" aria-label="Optics home">
+        <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+        <span>Optics</span>
+      </a>
+      <a class="docs-label" href="../../docs/">Docs</a>
+      <button class="search-open" type="button" aria-haspopup="dialog" aria-label="Search the docs">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <span class="search-ph">Search the docs</span>
+        <kbd class="search-kbd">/</kbd>
+      </button>
+      <div class="nav-actions">
+        <a class="nav-text" href="https://github.com/mozarkai/optics-framework">GitHub</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="dtabs" aria-label="Documentation sections"><a class="dtab" href="../../docs/get-started/">Get started</a><a class="dtab" href="../../docs/create/">Create tests</a><a class="dtab" href="../../docs/elements/">Find elements</a><a class="dtab" href="../../docs/run/">Run and report</a><a class="dtab" href="../../docs/platforms/">Platforms</a><a class="dtab" href="../../docs/advanced/">Advanced</a><a class="dtab" href="../../docs/guides/">Guides</a><a class="dtab on" href="../../docs/reference/" aria-current="true">Reference</a><a class="dtab" href="../../docs/contribute/">Contribute</a><a class="dtab" href="../../docs/help/">Help</a></nav>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation">
+      <div class="sidebar-inner"><div class="side-section" data-section="get-started"><p class="side-title">Get started</p><ul><li><a href="../../docs/get-started/">Overview</a></li><li><a href="../../docs/get-started/quickstart">Quickstart</a></li><li><a href="../../docs/get-started/install">Install</a></li><li><a href="../../docs/get-started/examples">Examples</a></li></ul><p class="side-group">Learn the basics</p><ul><li><a href="../../docs/get-started/first-test">Write your first test</a></li><li><a href="../../docs/get-started/concepts">Core concepts</a></li><li><a href="../../docs/get-started/next-steps">Next steps</a></li></ul></div><div class="side-section" data-section="create"><p class="side-title">Create tests</p><ul><li><a href="../../docs/create/">Overview</a></li></ul><p class="side-group">No code</p><ul><li><a href="../../docs/create/write">Write it</a></li><li><a href="../../docs/create/record">Record it</a></li><li><a href="../../docs/create/describe">Describe it</a></li></ul><p class="side-group">With an AI agent</p><ul><li><a href="../../docs/create/agent">Delegate it</a></li></ul><p class="side-group">In code</p><ul><li><a href="../../docs/create/python">Python</a></li><li><a href="../../docs/create/robot">Robot Framework</a></li></ul><p class="side-group">Organise a suite</p><ul><li><a href="../../docs/create/organise">Organise a suite</a></li><li><a href="../../docs/create/yaml">YAML format</a></li></ul></div><div class="side-section" data-section="elements"><p class="side-title">Find elements</p><ul><li><a href="../../docs/elements/">Overview</a></li><li><a href="../../docs/elements/define">Define elements</a></li></ul><p class="side-group">When the UI tree is not enough</p><ul><li><a href="../../docs/elements/text-and-images">Text and images</a></li><li><a href="../../docs/elements/area-of-interest">Area of interest</a></li><li><a href="../../docs/elements/self-heal">AI self-heal</a></li></ul></div><div class="side-section" data-section="run"><p class="side-title">Run and report</p><ul><li><a href="../../docs/run/">Overview</a></li><li><a href="../../docs/run/results">Results</a></li><li><a href="../../docs/run/error-detection">Error detection</a></li></ul><p class="side-group">Run every day</p><ul><li><a href="../../docs/run/ci">Run tests in CI</a></li><li><a href="../../docs/run/checklist">Readiness checklist</a></li></ul></div><div class="side-section" data-section="platforms"><p class="side-title">Platforms</p><ul><li><a href="../../docs/platforms/">Overview</a></li></ul><p class="side-group">Targets</p><ul><li><a href="../../docs/platforms/android">Android</a></li><li><a href="../../docs/platforms/ios">iOS</a></li><li><a href="../../docs/platforms/web">Web</a></li><li><a href="../../docs/platforms/mobile-web">Mobile web</a></li><li><a href="../../docs/platforms/tv">TV</a></li><li><a href="../../docs/platforms/desktop">Desktop</a></li><li><a href="../../docs/platforms/electron">Electron</a></li><li><a href="../../docs/platforms/production">Production devices</a></li></ul></div><div class="side-section" data-section="advanced"><p class="side-title">Advanced</p><ul><li><a href="../../docs/advanced/">Overview</a></li></ul><p class="side-group">Logic and data</p><ul><li><a href="../../docs/advanced/variables">Variables</a></li><li><a href="../../docs/advanced/data-driven">Data-driven tests</a></li><li><a href="../../docs/advanced/conditions">Conditions and loops</a></li><li><a href="../../docs/advanced/popups">Popups</a></li><li><a href="../../docs/advanced/api-calls">Call APIs</a></li></ul><p class="side-group">Integrate</p><ul><li><a href="../../docs/advanced/http-api">HTTP API</a></li><li><a href="../../docs/advanced/generate">Generate code</a></li></ul></div><div class="side-section" data-section="guides"><p class="side-title">Guides</p><ul><li><a href="../../docs/guides/">Overview</a></li></ul><p class="side-group">Task guides</p><ul><li><a href="../../docs/guides/smart-tv-apps">Smart TV apps</a></li><li><a href="../../docs/guides/desktop-apps">Desktop apps</a></li><li><a href="../../docs/guides/protected-apps">Apps that block screenshots</a></li><li><a href="../../docs/guides/ai-agent-phone">AI agent on a phone</a></li></ul><p class="side-group">Compare</p><ul><li><a href="../../docs/guides/optics-vs-maestro">Optics vs Maestro</a></li><li><a href="../../docs/guides/optics-and-appium">Optics and Appium</a></li></ul></div><div class="side-section open" data-section="reference"><p class="side-title">Reference</p><ul><li><a href="../../docs/reference/">Reference</a></li></ul><p class="side-group">Keywords</p><ul><li><a href="../../docs/reference/keywords/">Keywords</a></li><li><a href="../../docs/reference/keywords/app">App management</a></li><li><a href="../../docs/reference/keywords/actions">Actions</a></li><li><a href="../../docs/reference/keywords/verification">Verification</a></li><li><a href="../../docs/reference/keywords/flow">Flow control</a></li></ul><p class="side-group">Tools and files</p><ul><li><a href="../../docs/reference/cli">CLI</a></li><li><a href="../../docs/reference/config" aria-current="page">config.yaml</a></li><li><a href="../../docs/reference/files">Project files</a></li><li><a href="../../docs/reference/engines">Engines and extras</a></li><li><a href="../../docs/reference/mcp">MCP server reference</a></li><li><a href="../../docs/reference/http-api">HTTP API reference</a></li><li><a href="../../docs/reference/errors">Error codes</a></li></ul></div><div class="side-section" data-section="contribute"><p class="side-title">Contribute</p><ul><li><a href="../../docs/contribute/">Overview</a></li><li><a href="../../docs/contribute/setup">Development setup</a></li></ul><p class="side-group">How Optics is built</p><ul><li><a href="../../docs/contribute/architecture">Architecture</a></li><li><a href="../../docs/contribute/components">Components</a></li><li><a href="../../docs/contribute/engines">Engines</a></li><li><a href="../../docs/contribute/strategies">Strategies</a></li><li><a href="../../docs/contribute/execution">Execution</a></li><li><a href="../../docs/contribute/events">Event system</a></li><li><a href="../../docs/contribute/errors">Error handling</a></li><li><a href="../../docs/contribute/logging">Logging</a></li></ul><p class="side-group">Entry points</p><ul><li><a href="../../docs/contribute/cli-layer">CLI layer</a></li><li><a href="../../docs/contribute/api-layer">REST API layer</a></li><li><a href="../../docs/contribute/library-layer">Python library layer</a></li></ul><p class="side-group">Change Optics</p><ul><li><a href="../../docs/contribute/extending">Extend Optics</a></li><li><a href="../../docs/contribute/decisions">Decisions</a></li><li><a href="../../docs/contribute/roadmap">Help wanted</a></li></ul></div><div class="side-section" data-section="help"><p class="side-title">Help</p><ul><li><a href="../../docs/help/">Overview</a></li><li><a href="../../docs/help/troubleshooting">Troubleshooting</a></li><li><a href="../../docs/help/faq">FAQ</a></li><li><a href="../../docs/help/glossary">Glossary</a></li></ul></div></div>
+    </aside>
+    <div class="scrim" hidden></div>
+
+    <main id="main" class="doc">
+      <article class="doc-article">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/">Docs</a><span class="sep" aria-hidden="true">/</span><a href="../../docs/reference/">Reference</a><span class="sep" aria-hidden="true">/</span><span>Tools and files</span></nav>
+        <header class="doc-head">
+          <h1>config.yaml</h1>
+          <p class="doc-summary">Every setting in a project's config.yaml.</p>
+          <div class="doc-meta">
+            
+            <div class="page-actions">
+              <button class="page-copy" type="button" data-md="config.md">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+                <span>Copy page</span>
+              </button>
+              <a class="page-md" href="config.md">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15V9l2.5 3L12 9v6M15.5 9v6m0 0L13.5 13m2 2 2-2"/></svg>
+                <span>View as Markdown</span>
+              </a>
+            </div>
+          </div>
+        </header>
+        <div class="prose">
+<p>A project's config.yaml tells Optics which driver to use, how to find elements, and where to write logs and results. Every setting lives in the project; there's no global config file and no environment variable that overrides it.</p>
+<p>Run <a href="../../docs/reference/cli#optics-configure"><code class="ic">optics configure</code></a> to write a working file by answering a few questions, then edit it by hand with this page.</p>
+<h2 id="how-optics-finds-the-file">How Optics finds the file<a class="anchor" href="#how-optics-finds-the-file" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Which file it reads</th></tr></thead><tbody><tr><td><code class="ic">optics execute</code>, <code class="ic">optics dry_run</code></td><td>Any YAML file in the project tree that has <code class="ic">driver_sources</code> and <code class="ic">elements_sources</code>. The file name doesn't matter. If there are several, the last one found wins.</td></tr><tr><td><code class="ic">optics live</code></td><td>The first YAML file in the project tree with any config key.</td></tr><tr><td><code class="ic">optics doctor</code>, <code class="ic">optics configure</code>, <code class="ic">optics generate</code></td><td>Exactly <code class="ic">&lt;folder&gt;/config.yaml</code>.</td></tr><tr><td><code class="ic">optics serve</code>, <code class="ic">optics mcp</code></td><td>None. Settings come from each session request.</td></tr></tbody></table></div>
+<p>We recommend one file named <code class="ic">config.yaml</code> at the project root, so every command reads the same settings.</p>
+<p>Settings you leave out take their defaults. Optics ignores keys it doesn't know, so a typo such as <code class="ic">log_levle</code> is silently skipped.</p>
+<aside class="callout callout-warning"><p class="callout-title">Warning</p><p>If config.yaml has a wrong value type, <code class="ic">optics execute</code> logs the problem, skips the file and runs with defaults. The run then stops with "No driver enabled". Run <code class="ic">optics doctor &lt;folder&gt;</code> to find the problem.</p></aside>
+<h2 id="top-level-keys">Top-level keys<a class="anchor" href="#top-level-keys" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">name</code></td><td>The project folder's name</td><td>Names the JUnit test suite and each test case's class. <code class="ic">optics init</code> writes it.</td></tr><tr><td><code class="ic">driver_sources</code></td><td>All disabled</td><td>The driver that controls the device or browser. See <a href="#driver-sources">driver_sources</a>.</td></tr><tr><td><code class="ic">elements_sources</code></td><td>All disabled</td><td>Where Optics looks for elements: the driver's UI tree, its locators, or its screenshots. <code class="ic">element_sources</code> is accepted as an alias in each command, <code class="ic">optics doctor</code> included. If the file has both keys, Optics uses <code class="ic">elements_sources</code>.</td></tr><tr><td><code class="ic">text_detection</code></td><td>All disabled</td><td>OCR engines for finding elements by on-screen text.</td></tr><tr><td><code class="ic">image_detection</code></td><td>All disabled</td><td>Engines for finding elements by image templates.</td></tr><tr><td><code class="ic">llm_models</code></td><td>All disabled</td><td>The LLM for AI self-heal and the plain-English mode of <code class="ic">optics live</code>.</td></tr><tr><td><code class="ic">nl_agent</code></td><td>See <a href="#nl-agent">nl_agent</a></td><td>Settings for the plain-English mode of <code class="ic">optics live</code>.</td></tr><tr><td><code class="ic">log_level</code></td><td><code class="ic">INFO</code></td><td><code class="ic">DEBUG</code>, <code class="ic">INFO</code>, <code class="ic">WARNING</code>, <code class="ic">ERROR</code> or <code class="ic">CRITICAL</code>, any case. Unknown values become <code class="ic">INFO</code>.</td></tr><tr><td><code class="ic">file_log</code></td><td><code class="ic">false</code></td><td>Writes <code class="ic">internal_logs.log</code> and <code class="ic">execution_logs.log</code> to the output folder.</td></tr><tr><td><code class="ic">log_path</code></td><td>None</td><td>One file for both logs instead of two. Used only with <code class="ic">file_log: true</code>.</td></tr><tr><td><code class="ic">json_log</code></td><td><code class="ic">false</code></td><td>Writes a JSON array of every test, module and keyword event to <code class="ic">logs.json</code> at the end of the run.</td></tr><tr><td><code class="ic">json_path</code></td><td>None</td><td>Where to write the JSON events instead of <code class="ic">&lt;output&gt;/logs.json</code>. <code class="ic">~</code> is expanded.</td></tr><tr><td><code class="ic">console</code></td><td><code class="ic">true</code></td><td><strong>Has no effect.</strong> Nothing reads it. Use <code class="ic">log_level</code> to control console output.</td></tr><tr><td><code class="ic">execution_output_path</code></td><td><code class="ic">&lt;project&gt;/execution_output</code></td><td>Where results, screenshots and logs go. A path that starts with <code class="ic">./</code> or <code class="ic">../</code> is relative to the project folder. Other relative paths are relative to the folder you run <code class="ic">optics</code> from. In the Python SDK without <code class="ic">project_path</code>, the default is <code class="ic">execution_output</code> in the current folder.</td></tr><tr><td><code class="ic">include</code></td><td>None</td><td>Run only these test cases. See <a href="#include-and-exclude">include and exclude</a>.</td></tr><tr><td><code class="ic">exclude</code></td><td>None</td><td>Skip these test cases.</td></tr><tr><td><code class="ic">ai_self_heal</code></td><td><code class="ic">false</code></td><td>Lets an LLM try to recover when an element can't be found. See <a href="#ai-self-heal">ai_self_heal</a>.</td></tr><tr><td><code class="ic">strict_element_match</code></td><td><code class="ic">false</code></td><td>Turns off fuzzy and partial text matching. See <a href="#strict-element-match">strict_element_match</a>.</td></tr><tr><td><code class="ic">popup_rules</code></td><td>None</td><td>Rules for popups that block a step. See <a href="#popup-rules">popup_rules</a>.</td></tr><tr><td><code class="ic">permissions</code></td><td>None</td><td>Android app permissions to grant or deny before the app opens. See <a href="#permissions">permissions</a>.</td></tr><tr><td><code class="ic">save_captures</code></td><td><code class="ic">true</code></td><td>Whether Optics writes screenshots of steps and captures. See <a href="#save-captures">save_captures</a>.</td></tr><tr><td><code class="ic">halt_duration</code></td><td><code class="ic">0.1</code></td><td>Seconds to wait after a keyword fails every fallback. It isn't a pause between steps.</td></tr><tr><td><code class="ic">event_attributes_json</code></td><td>None</td><td>Path to a JSON file of event attributes, for example <code class="ic">./creds/event_attributes.json</code>. When it includes an <code class="ic">eventUrl</code>, events you label with <code class="ic">event_name</code> are sent there at the end of the session. See <a href="../../docs/contribute/events#event-attributes-file">Event attributes file</a> for the format.</td></tr><tr><td><code class="ic">project_path</code></td><td>The project folder</td><td>The CLI always sets this to the folder you pass, so leave it out. It only matters for the Python SDK.</td></tr></tbody></table></div>
+<aside class="callout callout-note"><p class="callout-title">Note</p><p>If you set <code class="ic">execution_output_path</code> yourself, create the folder first. This applies to a <code class="ic">./</code> path too. JUnit results and logs create their own folders, but screenshots fail to save without a warning if the folder is missing.</p></aside>
+<h2 id="use-environment-variables-and-project-paths">Use environment variables and project paths<a class="anchor" href="#use-environment-variables-and-project-paths" aria-label="Link to this section">#</a></h2>
+<p>Any text value in config.yaml can name an environment variable or a file in the project. Use this to keep secrets out of the file, and to keep a project runnable after you copy it to another computer. Optics resolves each reference when it reads the file.</p>
+<div class="table-wrap"><table><thead><tr><th>Write</th><th>Optics uses</th></tr></thead><tbody><tr><td><code class="ic">$NAME</code> or <code class="ic">${NAME}</code></td><td>The value of <code class="ic">NAME</code>. If <code class="ic">NAME</code> is not set or is empty, the command stops with <a href="../../docs/reference/errors#e05-files-and-config">E0501</a>.</td></tr><tr><td><code class="ic">${NAME:-default}</code></td><td>The value of <code class="ic">NAME</code>, or <code class="ic">default</code> when <code class="ic">NAME</code> is not set or is empty.</td></tr><tr><td><code class="ic">$$</code></td><td>A literal <code class="ic">$</code>.</td></tr><tr><td><code class="ic">./file</code> or <code class="ic">../file</code></td><td>The full path of the file, counted from the project folder and not from the folder you run <code class="ic">optics</code> in.</td></tr></tbody></table></div>
+<figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="driver_sources:
+  - playwright:
+      enabled: true
+      capabilities:
+        $from: $PW_CAPS
+        viewport: {width: 800, height: 600}
+        storage_state: ./auth.json
+execution_output_path: ./out/run2
+log_level: ${LEVEL:-INFO}">Copy</button><pre><code><span class="c-mod">driver_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">playwright</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>
+        <span class="c-mod">$from</span><span class="c-dim">:</span> $PW_CAPS
+        <span class="c-mod">viewport</span><span class="c-dim">:</span> {width: 800, height: 600}
+        <span class="c-mod">storage_state</span><span class="c-dim">:</span> ./auth.json
+<span class="c-mod">execution_output_path</span><span class="c-dim">:</span> ./out/run2
+<span class="c-mod">log_level</span><span class="c-dim">:</span> <span class="c-var">${LEVEL:-INFO}</span></code></pre></figure>
+<ul><li>A reference can be part of a longer string, for example <code class="ic">https://${HUB_HOST}/wd/hub</code>.</li><li>A variable can hold a <code class="ic">./</code> path. Optics resolves it in the same way.</li><li>A <code class="ic">./</code> path must point to a file or folder that exists. The output paths <code class="ic">execution_output_path</code>, <code class="ic">log_path</code>, <code class="ic">json_path</code> and <code class="ic">project_path</code> do not need to exist.</li><li>The result is always a string. Optics converts it for its own settings, such as <code class="ic">enabled</code>, <code class="ic">file_log</code> and <code class="ic">halt_duration</code>. A driver capability that needs a number or a boolean gets the text. For example, <code class="ic">headless: ${HEADLESS:-true}</code> fails on Playwright with <code class="ic">headless: expected boolean, got string</code>. Use <code class="ic">$from</code> for such values.</li></ul>
+<p>To take a whole map from one variable, write <code class="ic">$from</code> in the map and set the variable to a JSON object. The keys next to <code class="ic">$from</code> replace the keys of the object. Optics does not resolve references or paths inside the object, and the JSON types stay as they are:</p>
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="export PW_CAPS='{&quot;browser&quot;: &quot;chromium&quot;, &quot;headless&quot;: true, &quot;viewport&quot;: {&quot;width&quot;: 100, &quot;height&quot;: 100}}'">Copy</button><pre><code><span class="prompt">$</span> <b>export</b> PW_CAPS='{"browser": "chromium", "headless": true, "viewport": {"width": 100, "height": 100}}'</code></pre></figure>
+<p>With this variable, the example above starts Chromium without a window and with an 800 x 600 page.</p>
+<p>If a reference or path fails, the command stops before the first test and names the problem. These are the messages that <code class="ic">optics execute</code> and <code class="ic">optics doctor</code> show:</p>
+<figure class="code doc-code no-copy" data-lang="terminal"><pre><code>The config uses $LEVEL, but the LEVEL environment variable is not set or is empty.
+The config refers to ./missing.json, but /home/ava/birch-tests/missing.json does not exist.
+The config takes $from: $PW_CAPS, but its value is not a JSON object.</code></pre></figure>
+<p>The last message does not show the value of the variable.</p>
+<aside class="callout callout-note"><p class="callout-title">Note</p><p>The commands <code class="ic">optics execute</code>, <code class="ic">optics dry_run</code>, <code class="ic">optics live</code> and <code class="ic">optics doctor</code> resolve references. The Python SDK, <code class="ic">optics serve</code> and <code class="ic">optics mcp</code> take the settings as data and resolve nothing. <code class="ic">optics configure --edit</code> keeps references as you wrote them when it saves the file.</p></aside>
+<p>This Appium example takes the server URL, with its token, from the environment, and the app from the project folder:</p>
+<figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="driver_sources:
+  - appium:
+      enabled: true
+      url: $APPIUM_URL
+      capabilities:
+        udid: ${DEVICE_UDID:-emulator-5554}
+        app: ./apps/app.apk
+event_attributes_json: ./creds/event_attributes.json">Copy</button><pre><code><span class="c-mod">driver_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">appium</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+      <span class="c-mod">url</span><span class="c-dim">:</span> $APPIUM_URL
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>
+        <span class="c-mod">udid</span><span class="c-dim">:</span> <span class="c-var">${DEVICE_UDID:-emulator-5554}</span>
+        <span class="c-mod">app</span><span class="c-dim">:</span> ./apps/app.apk
+<span class="c-mod">event_attributes_json</span><span class="c-dim">:</span> ./creds/event_attributes.json</code></pre></figure>
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="export APPIUM_URL=&quot;https://hub.example.com/wd/hub?token=...&quot;
+optics execute my_project">Copy</button><pre><code><span class="prompt">$</span> <b>export</b> APPIUM_URL="https://hub.example.com/wd/hub?token=..."
+<span class="prompt">$</span> <b>optics</b> execute my_project</code></pre></figure>
+<p>A tool of your own that reads config.yaml, for example to see if <code class="ic">driver_sources.appium.enabled</code> or <code class="ic">elements_sources.camera_screenshot.enabled</code> is on, must accept both <code class="ic">elements_sources</code> and <code class="ic">element_sources</code>. It must also expand references first, because <code class="ic">enabled</code> can be a reference such as <code class="ic">enabled: ${USE_APPIUM}</code>.</p>
+<p>A Playwright <code class="ic">url</code> and <code class="ic">capabilities.headers</code> are the exception. The driver resolves them when it connects, so it can mask the values in its errors. An unset variable in them still stops the command when it reads the file. Do not use <code class="ic">$from</code> in <code class="ic">headers</code>. Write each header on its own line.</p>
+<h2 id="engine-lists">Engine lists<a class="anchor" href="#engine-lists" aria-label="Link to this section">#</a></h2>
+<p><code class="ic">driver_sources</code>, <code class="ic">elements_sources</code>, <code class="ic">text_detection</code>, <code class="ic">image_detection</code> and <code class="ic">llm_models</code> are lists. Each item is an engine name with its settings:</p>
+<figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="driver_sources:
+  - appium:                 # engine name
+      enabled: true         # required: only enabled entries are loaded
+      url: &quot;http://127.0.0.1:4723&quot;
+      capabilities:         # engine-specific settings
+        platformName: Android">Copy</button><pre><code><span class="c-mod">driver_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">appium</span><span class="c-dim">:</span>                <span class="c-dim"> # engine name</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true        </span><span class="c-dim"> # required: only enabled entries are loaded</span>
+      <span class="c-mod">url</span><span class="c-dim">:</span> <span class="c-lit">"http://127.0.0.1:4723"</span>
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>        <span class="c-dim"> # engine-specific settings</span>
+        <span class="c-mod">platformName</span><span class="c-dim">:</span> Android</code></pre></figure>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">enabled</code></td><td>Required</td><td>Only enabled entries are loaded. A disabled entry with any name is ignored.</td></tr><tr><td><code class="ic">url</code></td><td>None</td><td>The server address, for engines that use one.</td></tr><tr><td><code class="ic">capabilities</code></td><td><code class="ic">{}</code></td><td>Settings passed to the engine.</td></tr></tbody></table></div>
+<p>When several entries in one list are enabled, Optics tries them in the order you list them. For element sources this is the order in which strategies run.</p>
+<p>An enabled entry with an unknown name fails with <a href="../../docs/reference/errors#e06-modules-and-engines">E0601</a>. So does an enabled engine whose extra isn't installed. A list you write replaces the default list completely.</p>
+<h3 id="driver-sources">driver_sources<a class="anchor" href="#driver-sources" aria-label="Link to this section">#</a></h3>
+<p>Enable one driver. <code class="ic">optics live</code> refuses more than one, and <code class="ic">optics doctor</code> warns about it.</p>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Extra</th><th>What it drives</th></tr></thead><tbody><tr><td><code class="ic">appium</code></td><td><code class="ic">appium</code></td><td>Android, iOS, Android TV, Samsung Tizen TV and LG webOS TV apps, and macOS, Linux and Windows desktop apps, through an Appium server.</td></tr><tr><td><code class="ic">selenium</code></td><td><code class="ic">selenium</code></td><td>Chrome or Firefox through a Selenium server or Grid.</td></tr><tr><td><code class="ic">playwright</code></td><td><code class="ic">playwright</code></td><td>Chromium, Firefox or WebKit, on this computer or a remote browser. See <a href="#playwright-capabilities">Playwright capabilities</a>.</td></tr><tr><td><code class="ic">ble</code></td><td><code class="ic">ble</code></td><td>An iOS, Android, macOS, Windows or Linux device, through an airhand dongle that it sees as a Bluetooth keyboard and mouse. For devices with no automation access. See <a href="#ble-and-camera">BLE and camera</a>.</td></tr></tbody></table></div>
+<h3 id="elements-sources">elements_sources<a class="anchor" href="#elements-sources" aria-label="Link to this section">#</a></h3>
+<p>Enable the sources that match your driver. We recommend the locator, page source and screenshot sources for your driver. With Appium, add <code class="ic">appium_web</code> to find elements in web pages.</p>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Needs driver</th><th>What it gives you</th></tr></thead><tbody><tr><td><code class="ic">appium_find_element</code></td><td><code class="ic">appium</code></td><td>Finds elements by XPath, accessibility id and class.</td></tr><tr><td><code class="ic">appium_page_source</code></td><td><code class="ic">appium</code></td><td>Searches the UI tree by XPath and text, with fuzzy matching. Lists interactive elements.</td></tr><tr><td><code class="ic">appium_screenshot</code></td><td><code class="ic">appium</code></td><td>Screenshots for OCR, image matching and AI self-heal.</td></tr><tr><td><code class="ic">appium_web</code></td><td><code class="ic">appium</code></td><td>Finds <code class="ic">css=</code> and DOM XPath locators in Chrome and WebViews on Android, and in Safari and WebViews on iOS. Lists the page's interactive elements. It does not tap an element that another element covers. See <a href="../../docs/platforms/mobile-web">Test mobile websites</a>.</td></tr><tr><td><code class="ic">selenium_find_element</code></td><td><code class="ic">selenium</code></td><td>Finds elements by XPath, text, id, name, CSS and link text.</td></tr><tr><td><code class="ic">selenium_page_source</code></td><td><code class="ic">selenium</code></td><td>Searches the page HTML. Doesn't list interactive elements.</td></tr><tr><td><code class="ic">selenium_screenshot</code></td><td><code class="ic">selenium</code></td><td>Screenshots for OCR and image matching.</td></tr><tr><td><code class="ic">playwright_find_element</code></td><td><code class="ic">playwright</code></td><td>Finds elements by <code class="ic">xpath=</code>, <code class="ic">css=</code>, <code class="ic">text=</code>, <code class="ic">label=</code>, <code class="ic">placeholder=</code>, <code class="ic">role=</code>, <code class="ic">id=</code>, <code class="ic">data-testid=</code>, <code class="ic">data-test=</code> and <code class="ic">data-test-id=</code> locators. A value with no prefix is tried as text, label, placeholder, button name and link name.</td></tr><tr><td><code class="ic">playwright_page_source</code></td><td><code class="ic">playwright</code></td><td>Searches the page and lists interactive elements.</td></tr><tr><td><code class="ic">playwright_screenshot</code></td><td><code class="ic">playwright</code></td><td>Screenshots for OCR and image matching.</td></tr><tr><td><code class="ic">camera_screenshot</code></td><td>Any</td><td>Frames from a webcam, an HTTP(S) screenshot URL or a TCP frame server. Used with <code class="ic">ble</code>, or after the screenshot source of a driver for screens that the driver cannot capture. See <a href="#ble-and-camera">BLE and camera</a>.</td></tr></tbody></table></div>
+<p><code class="ic">optics doctor</code> fails a project when no enabled element source starts with the name of the enabled driver, and <code class="ic">camera_screenshot</code> is not enabled. For <code class="ic">ble</code>, it only shows a warning: a <code class="ic">ble</code> project with no element source uses positions and keys only.</p>
+<h3 id="text-detection">text_detection<a class="anchor" href="#text-detection" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Extra</th><th>Settings</th></tr></thead><tbody><tr><td><code class="ic">apple_vision</code></td><td><code class="ic">apple-vision</code></td><td>macOS only. <code class="ic">capabilities.recognition_level</code>: <code class="ic">accurate</code> (default) or <code class="ic">fast</code>. <code class="ic">capabilities.languages</code>: the languages to read, default <code class="ic">["en-US"]</code>.</td></tr><tr><td><code class="ic">rapidocr</code></td><td><code class="ic">rapidocr</code></td><td>None. Runs on the CPU with the models that come with the package.</td></tr><tr><td><code class="ic">easyocr</code></td><td><code class="ic">easyocr</code></td><td>None. Slow on CPU. Downloads its models on first use. The language is always English.</td></tr><tr><td><code class="ic">pytesseract</code></td><td><code class="ic">pytesseract</code></td><td>None. Needs the Tesseract program installed and on your PATH.</td></tr><tr><td><code class="ic">google_vision</code></td><td><code class="ic">google-vision</code></td><td><code class="ic">capabilities.api_key</code>: a Cloud Vision API key, or <code class="ic">capabilities.credentials_path</code>: a service account key file. Set only one: both stop the run with E0501. Without them, Optics uses Application Default Credentials: <code class="ic">GOOGLE_APPLICATION_CREDENTIALS</code>, or the sign-in from <code class="ic">gcloud auth application-default login</code>. A key file that is missing or is not a service account key stops the run with E0501 before the first test. <code class="ic">googlevision</code> also works.</td></tr><tr><td><code class="ic">remote_ocr</code></td><td>None</td><td><code class="ic">url</code> (required): your OCR service. <code class="ic">capabilities</code>: <code class="ic">timeout</code> (30), <code class="ic">method</code> (<code class="ic">easyocr</code>), <code class="ic">language</code> (<code class="ic">en</code>). Optics posts screenshots to <code class="ic">&lt;url&gt;/detect-text</code>.</td></tr></tbody></table></div>
+<h3 id="image-detection">image_detection<a class="anchor" href="#image-detection" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Extra</th><th>Settings</th></tr></thead><tbody><tr><td><code class="ic">templatematch</code></td><td>None</td><td><code class="ic">capabilities.scale_range</code> (<code class="ic">[0.8, 1.25]</code>): the sizes to try when a template does not match at its own size. <code class="ic">capabilities.sift_nfeatures</code> (2000): the features of the last pass, which also finds rotated templates. Optics finds images by file name anywhere in the project.</td></tr><tr><td><code class="ic">remote_oir</code></td><td>None</td><td><code class="ic">url</code> (required): your image service. <code class="ic">capabilities</code>: <code class="ic">timeout</code> (30), <code class="ic">method</code> (<code class="ic">template_matching</code>). Optics posts to <code class="ic">&lt;url&gt;/detect-image</code>.</td></tr></tbody></table></div>
+<h3 id="llm-models">llm_models<a class="anchor" href="#llm-models" aria-label="Link to this section">#</a></h3>
+<p>Optics supports three LLM engines: <code class="ic">gemini</code>, <code class="ic">openai</code> and <code class="ic">anthropic</code>. Each has an extra of the same name, and the <code class="ic">llm</code> bundle installs all three. If you enable more than one entry, Optics tries them in list order and moves to the next when a call fails. Optics imports an engine's SDK only when the engine is enabled, so a project without <code class="ic">llm_models</code> does not load any of them.</p>
+<div class="table-wrap"><table><thead><tr><th>You have</th><th>Engine</th></tr></thead><tbody><tr><td>A Gemini API key, or Vertex AI</td><td><code class="ic">gemini</code></td></tr><tr><td>An OpenAI key, OpenRouter, Azure OpenAI, or a local server (Ollama, vLLM, LM Studio)</td><td><code class="ic">openai</code></td></tr><tr><td>A Claude key, or Claude on Amazon Bedrock / Google Vertex AI</td><td><code class="ic">anthropic</code></td></tr></tbody></table></div>
+<p>Each engine reads its API key from <code class="ic">capabilities.api_key</code> first, then from an environment variable. To keep the key out of the file, write a reference such as <code class="ic">api_key: ${GEMINI_API_KEY}</code>. Optics reads the variable when it loads the file. If the variable is not set, the run stops with <a href="../../docs/reference/errors#e05-files-and-config">E0501</a> before it starts. Logs and reports show <code class="ic">****</code> in place of the key.</p>
+<p>Each engine also takes <code class="ic">capabilities.timeout_s</code>: the seconds that one request can take, default <code class="ic">60</code>. A request that takes longer fails like any other LLM error, so a stalled connection cannot make a run wait forever. The <code class="ic">openai</code> and <code class="ic">anthropic</code> SDKs try a timed-out request two more times before it fails. A value that is not a positive number fails with <a href="../../docs/reference/errors#e06-modules-and-engines">E0601</a>.</p>
+<p>AI self-heal and the plain-English mode of <code class="ic">optics live</code> send screenshots, so pick a model that accepts images.</p>
+<h4 id="gemini">gemini<a class="anchor" href="#gemini" aria-label="Link to this section">#</a></h4>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">model</code></td><td><code class="ic">gemini-2.5-flash</code></td><td>The Gemini model.</td></tr><tr><td><code class="ic">use_vertexai</code></td><td>From <code class="ic">GOOGLE_GENAI_USE_VERTEXAI</code></td><td><code class="ic">true</code> uses Vertex AI instead of the Gemini API.</td></tr><tr><td><code class="ic">project</code>, <code class="ic">location</code></td><td>From <code class="ic">GOOGLE_CLOUD_PROJECT</code>, <code class="ic">GOOGLE_CLOUD_LOCATION</code></td><td>The Vertex AI project and region.</td></tr><tr><td><code class="ic">temperature</code></td><td>The model's default</td><td>Sampling temperature. Gemini 3 models recommend <code class="ic">1.0</code>.</td></tr><tr><td><code class="ic">credentials_path</code></td><td>None</td><td>A Vertex AI service account key file. It selects Vertex AI and sets the project to the <code class="ic">project_id</code> of the key.</td></tr><tr><td><code class="ic">api_key</code></td><td>None</td><td>The Gemini API key, or a reference such as <code class="ic">${GEMINI_API_KEY}</code>. <code class="ic">gemini_api_key</code> also works.</td></tr></tbody></table></div>
+<figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="llm_models:
+  - gemini:
+      enabled: true
+      capabilities:
+        model: gemini-2.5-flash">Copy</button><pre><code><span class="c-mod">llm_models</span><span class="c-dim">:</span>
+  - <span class="c-mod">gemini</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>
+        <span class="c-mod">model</span><span class="c-dim">:</span> gemini-2.5-flash</code></pre></figure>
+<p>Without <code class="ic">api_key</code>, Gemini reads its key from <code class="ic">GEMINI_API_KEY</code> or <code class="ic">GOOGLE_API_KEY</code>. For Vertex AI, set <code class="ic">GOOGLE_GENAI_USE_VERTEXAI=true</code> with <code class="ic">GOOGLE_CLOUD_PROJECT</code>, <code class="ic">GOOGLE_CLOUD_LOCATION</code> and <code class="ic">GOOGLE_APPLICATION_CREDENTIALS</code>. The key does not select the backend. If <code class="ic">GOOGLE_GENAI_USE_VERTEXAI</code> selects Vertex AI and you want the Gemini API, also set <code class="ic">use_vertexai: false</code>.</p>
+<p>To use a service account key file, set <code class="ic">credentials_path</code> and leave out the API key:</p>
+<figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="llm_models:
+  - gemini:
+      enabled: true
+      capabilities:
+        credentials_path: ./credentials/vertex.json
+        location: us-east4">Copy</button><pre><code><span class="c-mod">llm_models</span><span class="c-dim">:</span>
+  - <span class="c-mod">gemini</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>
+        <span class="c-mod">credentials_path</span><span class="c-dim">:</span> ./credentials/vertex.json
+        <span class="c-mod">location</span><span class="c-dim">:</span> us-east4</code></pre></figure>
+<p><code class="ic">credentials_path</code> selects Vertex AI. The project is the <code class="ic">project_id</code> of the key, unless you set <code class="ic">project</code>. The location is <code class="ic">global</code>, unless you set <code class="ic">location</code>. If the file is missing or is not a service account key, Optics stops with E0501. This happens before the first test when <code class="ic">ai_self_heal</code> is <code class="ic">true</code>.</p>
+<h4 id="openai">openai<a class="anchor" href="#openai" aria-label="Link to this section">#</a></h4>
+<p>Works with OpenAI and any server that offers an OpenAI-compatible Chat Completions API. Set the entry's <code class="ic">url</code> to the server's base URL, or leave it out to call OpenAI. <code class="ic">OPENAI_BASE_URL</code> works in place of <code class="ic">url</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">model</code></td><td>None (required)</td><td>The model name as the server spells it, for example <code class="ic">gpt-5-mini</code>, or <code class="ic">anthropic/claude-sonnet-5-5</code> on OpenRouter.</td></tr><tr><td><code class="ic">api_key</code></td><td>None</td><td>The key, or a reference such as <code class="ic">${OPENROUTER_API_KEY}</code>. Optics uses it before <code class="ic">api_key_env</code>.</td></tr><tr><td><code class="ic">api_key_env</code></td><td><code class="ic">OPENAI_API_KEY</code></td><td>The environment variable that holds the key.</td></tr><tr><td><code class="ic">response_format</code></td><td><code class="ic">json_schema</code></td><td>Set <code class="ic">json_object</code> if the server rejects JSON-schema output. Optics then puts the schema in the prompt instead.</td></tr><tr><td><code class="ic">max_tokens</code></td><td>The server's limit</td><td>The longest reply the model may write.</td></tr><tr><td><code class="ic">temperature</code></td><td>The model's default</td><td>Sampling temperature.</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Server</th><th><code class="ic">url</code></th><th>Key</th></tr></thead><tbody><tr><td>OpenAI</td><td>Leave it out</td><td><code class="ic">OPENAI_API_KEY</code></td></tr><tr><td>OpenRouter</td><td><code class="ic">https://openrouter.ai/api/v1</code></td><td><code class="ic">api_key: ${OPENROUTER_API_KEY}</code></td></tr><tr><td>Azure OpenAI</td><td><code class="ic">https://&lt;resource&gt;.openai.azure.com/openai/v1/</code></td><td>Your Azure key, in <code class="ic">api_key</code></td></tr><tr><td>Ollama</td><td><code class="ic">http://localhost:11434/v1</code></td><td>None</td></tr><tr><td>vLLM, LM Studio</td><td>The server's <code class="ic">/v1</code> URL</td><td>None</td></tr></tbody></table></div>
+<figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="llm_models:
+  - openai:
+      enabled: true
+      url: https://openrouter.ai/api/v1
+      capabilities:
+        model: anthropic/claude-sonnet-5-5
+        api_key: ${OPENROUTER_API_KEY}">Copy</button><pre><code><span class="c-mod">llm_models</span><span class="c-dim">:</span>
+  - <span class="c-mod">openai</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+      <span class="c-mod">url</span><span class="c-dim">:</span> https://openrouter.ai/api/v1
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>
+        <span class="c-mod">model</span><span class="c-dim">:</span> anthropic/claude-sonnet-5-5
+        <span class="c-mod">api_key</span><span class="c-dim">:</span> <span class="c-var">${OPENROUTER_API_KEY}</span></code></pre></figure>
+<p>With no key and no <code class="ic">url</code>, the engine stops with <a href="../../docs/reference/errors#e06-modules-and-engines">E0601</a>: "found no API key: set capabilities.api_key or OPENAI_API_KEY". A server at a <code class="ic">url</code> can work without a key.</p>
+<h4 id="anthropic">anthropic<a class="anchor" href="#anthropic" aria-label="Link to this section">#</a></h4>
+<p>Use Claude through the Claude API, Amazon Bedrock or Google Vertex AI. For Bedrock or Vertex AI, also install <code class="ic">anthropic[bedrock]</code> or <code class="ic">anthropic[vertex]</code> into the same Python environment as Optics.</p>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">model</code></td><td>None (required)</td><td>The model ID, for example <code class="ic">claude-sonnet-5-5</code>. Bedrock and Vertex AI use their own model IDs.</td></tr><tr><td><code class="ic">platform</code></td><td><code class="ic">anthropic</code></td><td><code class="ic">anthropic</code> (the Claude API), <code class="ic">bedrock</code> or <code class="ic">vertex</code>.</td></tr><tr><td><code class="ic">region</code></td><td>From the environment</td><td>The Bedrock or Vertex AI region.</td></tr><tr><td><code class="ic">project</code></td><td>From the environment</td><td>The Vertex AI project.</td></tr><tr><td><code class="ic">api_key</code></td><td>None</td><td>The Claude API key, or a reference such as <code class="ic">${ANTHROPIC_API_KEY}</code>. Only for <code class="ic">platform: anthropic</code>. Optics uses it before <code class="ic">api_key_env</code>.</td></tr><tr><td><code class="ic">api_key_env</code></td><td><code class="ic">ANTHROPIC_API_KEY</code></td><td>The environment variable that holds the Claude API key. Only for <code class="ic">platform: anthropic</code>.</td></tr><tr><td><code class="ic">max_tokens</code></td><td><code class="ic">4096</code></td><td>The longest reply the model may write.</td></tr><tr><td><code class="ic">temperature</code></td><td>The model's default</td><td>Sampling temperature.</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Platform</th><th>Credentials</th></tr></thead><tbody><tr><td><code class="ic">anthropic</code></td><td><code class="ic">api_key</code>, else <code class="ic">ANTHROPIC_API_KEY</code> or the variable <code class="ic">api_key_env</code> names</td></tr><tr><td><code class="ic">bedrock</code></td><td>Your usual AWS credentials, such as <code class="ic">AWS_PROFILE</code> and <code class="ic">AWS_REGION</code></td></tr><tr><td><code class="ic">vertex</code></td><td>Google Cloud application default credentials</td></tr></tbody></table></div>
+<p>The entry's <code class="ic">url</code>, if you set it, replaces the API address on all three platforms.</p>
+<h3 id="nl-agent">nl_agent<a class="anchor" href="#nl-agent" aria-label="Link to this section">#</a></h3>
+<p>Settings for the plain-English mode of <code class="ic">optics live</code>. They apply only when an <code class="ic">llm_models</code> entry is enabled.</p>
+<figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="nl_agent:
+  vision: auto
+  max_steps: 15
+  escalation_model: &quot;&quot;">Copy</button><pre><code><span class="c-mod">nl_agent</span><span class="c-dim">:</span>
+  <span class="c-mod">vision</span><span class="c-dim">:</span> auto
+  <span class="c-mod">max_steps</span><span class="c-dim">:</span> <span class="c-info">15</span>
+  <span class="c-mod">escalation_model</span><span class="c-dim">:</span> <span class="c-lit">""</span></code></pre></figure>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">vision</code></td><td><code class="ic">auto</code></td><td>When Optics sends a screenshot with the screen elements. <code class="ic">auto</code> sends one on the first turn, after a step that Optics could not confirm, when the screen has fewer than three controls or a control with no label, and when no element list is available. <code class="ic">always</code> sends one on every turn. <code class="ic">never</code> sends no image, for models that read text only.</td></tr><tr><td><code class="ic">max_steps</code></td><td><code class="ic">15</code></td><td>The maximum number of steps for one instruction. It must be 1 or more.</td></tr><tr><td><code class="ic">escalation_model</code></td><td><code class="ic">""</code></td><td>A stronger model ID for difficult turns: a second try after a reply that Optics could not use, a turn after two failures in a row, and a turn with a guard note. It uses the engine of the first enabled <code class="ic">llm_models</code> entry. Empty uses the same model for all turns.</td></tr></tbody></table></div>
+<h2 id="examples-by-platform">Examples by platform<a class="anchor" href="#examples-by-platform" aria-label="Link to this section">#</a></h2>
+<div class="doc-tabs" data-group="platform"><div class="os" role="tablist"><button class="os-tab" role="tab" id="tabs-platform-t0" aria-controls="tabs-platform-p0" aria-selected="true"  data-tab="Android">Android</button><button class="os-tab" role="tab" id="tabs-platform-t1" aria-controls="tabs-platform-p1" aria-selected="false" tabindex="-1" data-tab="iOS">iOS</button><button class="os-tab" role="tab" id="tabs-platform-t2" aria-controls="tabs-platform-p2" aria-selected="false" tabindex="-1" data-tab="Web">Web</button></div><div class="tab-pane" role="tabpanel" id="tabs-platform-p0" aria-labelledby="tabs-platform-t0"><figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="driver_sources:
+  - appium:
+      enabled: true
+      url: &quot;http://127.0.0.1:4723&quot;        # required; the Appium server
+      capabilities:                        # must not be empty
+        platformName: Android              # required; picks the Android profile
+        automationName: UiAutomator2
+        deviceName: emulator-5554
+        # udid: emulator-5554              # pin one device when several are connected
+        appPackage: com.birch.shop         # the app Launch App opens
+        appActivity: com.birch.shop.MainActivity
+elements_sources:
+  - appium_find_element: {enabled: true}   # XPath, accessibility id, class
+  - appium_page_source:  {enabled: true}   # UI tree search (uses strict_element_match)
+  - appium_screenshot:   {enabled: true}   # screenshots for OCR, images, self-heal
+text_detection:
+  - rapidocr: {enabled: true}              # extra: rapidocr
+image_detection:
+  - templatematch: {enabled: true}
+log_level: INFO
+file_log: true
+json_log: true">Copy</button><pre><code><span class="c-mod">driver_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">appium</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+      <span class="c-mod">url</span><span class="c-dim">:</span> <span class="c-lit">"http://127.0.0.1:4723"</span>       <span class="c-dim"> # required; the Appium server</span>
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>                       <span class="c-dim"> # must not be empty</span>
+        <span class="c-mod">platformName</span><span class="c-dim">:</span> Android             <span class="c-dim"> # required; picks the Android profile</span>
+        <span class="c-mod">automationName</span><span class="c-dim">:</span> UiAutomator2
+        <span class="c-mod">deviceName</span><span class="c-dim">:</span> emulator-5554
+       <span class="c-dim"> # udid: emulator-5554              # pin one device when several are connected</span>
+        <span class="c-mod">appPackage</span><span class="c-dim">:</span> com.birch.shop        <span class="c-dim"> # the app Launch App opens</span>
+        <span class="c-mod">appActivity</span><span class="c-dim">:</span> com.birch.shop.MainActivity
+<span class="c-mod">elements_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">appium_find_element</span><span class="c-dim">:</span> {enabled: true}  <span class="c-dim"> # XPath, accessibility id, class</span>
+  - <span class="c-mod">appium_page_source</span><span class="c-dim">:</span>  {enabled: true}  <span class="c-dim"> # UI tree search (uses strict_element_match)</span>
+  - <span class="c-mod">appium_screenshot</span><span class="c-dim">:</span>   {enabled: true}  <span class="c-dim"> # screenshots for OCR, images, self-heal</span>
+<span class="c-mod">text_detection</span><span class="c-dim">:</span>
+  - <span class="c-mod">rapidocr</span><span class="c-dim">:</span> {enabled: true}             <span class="c-dim"> # extra: rapidocr</span>
+<span class="c-mod">image_detection</span><span class="c-dim">:</span>
+  - <span class="c-mod">templatematch</span><span class="c-dim">:</span> {enabled: true}
+<span class="c-mod">log_level</span><span class="c-dim">:</span> INFO
+<span class="c-mod">file_log</span><span class="c-dim">:</span> <span class="c-info">true</span>
+<span class="c-mod">json_log</span><span class="c-dim">:</span> <span class="c-info">true</span></code></pre></figure>
+<p>Before <code class="ic">optics execute</code>, Optics checks that the Appium server answers. If the server is on this computer, it also checks that <code class="ic">adb devices</code> lists a device.</p></div><div class="tab-pane" role="tabpanel" id="tabs-platform-p1" aria-labelledby="tabs-platform-t1" hidden><figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="driver_sources:
+  - appium:
+      enabled: true
+      url: &quot;http://127.0.0.1:4723&quot;
+      capabilities:
+        platformName: iOS                  # picks the iOS profile
+        automationName: XCUITest
+        deviceName: &quot;iPhone 15&quot;
+        bundleId: com.birch.shop           # required on iOS
+        # udid: &lt;device udid&gt;              # for a real device
+elements_sources:
+  - appium_find_element: {enabled: true}
+  - appium_page_source:  {enabled: true}
+  - appium_screenshot:   {enabled: true}
+log_level: INFO
+file_log: true">Copy</button><pre><code><span class="c-mod">driver_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">appium</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+      <span class="c-mod">url</span><span class="c-dim">:</span> <span class="c-lit">"http://127.0.0.1:4723"</span>
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>
+        <span class="c-mod">platformName</span><span class="c-dim">:</span> iOS                 <span class="c-dim"> # picks the iOS profile</span>
+        <span class="c-mod">automationName</span><span class="c-dim">:</span> XCUITest
+        <span class="c-mod">deviceName</span><span class="c-dim">:</span> <span class="c-lit">"iPhone 15"</span>
+        <span class="c-mod">bundleId</span><span class="c-dim">:</span> com.birch.shop          <span class="c-dim"> # required on iOS</span>
+       <span class="c-dim"> # udid: &lt;device udid&gt;              # for a real device</span>
+<span class="c-mod">elements_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">appium_find_element</span><span class="c-dim">:</span> {enabled: true}
+  - <span class="c-mod">appium_page_source</span><span class="c-dim">:</span>  {enabled: true}
+  - <span class="c-mod">appium_screenshot</span><span class="c-dim">:</span>   {enabled: true}
+<span class="c-mod">log_level</span><span class="c-dim">:</span> INFO
+<span class="c-mod">file_log</span><span class="c-dim">:</span> <span class="c-info">true</span></code></pre></figure>
+<p><code class="ic">optics doctor</code> fails an iOS project without <code class="ic">bundleId</code>. The preflight checks only the Appium server.</p></div><div class="tab-pane" role="tabpanel" id="tabs-platform-p2" aria-labelledby="tabs-platform-t2" hidden><p>Use Playwright unless you already run a Selenium Grid. It needs no server.</p>
+<figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml (Playwright)</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="driver_sources:
+  - playwright:
+      enabled: true                        # no url and no server
+      capabilities:
+        browser: chromium                  # or firefox, webkit
+        headless: false                    # true: no window
+elements_sources:
+  - playwright_find_element: {enabled: true}
+  - playwright_page_source:  {enabled: true}
+  - playwright_screenshot:   {enabled: true}
+log_level: INFO">Copy</button><pre><code><span class="c-mod">driver_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">playwright</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true                       </span><span class="c-dim"> # no url and no server</span>
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>
+        <span class="c-mod">browser</span><span class="c-dim">:</span> chromium                 <span class="c-dim"> # or firefox, webkit</span>
+        <span class="c-mod">headless</span><span class="c-dim">:</span> <span class="c-info">false                   </span><span class="c-dim"> # true: no window</span>
+<span class="c-mod">elements_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">playwright_find_element</span><span class="c-dim">:</span> {enabled: true}
+  - <span class="c-mod">playwright_page_source</span><span class="c-dim">:</span>  {enabled: true}
+  - <span class="c-mod">playwright_screenshot</span><span class="c-dim">:</span>   {enabled: true}
+<span class="c-mod">log_level</span><span class="c-dim">:</span> INFO</code></pre></figure>
+<p>Open your site with a module step such as <code class="ic">Launch App,https://birch.example</code>.</p>
+<figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml (Selenium)</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="driver_sources:
+  - selenium:
+      enabled: true
+      url: &quot;http://localhost:4444/wd/hub&quot;  # the Selenium server or Grid
+      capabilities:                        # must not be empty
+        browserName: chrome                # required: chrome or firefox
+        browserURL: &quot;https://birch.example&quot;  # opened when the session starts
+elements_sources:
+  - selenium_find_element: {enabled: true}
+  - selenium_page_source:  {enabled: true}
+  - selenium_screenshot:   {enabled: true}
+log_level: INFO">Copy</button><pre><code><span class="c-mod">driver_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">selenium</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+      <span class="c-mod">url</span><span class="c-dim">:</span> <span class="c-lit">"http://localhost:4444/wd/hub"</span> <span class="c-dim"> # the Selenium server or Grid</span>
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>                       <span class="c-dim"> # must not be empty</span>
+        <span class="c-mod">browserName</span><span class="c-dim">:</span> chrome               <span class="c-dim"> # required: chrome or firefox</span>
+        <span class="c-mod">browserURL</span><span class="c-dim">:</span> <span class="c-lit">"https://birch.example"</span> <span class="c-dim"> # opened when the session starts</span>
+<span class="c-mod">elements_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">selenium_find_element</span><span class="c-dim">:</span> {enabled: true}
+  - <span class="c-mod">selenium_page_source</span><span class="c-dim">:</span>  {enabled: true}
+  - <span class="c-mod">selenium_screenshot</span><span class="c-dim">:</span>   {enabled: true}
+<span class="c-mod">log_level</span><span class="c-dim">:</span> INFO</code></pre></figure>
+<p>Selenium won't start with empty <code class="ic">capabilities</code> or without <code class="ic">browserName</code>. The file <code class="ic">optics configure</code> writes for <code class="ic">web-selenium</code> has <code class="ic">capabilities: {}</code>, so add <code class="ic">browserName</code> before you run.</p>
+<p>Chrome starts with <code class="ic">--disable-blink-features=AutomationControlled</code> and without the automation switch, so <code class="ic">navigator.webdriver</code> is <code class="ic">false</code>. Optics adds no other Chrome argument. In a Linux container or in CI, pass <code class="ic">--no-sandbox</code> and <code class="ic">--disable-dev-shm-usage</code> in <code class="ic">goog:chromeOptions</code>:</p>
+<figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml (Selenium in a container)</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="driver_sources:
+  - selenium:
+      enabled: true
+      url: &quot;http://localhost:4444/wd/hub&quot;
+      capabilities:
+        browserName: chrome
+        goog:chromeOptions:
+          args: [&quot;--headless=new&quot;, &quot;--no-sandbox&quot;, &quot;--disable-dev-shm-usage&quot;]">Copy</button><pre><code><span class="c-mod">driver_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">selenium</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+      <span class="c-mod">url</span><span class="c-dim">:</span> <span class="c-lit">"http://localhost:4444/wd/hub"</span>
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>
+        <span class="c-mod">browserName</span><span class="c-dim">:</span> chrome
+        goog:chromeOptions:
+          <span class="c-mod">args</span><span class="c-dim">:</span> [<span class="c-lit">"--headless=new"</span>, <span class="c-lit">"--no-sandbox"</span>, <span class="c-lit">"--disable-dev-shm-usage"</span>]</code></pre></figure>
+<p>Optics sends these arguments with its own. It sends the other keys of <code class="ic">goog:chromeOptions</code>, such as <code class="ic">excludeSwitches</code>, to the browser as well.</p></div></div>
+<h3 id="appium-capabilities">Appium capabilities<a class="anchor" href="#appium-capabilities" aria-label="Link to this section">#</a></h3>
+<p>Optics reads <code class="ic">platformName</code>, the app id and <code class="ic">browserName</code>. It passes every other capability to Appium unchanged. You can write any key with the <code class="ic">appium:</code> prefix, for example <code class="ic">appium:udid</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>platformName</th><th>App id capability</th><th>Defaults Optics adds (your values win)</th></tr></thead><tbody><tr><td><code class="ic">Android</code></td><td><code class="ic">appPackage</code> and <code class="ic">appActivity</code></td><td><code class="ic">newCommandTimeout: 3600</code>, <code class="ic">noReset: true</code>, <code class="ic">forceAppLaunch: true</code>, <code class="ic">shouldTerminateApp: true</code>, <code class="ic">nativeWebScreenshot: true</code>, <code class="ic">connectHardwareKeyboard: true</code>, <code class="ic">ignoreHiddenApiPolicyError: true</code> and <code class="ic">settings: {waitForIdleTimeout: 1000}</code></td></tr><tr><td><code class="ic">iOS</code></td><td><code class="ic">bundleId</code></td><td>The same defaults without <code class="ic">ignoreHiddenApiPolicyError</code>, with <code class="ic">ensureWebviewsHavePages: true</code> and <code class="ic">settings: {waitForIdleTimeout: 1}</code></td></tr><tr><td><code class="ic">TizenTV</code></td><td><code class="ic">appPackage</code></td><td><code class="ic">newCommandTimeout: 3600</code>, <code class="ic">rcMode: remote</code>, <code class="ic">noReset: true</code></td></tr><tr><td><code class="ic">LGTV</code></td><td><code class="ic">appId</code></td><td><code class="ic">newCommandTimeout: 600</code>, <code class="ic">rcMode: rc</code>, <code class="ic">useSecureWebsocket: true</code>, <code class="ic">autoExtendDevMode: false</code>, <code class="ic">noReset: true</code></td></tr><tr><td><code class="ic">Mac</code>, <code class="ic">Linux</code>, <code class="ic">Windows</code></td><td><code class="ic">app</code>, or <code class="ic">appName</code> to attach to a running app</td><td><code class="ic">automationName: Xa11y</code>, <code class="ic">newCommandTimeout: 3600</code></td></tr></tbody></table></div>
+<p>Any other <code class="ic">platformName</code> fails with <a href="../../docs/reference/errors#e01-driver-and-session">E0104</a>. Optics waits up to 300 seconds for Appium to create a session. To attach to an Appium session that is already running, add <code class="ic">appium:existingSessionId</code>. Optics starts a new session if it cannot attach.</p>
+<p><strong>Idle wait.</strong> Before each action, Appium waits until the app is idle. <code class="ic">waitForIdleTimeout</code> sets the limit: 1000 ms on Android and 1 s on iOS. Optics merges your <code class="ic">appium:settings</code> with its defaults key by key. Set <code class="ic">0</code> to turn off the wait:</p>
+<figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="capabilities:
+  appium:settings:
+    waitForIdleTimeout: 0">Copy</button><pre><code><span class="c-mod">capabilities</span><span class="c-dim">:</span>
+  appium:settings:
+    <span class="c-mod">waitForIdleTimeout</span><span class="c-dim">:</span> <span class="c-info">0</span></code></pre></figure>
+<p><strong>Web pages.</strong> These defaults let <code class="ic">appium_web</code> read web pages quickly:</p>
+<div class="table-wrap"><table><thead><tr><th>platformName</th><th>Defaults</th></tr></thead><tbody><tr><td><code class="ic">Android</code></td><td><code class="ic">ensureWebviewsHavePages: false</code>, <code class="ic">extractChromeAndroidPackageFromContextName: true</code></td></tr><tr><td><code class="ic">iOS</code></td><td><code class="ic">includeSafariInWebviews: true</code>, <code class="ic">additionalWebviewBundleIds: ["*"]</code>, <code class="ic">webviewConnectRetries: 3</code>, <code class="ic">webviewAtomWaitTimeout: 5000</code></td></tr></tbody></table></div>
+<p>The iOS defaults apply only to app sessions. With <code class="ic">browserName</code> or <code class="ic">autoWebview</code>, the session starts in the browser and Optics leaves them out. See <a href="../../docs/platforms/mobile-web">Test mobile websites</a>.</p>
+<h3 id="playwright-capabilities">Playwright capabilities<a class="anchor" href="#playwright-capabilities" aria-label="Link to this section">#</a></h3>
+<p>Optics reads each key from <code class="ic">capabilities</code> or from the top level of the <code class="ic">playwright</code> entry. <a href="../../docs/platforms/web">Web</a> shows how to use them.</p>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">browser</code></td><td><code class="ic">chromium</code></td><td><code class="ic">chromium</code>, <code class="ic">firefox</code> or <code class="ic">webkit</code>. <code class="ic">optics setup</code> downloads only Chromium.</td></tr><tr><td><code class="ic">headless</code></td><td><code class="ic">false</code></td><td><code class="ic">true</code> starts the browser without a window. A remote browser ignores it.</td></tr><tr><td><code class="ic">channel</code></td><td>None</td><td><code class="ic">chrome</code>, <code class="ic">chrome-beta</code> or <code class="ic">msedge</code>. Starts that installed browser in place of Playwright's Chromium. A remote browser ignores it.</td></tr><tr><td><code class="ic">profile</code></td><td>None</td><td>A local Chrome or Edge profile: its directory (<code class="ic">Default</code>, <code class="ic">Profile 1</code>), its name or its account email. The run starts with a copy of its sign-ins. Not with <code class="ic">url</code>, <code class="ic">storage_state</code> or <code class="ic">user_data_dir</code>. See <a href="../../docs/platforms/web#start-signed-in-with-a-browser-profile">Start signed in with a browser profile</a>.</td></tr><tr><td><code class="ic">user_data_dir</code></td><td>None</td><td>A folder that the browser keeps as its user data directory. Sign-ins stay from run to run. Not with <code class="ic">url</code>, <code class="ic">storage_state</code> or <code class="ic">profile</code>. A path that starts with <code class="ic">./</code> must exist.</td></tr><tr><td><code class="ic">viewport</code></td><td><code class="ic">{width: 1280, height: 800}</code></td><td>The page size. It replaces the screen size of a <code class="ic">device</code>.</td></tr><tr><td><code class="ic">device</code></td><td>None</td><td>A Playwright device name, such as <code class="ic">"iPhone 15"</code>. It sets the screen size, user agent and touch input. An unknown name fails with <a href="../../docs/reference/errors#e05-files-and-config">E0501</a>. See <a href="../../docs/platforms/web#emulate-a-phone">Emulate a phone</a>.</td></tr><tr><td><code class="ic">storage_state</code></td><td>None</td><td>A browser state file that Playwright saved, relative to the project folder. The run starts with its cookies and storage. Not with <code class="ic">profile</code> or <code class="ic">user_data_dir</code>. See <a href="../../docs/platforms/web#start-signed-in-from-a-saved-file">Start signed in from a saved file</a>.</td></tr><tr><td><code class="ic">protocol</code></td><td><code class="ic">cdp</code></td><td>How Optics connects to the browser in <code class="ic">url</code>: <code class="ic">cdp</code> (Chromium only) or <code class="ic">playwright</code>. See <a href="../../docs/platforms/web#use-a-remote-browser">Use a remote browser</a>.</td></tr><tr><td><code class="ic">headers</code></td><td>None</td><td>HTTP headers for the connection to a remote browser, as <code class="ic">{name: value}</code>.</td></tr><tr><td><code class="ic">context</code></td><td><code class="ic">new</code></td><td><code class="ic">existing</code> uses the remote browser's own context and open tab. You cannot use it with <code class="ic">device</code> or <code class="ic">storage_state</code>.</td></tr><tr><td><code class="ic">element_timeout_ms</code></td><td><code class="ic">10000</code></td><td>The wait for an element before an action.</td></tr><tr><td><code class="ic">navigation_timeout_ms</code></td><td><code class="ic">60000</code></td><td>The limit for a page load from Launch App or Go Back.</td></tr><tr><td><code class="ic">navigation_wait_until</code></td><td><code class="ic">domcontentloaded</code></td><td>The load event that a page load waits for: <code class="ic">domcontentloaded</code>, <code class="ic">load</code>, <code class="ic">networkidle</code> or <code class="ic">commit</code>.</td></tr><tr><td><code class="ic">settle_timeout_ms</code></td><td><code class="ic">3000</code></td><td>The wait for the page to stop changes before Optics reads it. <code class="ic">0</code> turns it off.</td></tr><tr><td><code class="ic">connect_timeout_ms</code></td><td><code class="ic">90000</code></td><td>The limit for the connection to a remote browser.</td></tr><tr><td><code class="ic">action_timeout_ms</code></td><td><code class="ic">15000</code></td><td>The limit for each other browser call, such as a click at coordinates, a key press, a scroll, a screenshot or a script. Optics also adds it as a margin on top of the other limits.</td></tr></tbody></table></div>
+<p>Optics ignores a capability that it does not know and logs a warning. Local Chromium starts without the automation flags, so <code class="ic">navigator.webdriver</code> is <code class="ic">false</code>.</p>
+<p>Set <code class="ic">url</code> on the entry to connect to a remote browser instead of starting one. <code class="ic">${NAME}</code> in <code class="ic">url</code> or in a <code class="ic">headers</code> value is read from the environment. If the variable is not set, the run stops with E0501. Sessions that <code class="ic">optics serve</code> and <code class="ic">optics mcp</code> start refuse <code class="ic">${NAME}</code> in <code class="ic">url</code> and <code class="ic">headers</code>, a <code class="ic">storage_state</code> file path and <code class="ic">user_data_dir</code>. They accept <code class="ic">profile</code> only from <code class="ic">optics mcp</code> on stdio.</p>
+<h2 id="tv">TV<a class="anchor" href="#tv" aria-label="Link to this section">#</a></h2>
+<p>Android TV uses the Android example. Samsung and LG TVs use Appium's TV drivers:</p>
+<figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml (Samsung Tizen)</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="driver_sources:
+  - appium:
+      enabled: true
+      url: &quot;http://localhost:4723&quot;
+      capabilities:
+        platformName: TizenTV
+        appium:automationName: TizenTV
+        appium:deviceAddress: 192.168.1.50
+        appium:rcToken: &quot;14184553&quot;
+        appium:appPackage: com.birch.tv
+        appium:app: /path/to/birch.wgt
+        appium:chromedriverExecutableDir: /path/to/chromedrivers
+elements_sources:
+  - appium_find_element: {enabled: true}">Copy</button><pre><code><span class="c-mod">driver_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">appium</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+      <span class="c-mod">url</span><span class="c-dim">:</span> <span class="c-lit">"http://localhost:4723"</span>
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>
+        <span class="c-mod">platformName</span><span class="c-dim">:</span> TizenTV
+        appium:automationName: TizenTV
+        appium:deviceAddress: 192.168.1.50
+        appium:rcToken: <span class="c-lit">"14184553"</span>
+        appium:appPackage: com.birch.tv
+        appium:app: /path/to/birch.wgt
+        appium:chromedriverExecutableDir: /path/to/chromedrivers
+<span class="c-mod">elements_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">appium_find_element</span><span class="c-dim">:</span> {enabled: true}</code></pre></figure>
+<figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml (LG webOS)</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="driver_sources:
+  - appium:
+      enabled: true
+      url: &quot;http://localhost:4723&quot;
+      capabilities:
+        platformName: LGTV
+        appium:automationName: webOS
+        appium:deviceHost: 192.168.1.50
+        appium:appId: com.birch.tv
+elements_sources:
+  - appium_find_element: {enabled: true}
+  - appium_screenshot: {enabled: true}">Copy</button><pre><code><span class="c-mod">driver_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">appium</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+      <span class="c-mod">url</span><span class="c-dim">:</span> <span class="c-lit">"http://localhost:4723"</span>
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>
+        <span class="c-mod">platformName</span><span class="c-dim">:</span> LGTV
+        appium:automationName: webOS
+        appium:deviceHost: 192.168.1.50
+        appium:appId: com.birch.tv
+<span class="c-mod">elements_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">appium_find_element</span><span class="c-dim">:</span> {enabled: true}
+  - <span class="c-mod">appium_screenshot</span><span class="c-dim">:</span> {enabled: true}</code></pre></figure>
+<p>On Tizen and webOS, <code class="ic">appium_find_element</code> finds <code class="ic">text=</code> and <code class="ic">css=</code> locators in the app's DOM, and the element keywords press remote keys to move the focus. Touch keywords fail with <a href="../../docs/reference/errors#e01-driver-and-session">E0105</a>. A Tizen TV needs <code class="ic">camera_screenshot</code> in place of <code class="ic">appium_screenshot</code>. See <a href="../../docs/platforms/tv">Test TV apps</a>.</p>
+<h2 id="desktop">Desktop<a class="anchor" href="#desktop" aria-label="Link to this section">#</a></h2>
+<p>macOS, Linux and Windows apps use the <code class="ic">appium</code> driver with appium-xa11y-driver on the computer that shows the app:</p>
+<figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml (macOS)</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="driver_sources:
+  - appium:
+      enabled: true
+      url: &quot;http://127.0.0.1:4723&quot;
+      capabilities:
+        platformName: Mac              # or Linux, Windows
+        automationName: Xa11y
+        app: com.apple.TextEdit        # an app name, bundle id or .app path on macOS, an executable elsewhere
+        appArguments: [&quot;-ApplePersistenceIgnoreState&quot;, &quot;YES&quot;]
+elements_sources:
+  - appium_find_element: {enabled: true}
+  - appium_page_source: {enabled: true}
+  - appium_screenshot: {enabled: true}">Copy</button><pre><code><span class="c-mod">driver_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">appium</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+      <span class="c-mod">url</span><span class="c-dim">:</span> <span class="c-lit">"http://127.0.0.1:4723"</span>
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>
+        <span class="c-mod">platformName</span><span class="c-dim">:</span> Mac             <span class="c-dim"> # or Linux, Windows</span>
+        <span class="c-mod">automationName</span><span class="c-dim">:</span> Xa11y
+        <span class="c-mod">app</span><span class="c-dim">:</span> com.apple.TextEdit       <span class="c-dim"> # an app name, bundle id or .app path on macOS, an executable elsewhere</span>
+        <span class="c-mod">appArguments</span><span class="c-dim">:</span> [<span class="c-lit">"-ApplePersistenceIgnoreState"</span>, <span class="c-lit">"YES"</span>]
+<span class="c-mod">elements_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">appium_find_element</span><span class="c-dim">:</span> {enabled: true}
+  - <span class="c-mod">appium_page_source</span><span class="c-dim">:</span> {enabled: true}
+  - <span class="c-mod">appium_screenshot</span><span class="c-dim">:</span> {enabled: true}</code></pre></figure>
+<p>A desktop session needs <code class="ic">app</code> or <code class="ic">appName</code> when it starts. Without them, it fails with <a href="../../docs/reference/errors#e01-driver-and-session">E0104</a>. The driver also reads <code class="ic">launchTimeout</code>, <code class="ic">terminateOnDelete</code> and <code class="ic">failureArtifacts</code>. See <a href="../../docs/platforms/desktop#write-config-yaml">Write config.yaml</a> for each capability and the app id on each OS.</p>
+<h2 id="ble-and-camera">BLE and camera<a class="anchor" href="#ble-and-camera" aria-label="Link to this section">#</a></h2>
+<p>The <code class="ic">ble</code> driver taps and types through an <a href="https://github.com/chinmayajha/airhand/tree/v0.1.2#quick-start" rel="noopener">airhand</a> dongle. The device sees a Bluetooth keyboard, mouse and media remote. A camera, a screenshot URL or a frame server gives the screen, and Optics finds elements with OCR or image templates. <a href="../../docs/platforms/production">Test production devices</a> gives the full procedure.</p>
+<figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="driver_sources:
+  - ble:
+      enabled: true
+      capabilities:
+        platform: ios                     # ios, android, macos, windows or linux
+        frame: {width: 1170, height: 2532}
+elements_sources:
+  - camera_screenshot:
+      enabled: true
+      capabilities:
+        camera_index: 0                   # a webcam, or url: for a screenshot URL or a TCP frame server
+        find_screen: brightness
+        out_width: 1170
+        out_height: 2532
+text_detection:
+  - apple_vision: {enabled: true}         # rapidocr on Linux and Windows
+image_detection:
+  - templatematch: {enabled: true}">Copy</button><pre><code><span class="c-mod">driver_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">ble</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>
+        <span class="c-mod">platform</span><span class="c-dim">:</span> ios                    <span class="c-dim"> # ios, android, macos, windows or linux</span>
+        <span class="c-mod">frame</span><span class="c-dim">:</span> {width: 1170, height: 2532}
+<span class="c-mod">elements_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">camera_screenshot</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>
+        <span class="c-mod">camera_index</span><span class="c-dim">:</span> <span class="c-info">0                  </span><span class="c-dim"> # a webcam, or url: for a screenshot URL or a TCP frame server</span>
+        <span class="c-mod">find_screen</span><span class="c-dim">:</span> brightness
+        <span class="c-mod">out_width</span><span class="c-dim">:</span> <span class="c-info">1170</span>
+        <span class="c-mod">out_height</span><span class="c-dim">:</span> <span class="c-info">2532</span>
+<span class="c-mod">text_detection</span><span class="c-dim">:</span>
+  - <span class="c-mod">apple_vision</span><span class="c-dim">:</span> {enabled: true}        <span class="c-dim"> # rapidocr on Linux and Windows</span>
+<span class="c-mod">image_detection</span><span class="c-dim">:</span>
+  - <span class="c-mod">templatematch</span><span class="c-dim">:</span> {enabled: true}</code></pre></figure>
+<div class="table-wrap"><table><thead><tr><th><code class="ic">ble</code> capability</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">platform</code></td><td>Required</td><td><code class="ic">ios</code>, <code class="ic">android</code>, <code class="ic">macos</code>, <code class="ic">windows</code> or <code class="ic">linux</code>. It selects the keys for Back, Home, search and select all.</td></tr><tr><td><code class="ic">frame</code></td><td>Required</td><td><code class="ic">{width, height}</code>: the size in pixels of the positions that keywords use. Use the camera frame size. Without a camera, use the screen size of the device.</td></tr><tr><td><code class="ic">serial</code></td><td>None</td><td>The USB serial number of the dongle. Set it when more than one dongle is plugged in.</td></tr><tr><td><code class="ic">port</code></td><td>None</td><td>A fixed serial port (<code class="ic">/dev/cu.usbmodem1101</code>, <code class="ic">COM5</code>) in place of <code class="ic">serial</code>. Set one of the two, not both. <code class="ic">optics serve</code> and <code class="ic">optics mcp</code> refuse it.</td></tr><tr><td><code class="ic">host</code></td><td>None</td><td>The Bluetooth name or address of the paired device to drive. The dongle lets only that device connect. A device that the dongle cannot choose stops the run with <code class="ic">E0501</code>. See <a href="../../docs/platforms/production#ble-driver"><code class="ic">ble</code> driver</a>.</td></tr><tr><td><code class="ic">launch</code></td><td>The default of the platform</td><td>The methods that <code class="ic">Launch App</code> tries, in sequence: <code class="ic">launcher_key</code>, <code class="ic">drawer_search</code>, <code class="ic">drawer_tap</code>, <code class="ic">search_key</code>, <code class="ic">home_icon</code>, <code class="ic">drawer_list</code>. See <a href="../../docs/platforms/production#open-apps">Open apps</a>.</td></tr><tr><td><code class="ic">app_search</code></td><td>None</td><td>Android only. The position <code class="ic">{x, y}</code> of the search box in the app drawer, in <code class="ic">frame</code> pixels. With a camera, <code class="ic">drawer_search</code> finds the search box without it.</td></tr></tbody></table></div>
+<p>The driver refuses the settings of the driver before 1.11.5: <code class="ic">device_id</code>, <code class="ic">pixel_width</code>, <code class="ic">pixel_height</code>, <code class="ic">mickeys_width</code>, <code class="ic">mickeys_height</code>, <code class="ic">x_invert</code> and <code class="ic">y_invert</code>. See <a href="../../docs/platforms/production#migrate-from-the-v1-driver">Migrate from the v1 driver</a>.</p>
+<div class="table-wrap"><table><thead><tr><th><code class="ic">camera_screenshot</code> capability</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">camera_index</code></td><td>None</td><td>The webcam number. Use this or <code class="ic">url</code>.</td></tr><tr><td><code class="ic">camera_width</code>, <code class="ic">camera_height</code></td><td>The largest size of the camera</td><td>The size that the webcam captures at. Set both or neither.</td></tr><tr><td><code class="ic">url</code></td><td>None</td><td>An <code class="ic">http://</code> or <code class="ic">https://</code> URL that Optics fetches with <code class="ic">GET</code>, or a TCP frame server as <code class="ic">ip:port</code>.</td></tr><tr><td><code class="ic">token</code></td><td>None</td><td>HTTP only. Optics sends it as <code class="ic">Authorization: Bearer &lt;token&gt;</code>. Optics masks it in logs.</td></tr><tr><td><code class="ic">header_size</code></td><td><code class="ic">8</code></td><td>TCP only. Bytes in the length header of the frame server: <code class="ic">4</code> or <code class="ic">8</code>.</td></tr><tr><td><code class="ic">byte_order</code></td><td><code class="ic">little</code></td><td>TCP only. The byte order of the length header: <code class="ic">little</code> or <code class="ic">big</code>.</td></tr><tr><td><code class="ic">find_screen</code></td><td>None</td><td><code class="ic">auto</code>, <code class="ic">brightness</code>, <code class="ic">frame</code> or <code class="ic">pointer</code>: Optics finds the corners of the screen in the camera frame. <code class="ic">pointer</code> also finds a dark screen, and needs a <code class="ic">ble</code> driver on a platform other than <code class="ic">android</code>. <code class="ic">auto</code> tries <code class="ic">brightness</code>, then <code class="ic">pointer</code> when the driver shows a pointer. See <a href="../../docs/platforms/production#find-the-screen">Find the screen</a>.</td></tr><tr><td><code class="ic">deskew_corners</code></td><td>None</td><td>The four corners of the screen in the camera frame, as <code class="ic">"x,y"</code>: top left, top right, bottom right, bottom left. Set this or <code class="ic">find_screen</code>, not both.</td></tr><tr><td><code class="ic">out_width</code>, <code class="ic">out_height</code></td><td><code class="ic">1080</code>, <code class="ic">1920</code></td><td>The size of the frame, at most <code class="ic">8192</code> on each side. Set the screen size of the device. If you set them without <code class="ic">find_screen</code> or <code class="ic">deskew_corners</code>, Optics scales each frame to this size.</td></tr><tr><td><code class="ic">rotation</code></td><td>None</td><td><code class="ic">clockwise</code> or <code class="ic">counterclockwise</code>: a quarter turn after Optics cuts out the screen.</td></tr></tbody></table></div>
+<p>With an HTTP URL, Optics decodes the body as an image. Any status other than 200 fails with the status and the <code class="ic">code</code> and <code class="ic">message</code> of the JSON reply of the server. Optics does not follow redirects, so the token goes to no other server.</p>
+<p>If you set neither <code class="ic">url</code> nor <code class="ic">camera_index</code>, Optics reads these environment variables. A value in config.yaml wins over a variable.</p>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Used for</th></tr></thead><tbody><tr><td><code class="ic">WEBCAM_SCREENSHOT_URL</code></td><td>The screenshot URL.</td></tr><tr><td><code class="ic">WEBCAM_SCREENSHOT_TOKEN</code></td><td>The bearer token for <code class="ic">WEBCAM_SCREENSHOT_URL</code>. Optics sends it to no other URL.</td></tr><tr><td><code class="ic">WEBCAM_SCREENSHOT_TCP_PORT</code></td><td>A TCP frame server at <code class="ic">127.0.0.1</code> on this port. Optics uses it when <code class="ic">WEBCAM_SCREENSHOT_URL</code> is not set.</td></tr></tbody></table></div>
+<p>For a <code class="ic">url</code> in config.yaml, set <code class="ic">token</code> too. Keep the token out of the file: <code class="ic">token: ${WEBCAM_SCREENSHOT_TOKEN}</code>. A <code class="ic">url</code> with no <code class="ic">token</code> sends no token, and Optics logs a warning.</p>
+<p>Optics checks <code class="ic">deskew_corners</code>, <code class="ic">find_screen</code> and <code class="ic">rotation</code> when the session starts. Four points that are not the corners of a convex screen, in order, stop the run. A <code class="ic">rotation</code> value other than <code class="ic">clockwise</code> or <code class="ic">counterclockwise</code> also stops the run.</p>
+<p>A frame must arrive within 15 seconds. An HTTP reply or a TCP frame larger than 64 MiB fails with <a href="../../docs/reference/errors#e03-screenshots">E0304</a>. When the camera does not see the screen, because the screen is off or the device moved, the run stops with <code class="ic">E0305</code>.</p>
+<div class="table-wrap"><table><thead><tr><th><code class="ic">usb_screenshot</code> capability</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">serial</code></td><td>None</td><td>The Android serial or the iOS UDID. Set it when more than one phone is attached.</td></tr><tr><td><code class="ic">platform</code></td><td>The <code class="ic">platform</code> of the driver</td><td><code class="ic">android</code> (<code class="ic">adb</code>) or <code class="ic">ios</code> (<code class="ic">xcrun devicectl</code>). Set it when no <code class="ic">ble</code> driver is enabled.</td></tr></tbody></table></div>
+<p><code class="ic">usb_screenshot</code> reads the screen of a phone on USB and does no taps. See <a href="../../docs/platforms/production#screen-over-usb">Screen over USB</a>.</p>
+<p>There is no UI tree over Bluetooth, so XPath and UI-tree text do not work. Use text that OCR can read, or image templates. A project with <code class="ic">elements_sources: []</code> uses positions and keys only.</p>
+<h2 id="include-and-exclude">include and exclude<a class="anchor" href="#include-and-exclude" aria-label="Link to this section">#</a></h2>
+<p>Run a subset of test cases. The <a href="../../docs/reference/cli#pick-test-cases"><code class="ic">--include</code> and <code class="ic">--exclude</code> flags</a> do the same for one run and replace these keys.</p>
+<figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="include:
+  - Shopper can*
+exclude:
+  - Shopper can check out">Copy</button><pre><code><span class="c-mod">include</span><span class="c-dim">:</span>
+  - Shopper can*
+<span class="c-mod">exclude</span><span class="c-dim">:</span>
+  - Shopper can check out</code></pre></figure>
+<ul><li>A name must match the full <code class="ic">test_case</code> name. Matching ignores case and extra spaces. <code class="ic">*</code> and <code class="ic">?</code> are wildcards.</li><li>You can set both. Optics applies <code class="ic">include</code> first, then removes the <code class="ic">exclude</code> matches.</li><li>Each name must match a test case. A name that matches nothing stops the run before it starts, with a suggestion for the name.</li><li>Suite Setup, Suite Teardown and the per-test setup and teardown always run. See <a href="../../docs/reference/files#setup-and-teardown">Setup and teardown</a>.</li></ul>
+<h2 id="logging">Logging<a class="anchor" href="#logging" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">log_level</code></td><td><code class="ic">INFO</code></td><td>The level for the console and the log files. Set <code class="ic">DEBUG</code> while you write tests, to see every strategy Optics tries. Use <code class="ic">INFO</code> or <code class="ic">WARNING</code> for regular runs.</td></tr><tr><td><code class="ic">file_log</code></td><td><code class="ic">false</code></td><td>Writes <code class="ic">internal_logs.log</code> and <code class="ic">execution_logs.log</code> to the output folder. Each rotates at 10 MB and keeps 10 old files.</td></tr><tr><td><code class="ic">log_path</code></td><td>None</td><td>Sends both logs to this one file.</td></tr><tr><td><code class="ic">json_log</code></td><td><code class="ic">false</code></td><td>Writes <code class="ic">logs.json</code>: a list of events with name, status, timings and log lines for each test case, module and keyword.</td></tr><tr><td><code class="ic">json_path</code></td><td>None</td><td>Writes the JSON events here instead.</td></tr><tr><td><code class="ic">console</code></td><td><code class="ic">true</code></td><td>No effect.</td></tr></tbody></table></div>
+<p>With <code class="ic">file_log: true</code> and no <code class="ic">execution_output_path</code>, Optics also writes a copy of both logs to <code class="ic">logs/</code> in the folder you ran <code class="ic">optics</code> from.</p>
+<p>Optics masks secrets as <code class="ic">****</code> in the console, the log files, the result tree and the <strong>Failures</strong> box:</p>
+<ul><li>Values you write with the <code class="ic">@:</code> prefix, such as <code class="ic">@:s3cret</code>. After the step runs, Optics also masks the value without the prefix.</li><li>Values that <code class="ic">store_as</code> keeps under a secret name. A name is secret if it contains one of these words: <code class="ic">pass</code>, <code class="ic">password</code>, <code class="ic">passwd</code>, <code class="ic">passcode</code>, <code class="ic">pwd</code>, <code class="ic">pin</code>, <code class="ic">otp</code>, <code class="ic">secret</code>, <code class="ic">token</code>, <code class="ic">key</code>, <code class="ic">apikey</code>, <code class="ic">auth</code>, <code class="ic">authorization</code>, <code class="ic">bearer</code> or <code class="ic">credential</code>. <code class="ic">password1</code> and <code class="ic">myAPIToken</code> are secret names. Optics masks only values of 4 or more characters, also values with <code class="ic">@:</code>.</li><li>Text values in config.yaml under a secret name, such as <code class="ic">appium:keystorePassword</code>. Also the values of environment variables with a secret name, such as <code class="ic">HUB_TOKEN</code>. A key that ends in <code class="ic">_env</code>, such as <code class="ic">api_key_env</code>, holds the name of a variable and is not a secret.</li><li>Passwords in URLs (<code class="ic">https://user:****@host</code>) and query parameters with a secret name (<code class="ic">?token=****</code>).</li></ul>
+<p>Optics also masks secret-named capability values in the debug logs of Appium and Selenium sessions.</p>
+<p>See <a href="../../docs/run/results">Read results</a>.</p>
+<h2 id="ai-self-heal">ai_self_heal<a class="anchor" href="#ai-self-heal" aria-label="Link to this section">#</a></h2>
+<p>When an element can't be found, self-heal sends a screenshot to an LLM and lets it try up to five corrective steps, such as scrolling or closing a popup.</p>
+<figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="ai_self_heal: true
+llm_models:
+  - gemini:
+      enabled: true">Copy</button><pre><code><span class="c-mod">ai_self_heal</span><span class="c-dim">:</span> <span class="c-info">true</span>
+<span class="c-mod">llm_models</span><span class="c-dim">:</span>
+  - <span class="c-mod">gemini</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span></code></pre></figure>
+<ul><li>It needs an enabled <code class="ic">llm_models</code> entry, that engine's extra and key, and a screenshot element source such as <code class="ic">appium_screenshot</code>. Without them it does nothing, and the run isn't affected.</li><li>It applies to keywords that find and act on an element: <code class="ic">Press Element</code>, <code class="ic">Enter Text</code>, <code class="ic">Enter Number</code>, <code class="ic">Clear Element Text</code>, <code class="ic">Get Text</code>, <code class="ic">Swipe From Element</code>, <code class="ic">Scroll From Element</code>, <code class="ic">Detect And Press</code> and <code class="ic">Select Dropdown Option</code>. It doesn't apply to assertions.</li><li>A healed step passes. Check the logs for <code class="ic">AI self-heal:</code> lines so a real regression doesn't go unnoticed.</li><li>When the step uses <code class="ic">${name}</code>, Optics sends the element name to the model with the screen. Any engine works, also your own model server with an OpenAI-compatible API. See <a href="../../docs/elements/self-heal#choose-a-model">Choose a model</a>.</li></ul>
+<p><code class="ic">optics serve</code> and <code class="ic">optics mcp</code> ignore this key. They use per-session fields and the <code class="ic">OPTICS_AI_SELF_HEAL</code> variable instead. See <a href="../../docs/elements/self-heal">Self-heal</a>.</p>
+<h2 id="strict-element-match">strict_element_match<a class="anchor" href="#strict-element-match" aria-label="Link to this section">#</a></h2>
+<figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="strict_element_match: true">Copy</button><pre><code><span class="c-mod">strict_element_match</span><span class="c-dim">:</span> <span class="c-info">true</span></code></pre></figure>
+<p>By default the page-source element sources (<code class="ic">appium_page_source</code>, <code class="ic">selenium_page_source</code>, <code class="ic">playwright_page_source</code>) accept close or partial text matches, so <code class="ic">Sign in</code> can match <code class="ic">Sign in with email</code>. OCR also finds text inside a longer word, so <code class="ic">Pay</code> can match <code class="ic">Payment</code>. Set <code class="ic">strict_element_match: true</code> to accept only exact matches, and complete words for OCR. See <a href="../../docs/elements/text-and-images#how-ocr-matches-text">How OCR matches text</a>. Turn it on when similar labels make tests press the wrong element.</p>
+<h2 id="popup-rules">popup_rules<a class="anchor" href="#popup-rules" aria-label="Link to this section">#</a></h2>
+<p>A list of rules for popups that block a step, in the same format as <code class="ic">popup_rules.json</code>. See <a href="../../docs/advanced/popups">Handle popups</a>.</p>
+<figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="popup_rules:
+  - name: rate_prompt
+    detect:
+      text_contains: [&quot;Enjoying Birch?&quot;]
+    action:
+      type: tap
+      target: Not now">Copy</button><pre><code><span class="c-mod">popup_rules</span><span class="c-dim">:</span>
+  - <span class="c-mod">name</span><span class="c-dim">:</span> rate_prompt
+    <span class="c-mod">detect</span><span class="c-dim">:</span>
+      <span class="c-mod">text_contains</span><span class="c-dim">:</span> [<span class="c-lit">"Enjoying Birch?"</span>]
+    <span class="c-mod">action</span><span class="c-dim">:</span>
+      <span class="c-mod">type</span><span class="c-dim">:</span> tap
+      <span class="c-mod">target</span><span class="c-dim">:</span> Not now</code></pre></figure>
+<p>Each <code class="ic">popup_rules.json</code> in the project is read after this key. A rule in a file replaces a rule with the same name here.</p>
+<p>A rule that is not valid stops the run before it starts. The panel shows <code class="ic">Cannot start: E0501</code> and names the rule and the field:</p>
+<figure class="code doc-code no-copy" data-lang="terminal"><pre><code>╭──────────────────────────── Cannot start: E0501 ─────────────────────────────╮
+│ popup_rules['Rate Us'].action.type: Input should be 'tap', 'back', 'alert',  │
+│ 'module' or 'none' (got 'swipe')                                             │
+│                                                                              │
+│ Fix it in birch/config.yaml, then re-run.                                    │
+╰──────────────────────────────────────────────────────────────────────────────╯</code></pre></figure>
+<h2 id="permissions">permissions<a class="anchor" href="#permissions" aria-label="Link to this section">#</a></h2>
+<p>Grants or denies Android app permissions for the app under test, before the app opens. The app then shows no permission prompt.</p>
+<figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="permissions:
+  camera: allow
+  location: deny
+  android.permission.READ_CONTACTS: allow">Copy</button><pre><code><span class="c-mod">permissions</span><span class="c-dim">:</span>
+  <span class="c-mod">camera</span><span class="c-dim">:</span> allow
+  <span class="c-mod">location</span><span class="c-dim">:</span> deny
+  <span class="c-mod">android.permission.READ_CONTACTS</span><span class="c-dim">:</span> allow</code></pre></figure>
+<ul><li>The value is <code class="ic">allow</code> or <code class="ic">deny</code>. Any other value stops the run before it starts with <code class="ic">Cannot start: E0501</code>, for example <code class="ic">permissions.camera: Input should be 'allow' or 'deny' (got 'yes_please')</code>.</li><li>The names are <code class="ic">camera</code>, <code class="ic">location</code>, <code class="ic">notifications</code>, <code class="ic">microphone</code>, <code class="ic">background_location</code>, <code class="ic">contacts</code>, <code class="ic">calendar</code>, <code class="ic">phone</code>, <code class="ic">call_log</code>, <code class="ic">sms</code>, <code class="ic">storage</code>, <code class="ic">photos</code>, <code class="ic">videos</code>, <code class="ic">audio</code>, <code class="ic">bluetooth</code>, <code class="ic">nearby_wifi</code>, <code class="ic">body_sensors</code> and <code class="ic">activity_recognition</code>, or a full <code class="ic">android.permission.*</code> name. An unknown name also stops the run before it starts with E0501, and the message lists the names.</li><li>The capabilities need <code class="ic">appPackage</code>. See <a href="../../docs/platforms/android#grant-permissions-before-launch">Grant permissions before launch</a>.</li><li>On iOS, Optics logs a warning and applies nothing. See <a href="../../docs/platforms/ios#answer-system-alerts">Answer system alerts</a>.</li></ul>
+<h2 id="save-captures">save_captures<a class="anchor" href="#save-captures" aria-label="Link to this section">#</a></h2>
+<figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="save_captures: false">Copy</button><pre><code><span class="c-mod">save_captures</span><span class="c-dim">:</span> <span class="c-info">false</span></code></pre></figure>
+<p>When <code class="ic">false</code>, Optics does not write:</p>
+<ul><li>the files from <code class="ic">Capture Screenshot</code>, <code class="ic">Capture Pagesource</code> and <code class="ic">Get Screen Elements</code>,</li><li>the screenshot before each action, the detection screenshots and the area-of-interest screenshots,</li><li><code class="ic">failed_steps_elements.json</code>.</li></ul>
+<p>Optics still writes the page source logs and the end-of-run screenshot. <code class="ic">optics serve</code> always turns captures off.</p>
+<h2 id="starter-config">Starter config<a class="anchor" href="#starter-config" aria-label="Link to this section">#</a></h2>
+<p><code class="ic">optics init</code> writes a commented config.yaml with every engine disabled. To get started, enable one driver, enable its three element sources, and install the driver's extra with <code class="ic">optics setup --install &lt;name&gt;</code>. See <a href="../../docs/get-started/install">Install Optics</a>.</p>
+        </div>
+        <footer class="doc-foot">
+          <div class="helpful" data-issue="https://github.com/mozarkai/optics-framework/issues/new?title=Docs%3A%20config.yaml&amp;body=Page%3A%20https%3A%2F%2Foptics-framework.org%2Fdocs%2Freference%2Fconfig%0A%0AWhat%20was%20missing%20or%20wrong%3F%0A">
+            <p>Was this page helpful?</p>
+            <div class="helpful-btns">
+              <button type="button" data-vote="yes">Yes</button>
+              <button type="button" data-vote="no">No</button>
+            </div>
+            <p class="helpful-thanks" hidden>Thanks for telling us. <a href="https://github.com/mozarkai/optics-framework/issues/new?title=Docs%3A%20config.yaml&amp;body=Page%3A%20https%3A%2F%2Foptics-framework.org%2Fdocs%2Freference%2Fconfig%0A%0AWhat%20was%20missing%20or%20wrong%3F%0A">Tell us what was missing</a> and we will fix it.</p>
+          </div>
+          <nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="../../docs/reference/cli"><span>Previous</span>CLI</a><a class="pager-next" href="../../docs/reference/files"><span>Next</span>Project files</a></nav>
+          <p class="doc-edit"><a href="https://github.com/mozarkai/optics-framework-org/edit/main/docs/reference/config.md">Edit this page on GitHub</a><a href="https://github.com/mozarkai/optics-framework/issues">Ask a question</a></p>
+        </footer>
+      </article>
+      <nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-l2"><a href="#how-optics-finds-the-file">How Optics finds the file</a></li><li class="toc-l2"><a href="#top-level-keys">Top-level keys</a></li><li class="toc-l2"><a href="#use-environment-variables-and-project-paths">Use environment variables and project paths</a></li><li class="toc-l2"><a href="#engine-lists">Engine lists</a></li><li class="toc-l3"><a href="#driver-sources">driver_sources</a></li><li class="toc-l3"><a href="#elements-sources">elements_sources</a></li><li class="toc-l3"><a href="#text-detection">text_detection</a></li><li class="toc-l3"><a href="#image-detection">image_detection</a></li><li class="toc-l3"><a href="#llm-models">llm_models</a></li><li class="toc-l3"><a href="#nl-agent">nl_agent</a></li><li class="toc-l2"><a href="#examples-by-platform">Examples by platform</a></li><li class="toc-l3"><a href="#appium-capabilities">Appium capabilities</a></li><li class="toc-l3"><a href="#playwright-capabilities">Playwright capabilities</a></li><li class="toc-l2"><a href="#tv">TV</a></li><li class="toc-l2"><a href="#desktop">Desktop</a></li><li class="toc-l2"><a href="#ble-and-camera">BLE and camera</a></li><li class="toc-l2"><a href="#include-and-exclude">include and exclude</a></li><li class="toc-l2"><a href="#logging">Logging</a></li><li class="toc-l2"><a href="#ai-self-heal">ai_self_heal</a></li><li class="toc-l2"><a href="#strict-element-match">strict_element_match</a></li><li class="toc-l2"><a href="#popup-rules">popup_rules</a></li><li class="toc-l2"><a href="#permissions">permissions</a></li><li class="toc-l2"><a href="#save-captures">save_captures</a></li><li class="toc-l2"><a href="#starter-config">Starter config</a></li></ul></nav>
+    </main>
+  </div>
+
+  <footer class="foot" data-hour="9">
+    <div class="wrap">
+      <div class="foot-cols">
+        <div class="foot-lead">
+          <a class="brand" href="../../" aria-label="Optics home">
+            <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+            <span>Optics</span>
+          </a>
+          <a class="foot-rel" href="../../releases"><b>1.11.5</b><span class="label">Latest, <time datetime="2026-11-20">20 Nov 2026</time></span></a>
+        </div>
+        <nav class="foot-col" aria-label="Product">
+          <h2 class="label">Product</h2>
+          <ul><li><a href="../../#install">Install</a></li><li><a href="../../playground">Playground</a></li><li><a href="../../releases">Releases</a></li><li><a href="../../birch/">Birch demo app</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Docs">
+          <h2 class="label">Docs</h2>
+          <ul><li><a href="../../docs/get-started/">Get started</a></li><li><a href="../../docs/guides/">Guides</a></li><li><a href="../../docs/reference/keywords/">Keyword reference</a></li><li><a href="../../docs/contribute/">Contribute</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Project">
+          <h2 class="label">Project</h2>
+          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="../../blog">Blog</a></li><li><a href="../../feed.xml">RSS feed</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="For agents">
+          <h2 class="label">For agents</h2>
+          <ul><li><a href="../../llms.txt">llms.txt</a></li><li><a href="../../agents.md">Agent setup</a></li><li><a href="../../.well-known/mcp/server-card.json">MCP server card</a></li><li><a href="../../openapi.json">OpenAPI</a></li></ul>
+        </nav>
+      </div>
+      <div class="foot-base label">
+        <p>Open source under the Apache 2.0 licence</p>
+        <p class="foot-trust"><a href="../../about">About</a><a href="../../contact">Contact</a><a href="../../privacy">Privacy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" aria-label="Search the docs">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input class="search-input" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <button class="search-close" type="button" aria-label="Close search">Esc</button>
+    </div>
+    <ul class="search-results" role="listbox" aria-label="Results"></ul>
+    <p class="search-empty" hidden>No pages match. Try a keyword name such as <code class="ic">Press Element</code> or a command such as <code class="ic">optics live</code>.</p>
+  </dialog>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 600 600">
+      <g fill="none" stroke-width="83" stroke-linecap="round">
+        <path stroke="#9672F8" d="M216.5 49.5V172Q216.5 216.5 172 216.5H49.5"/>
+        <path stroke="#24C3AB" d="M383.5 49.5V172Q383.5 216.5 428 216.5H550.5"/>
+        <path stroke="#F3BE00" d="M550.5 383.5H428Q383.5 383.5 383.5 428V550.5"/>
+        <path stroke="#F56FA1" d="M49.5 383.5H172Q216.5 383.5 216.5 428V550.5"/>
+      </g>
+      <path style="fill:var(--star);stroke:var(--star)" stroke-width="18" stroke-linejoin="round" d="M300 232C302 280 320 298 368 300C320 302 302 320 300 368C298 320 280 302 232 300C280 298 298 280 300 232Z"/>
+    </symbol>
+  </svg>
+
+  <script src="../../app.js?v=aaa72e04a3" defer></script>
+  <script src="../../track.js?v=a7621959d3" defer></script>
+  <script src="../../docs.js?v=096cddadbf" defer></script>
+  <script src="../../scenes.js?v=6b863b536f" defer></script>
+  <script src="../../scene-defs.js?v=6a4fa428af" defer></script>
+<!--/email_off--></body>
+</html>
