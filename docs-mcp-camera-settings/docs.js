@@ -173,8 +173,17 @@
     if (seen) seen.observe(fig);
   });
 
-  document.querySelectorAll(".doc-code .copy").forEach(function (btn) {
+  document.querySelectorAll(".doc-code .copy, .doc-prompt .copy").forEach(function (btn) {
     btn.addEventListener("click", function () { writeClipboard(btn.dataset.copy).then(function () { copied(btn); }); });
+  });
+  document.querySelectorAll(".doc-prompt").forEach(function (prompt) {
+    var head = prompt.previousElementSibling;
+    while (head && !/^H[23]$/.test(head.tagName)) head = head.previousElementSibling;
+    if (!head || head.tagName !== "H3") return;
+    var row = document.createElement("div");
+    row.className = "idea-head";
+    head.before(row);
+    row.append(head, prompt);
   });
   var pageCopy = document.querySelector(".page-copy");
   if (pageCopy) pageCopy.addEventListener("click", function () {
@@ -205,7 +214,7 @@
   // Every row stays in the page, so search engines, agents and the Markdown twin keep the whole table.
   var LONG = 12, SHOWN = 8, FILTERED = 15;
   var longTables = [];
-  document.querySelectorAll(".prose .table-wrap").forEach(function (wrap, n) {
+  document.querySelectorAll("body:not(.tables-full) .prose .table-wrap").forEach(function (wrap, n) {
     var rows = Array.prototype.slice.call(wrap.querySelectorAll("tbody > tr"));
     if (rows.length <= LONG) return;
     var box = document.createElement("div");
@@ -273,6 +282,50 @@
     window.addEventListener("hashchange", function () { openTableAt(location.hash); });
     openTableAt(location.hash);
   }
+
+  // ---- sortable tables ---------------------------------------------------------
+  var RANKS = {
+    priority: ["low", "low to medium", "medium", "medium to high", "high"],
+    difficulty: ["beginner", "beginner to intermediate", "intermediate", "intermediate to advanced", "advanced"]
+  };
+  document.querySelectorAll(".prose .table-wrap table").forEach(function (table) {
+    var body = table.tBodies[0];
+    var rows = Array.prototype.slice.call(body.rows);
+    var cols = [];
+    Array.prototype.forEach.call(table.querySelectorAll("thead th"), function (th, i) {
+      var order = RANKS[th.textContent.trim().toLowerCase()];
+      if (!order) return;
+      var ranks = rows.map(function (r) { return order.indexOf(r.cells[i].textContent.trim().toLowerCase()); });
+      if (ranks.indexOf(-1) < 0) cols.push({ th: th, ranks: ranks });
+    });
+    if (!cols.length) return;
+    var state = { col: cols[0], dir: 1 };
+    function sort() {
+      var keys = [state.col].concat(cols.filter(function (c) { return c !== state.col; }));
+      var order = rows.map(function (_, i) { return i; }).sort(function (a, b) {
+        for (var k = 0; k < keys.length; k++) {
+          var d = keys[k].ranks[a] - keys[k].ranks[b];
+          if (d) return k ? d : d * state.dir;
+        }
+        return a - b;
+      });
+      order.forEach(function (i) { body.appendChild(rows[i]); });
+      cols.forEach(function (c) { c.th.setAttribute("aria-sort", c === state.col ? (state.dir > 0 ? "ascending" : "descending") : "none"); });
+    }
+    cols.forEach(function (c) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sort-btn";
+      btn.textContent = c.th.textContent.trim();
+      c.th.textContent = "";
+      c.th.appendChild(btn);
+      btn.addEventListener("click", function () {
+        if (state.col === c) state.dir = -state.dir; else state = { col: c, dir: 1 };
+        sort();
+      });
+    });
+    sort();
+  });
 
   // ---- was this helpful --------------------------------------------------------
   var helpful = document.querySelector(".helpful");

@@ -696,20 +696,15 @@
     substituteInline(method, split.params, store);
     var raw = (method && method.raw) || [];
     var resolved = split.params.map(function (param, i) { return raw.indexOf(i) >= 0 ? param.v : resolveParam(param, store); });
-    defineNames(method, split, store);
     if (!method) throw new Failure("E0402", "'" + step.keyword + "' is not a keyword." + suggestion(step.keyword, p.catalogue), step.at);
+    if (split.storeAs && !method.returns) throw new Failure("E0403", slug(step.keyword) + " returns no value, so it takes no store_as", split.storeAs.cell.at);
     var unbound = root.OpticsExplain.checkParams(step.keyword, method, split.params);
     if (unbound) throw new Failure("E0403", unbound, step.at);
-    return resolved;
-  }
-
-  function defineNames(method, split, store) {
-    var define = function (name) { store.set(name, ["<" + name + ">"]); };
     if (split.storeAs) {
       if (!split.storeAs.v) throw new Failure("E0403", "store_as needs a name, e.g. store_as=balance.", split.storeAs.cell.at);
-      define(split.storeAs.v);
+      store.set(split.storeAs.v, ["<" + split.storeAs.v + ">"]);
     }
-    if (method && method.definesVariable && split.params.length) define(wholeVarName(split.params[0].v) || split.params[0].v.trim());
+    return resolved;
   }
 
   function substituteInline(method, params, store) {

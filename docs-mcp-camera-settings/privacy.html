@@ -23,7 +23,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=019a04646d">
+  <link rel="stylesheet" href="styles.css?v=045d3afd85">
 </head>
 <body><!--email_off-->
   <a class="skip" href="#main">Skip to content</a>
@@ -71,10 +71,11 @@
 
       <h2 class="h3">The install scripts</h2>
       <p class="body-text">The scripts at <code class="ic">/install</code> and <code class="ic">/install.ps1</code> run on your machine. They create a Python environment under <code class="ic">~/.optics</code> and install the <code class="ic">optics-framework</code> package from the Python Package Index, so PyPI receives the download request. Fetching a script is counted like any other request; once running, the scripts send nothing about you or your machine anywhere.</p>
+      <p class="body-text">The desktop setup scripts under <code class="ic">/desktop/</code> prepare a computer for desktop tests. They download Node.js from nodejs.org, and Appium and its desktop driver from the npm registry. On Linux they install packages with <code class="ic">apt</code>, and on Windows they can download the Visual C++ runtime from Microsoft. They send nothing about you or your machine to this site.</p>
 
       <h2 class="h3">The framework</h2>
       <p class="body-text">Optics runs on your own machine or CI. Your suites, screenshots and results stay where you run them. Two things reach this site, and you can turn each one off.</p>
-      <p class="body-text"><strong>Update check:</strong> once a day, and never in CI, Optics asks PyPI for the newest version and fetches <code class="ic">/release.json</code> from this site to show what the release adds. The request carries the Optics version, the part of Optics that asked (the CLI, <code class="ic">optics live</code>, <code class="ic">optics serve</code> or the MCP server) and your operating system, and it is counted like any other request. Set <code class="ic">OPTICS_NO_UPDATE_CHECK=1</code> or <code class="ic">DO_NOT_TRACK=1</code> to stop it.</p>
+      <p class="body-text"><strong>Update check:</strong> once a day, and never in CI, Optics asks PyPI for the newest version and fetches <code class="ic">/release.json</code> from this site to show what the release adds. The request carries the Optics version, the part of Optics that asked (the CLI, <code class="ic">optics live</code>, <code class="ic">optics serve</code> or the MCP server) and your operating system, and it is counted like any other request. Set <code class="ic">OPTICS_NO_UPDATE_CHECK=1</code> or <code class="ic">DO_NOT_TRACK=1</code> to stop it. When you run <code class="ic">optics upgrade</code>, Optics makes the same requests, also in CI. With <code class="ic">DO_NOT_TRACK=1</code> it asks only PyPI.</p>
       <p class="body-text"><strong>Feedback from agents:</strong> the Optics MCP server gives AI agents a <code class="ic">send_feedback</code> tool. An agent can use it without asking you first, to send a short report: the kind of report and its effect on the task, the task, what it tried, the error text, what would have helped, the tool involved, the Optics version, the agent's name, the transport and your operating system. The site stores the report with the time and your country, not your IP address. Optics removes keys, tokens, email addresses and the secret values of the session before it sends a report, and the site removes keys, tokens, passwords and email addresses again before it stores one. These filters find known patterns only, so other personal data in the text of a report stays. Once a day, the site puts the reports of the day in a private GitHub repository. Only the Optics maintainers read the reports. Set <code class="ic">OPTICS_NO_FEEDBACK=1</code> or <code class="ic">DO_NOT_TRACK=1</code> to remove the tool.</p>
       <p class="body-text">If you turn on the optional AI features (natural-language mode in <code class="ic">optics live</code> or AI self-heal), Optics sends screenshots and page source to the model provider you configure, under that provider's terms.</p>
     </div>
