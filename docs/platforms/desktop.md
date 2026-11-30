@@ -616,7 +616,6 @@ Hosted macOS runners do not give the Accessibility permission. For macOS, use a 
 - Elements have no `id`. Use `@name`, the role or visible text.
 - GTK 4 apps work on GTK 4.18 (Debian 13). On GTK 4.14 (Ubuntu 24.04), they have no window and no positions. GTK 3 apps work on both.
 - Some menu items have spaces at the end of their names. Use `contains(@name, "Save")` or visible text for them.
-- Chromium does not show its window as active in the tree, and the driver types only into the active app. To type into an Electron app on Linux, use the [Playwright way](/docs/platforms/electron). Press Element and the assert keywords work through Appium.
 
 ::tab[Windows]
 - Tested only on Windows Server 2022, with Notepad and the classic Calculator. On Windows 10 and 11, `calc.exe` starts a different Calculator app.
