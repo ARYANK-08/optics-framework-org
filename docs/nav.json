@@ -40,7 +40,7 @@
       "title": "Platforms",
       "groups": [
         { "title": null, "pages": ["platforms/index"] },
-        { "title": "Targets", "pages": ["platforms/android", "platforms/ios", "platforms/web", "platforms/mobile-web", "platforms/tv", "platforms/desktop", "platforms/production"] }
+        { "title": "Targets", "pages": ["platforms/android", "platforms/ios", "platforms/web", "platforms/mobile-web", "platforms/tv", "platforms/desktop", "platforms/electron", "platforms/production"] }
       ]
     },
     {
