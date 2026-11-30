@@ -144,7 +144,17 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; color: var(--acc
 .doc-code .copy:hover { opacity: 1; }
 .doc-code .prompt { user-select: none; }
 
+.text-justify .prose > p, .text-justify .prose > ul, .text-justify .prose > ol:not(.doc-steps), .text-justify .step-body > p, .text-justify .step-body > ul, .text-justify .callout p { max-width: none; text-align: justify; hyphens: auto; }
+.text-justify .prose code { hyphens: none; }
 /* prompt buttons: copy text a reader pastes into a coding agent */
+.idea-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 36px; }
+.prose .idea-head > h3 { margin-top: 0; }
+.prose .idea-head .doc-prompt { margin: 0; flex: none; }
+.idea-head .doc-prompt .copy { display: inline-flex; align-items: center; gap: 6px; height: 26px; min-width: 0; padding: 0 10px; font-size: .6875rem; }
+.idea-head .doc-prompt .copy::before { content: ""; width: 11px; height: 11px; background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'%3E%3Crect x='5.5' y='5.5' width='8' height='8' rx='1.5'/%3E%3Cpath d='M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5'/%3E%3C/svg%3E"); }
+.idea-head .doc-prompt .copy.done::before { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.2 3.2L13 4.5'/%3E%3C/svg%3E"); }
+@media (max-width: 520px) { .idea-head .doc-prompt .copy { height: 36px; padding: 0 14px; } }
+.idea-head + * { margin-top: 10px; }
 .prose .doc-prompt { margin-top: 16px; }
 .doc-prompt .copy { height: 40px; padding: 0 16px; border: 1.5px solid var(--line-2); color: var(--ink); }
 .doc-prompt .copy:hover, .doc-prompt .copy.done { border-color: var(--ink); background: var(--panel, transparent); }
