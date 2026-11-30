@@ -166,7 +166,8 @@ Cart,Assert Text,${cart_total},${price}
 These keywords return a value:
 
 - Launch App, Get App Version and Get Driver Session Id
-- Get Text and Execute Script
+- Get Text, Execute Script and Execute Main Script
+- Get Window Titles, Get Dialog Message and Wait For Download
 - Assert Presence, Assert Visibility and Validate Screen, which return `True` or `False`, and Assert Equality, which returns `True`
 - Capture Screenshot, Capture Pagesource, Get Interactive Elements and Get Screen Elements
 
@@ -190,6 +191,9 @@ Over [`optics serve`](/docs/reference/cli), MCP and [Python](/docs/create/python
 | Force Terminate App | Kill a specific app | [Force Terminate App](/docs/reference/keywords/app#force-terminate-app) |
 | Get App Version | Read the installed app's version | [Get App Version](/docs/reference/keywords/app#get-app-version) |
 | Get Driver Session Id | Return the current driver session id | [Get Driver Session Id](/docs/reference/keywords/app#get-driver-session-id) |
+| Get Window Titles | List the titles of the windows or tabs | [Get Window Titles](/docs/reference/keywords/app#get-window-titles) |
+| Switch Window | Go to a window or tab by its title | [Switch Window](/docs/reference/keywords/app#switch-window) |
+| Close Window | Close a window or tab | [Close Window](/docs/reference/keywords/app#close-window) |
 | Initialise Setup | Do nothing | [Initialise Setup](/docs/reference/keywords/app#initialise-setup) |
 
 ### Actions
@@ -216,6 +220,11 @@ Over [`optics serve`](/docs/reference/cli), MCP and [Python](/docs/create/python
 | Go Back | Go back one screen or one page | [Go Back](/docs/reference/keywords/actions#go-back) |
 | Press Keycode | Send a hardware, system or remote key | [Press Keycode](/docs/reference/keywords/actions#press-keycode) |
 | Execute Script | Run a driver command or browser JavaScript | [Execute Script](/docs/reference/keywords/actions#execute-script) |
+| Execute Main Script | Run JavaScript in the main process of an Electron app | [Execute Main Script](/docs/reference/keywords/actions#execute-main-script) |
+| Upload File | Give files to a file field or file chooser | [Upload File](/docs/reference/keywords/actions#upload-file) |
+| Handle Dialogs | Accept or dismiss the dialogs that come next | [Handle Dialogs](/docs/reference/keywords/actions#handle-dialogs) |
+| Get Dialog Message | Read the message of the last dialog | [Get Dialog Message](/docs/reference/keywords/actions#get-dialog-message) |
+| Wait For Download | Wait for a download and save it | [Wait For Download](/docs/reference/keywords/actions#wait-for-download) |
 | Get Text | Read an element's text | [Get Text](/docs/reference/keywords/actions#get-text) |
 | Sleep | Wait a number of seconds | [Sleep](/docs/reference/keywords/actions#sleep) |
 | Press Checkbox | Deprecated: use Press Element | [Press Checkbox](/docs/reference/keywords/actions#press-checkbox) |
