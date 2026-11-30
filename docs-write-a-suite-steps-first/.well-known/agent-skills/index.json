@@ -146,7 +146,7 @@
       "type": "skill-md",
       "description": "Turn the steps of an Optics MCP session into a test suite that `optics execute` runs and that a person can read and review. Use when a person asks to save, record or write a flow as an Optics suite, or after a session ended and its steps must become a test.",
       "url": "/.well-known/agent-skills/write-a-suite/SKILL.md",
-      "digest": "sha256:204970ce58820a62077a213585b5628e2601265172065ef91b4fdca791037160"
+      "digest": "sha256:c25a354aa84d1fa8f357ca5b4d9b49bff0ced4963b3530ab7155af94e92c92d7"
     }
   ]
 }
