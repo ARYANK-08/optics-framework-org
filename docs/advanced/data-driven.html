@@ -159,9 +159,9 @@ ben,ben@birch.shop,shopper">Copy</button><pre><code><span class="c-dim">username
 <span class="c-mod">ava</span><span class="c-dim">,</span><b>ava@birch.shop</b><span class="c-dim">,</span>admin
 <span class="c-mod">ben</span><span class="c-dim">,</span><b>ben@birch.shop</b><span class="c-dim">,</span>shopper</code></pre></figure>
 <figure class="code doc-code has-title" data-lang="csv"><figcaption><span>modules/modules.csv</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="module_name,module_step,param_1,param_2,param_3
-Sign In As Admin,Read Data,${admin_email},test_data/users.csv,role == 'admin';select=email
+Sign In As Admin,Read Data,test_data/users.csv,role == 'admin';select=email,store_as=admin_email
 Sign In As Admin,Enter Text,${email_field},${admin_email}">Copy</button><pre><code><span class="c-dim">module_name,module_step,param_1,param_2,param_3</span>
-<span class="c-mod">Sign In As Admin</span><span class="c-dim">,</span><b>Read Data</b><span class="c-dim">,</span><span class="c-var">${admin_email}</span><span class="c-dim">,</span>test_data/users.csv<span class="c-dim">,</span>role == 'admin';select=email
+<span class="c-mod">Sign In As Admin</span><span class="c-dim">,</span><b>Read Data</b><span class="c-dim">,</span>test_data/users.csv<span class="c-dim">,</span>role == 'admin';select=email<span class="c-dim">,</span>store_as=admin_email
 <span class="c-mod">Sign In As Admin</span><span class="c-dim">,</span><b>Enter Text</b><span class="c-dim">,</span><span class="c-var">${email_field}</span><span class="c-dim">,</span><span class="c-var">${admin_email}</span></code></pre></figure>
 <p>The query picks rows with a filter (<code class="ic">role == 'admin'</code>) and columns with <code class="ic">select=</code>. Compare values as quoted text, because every value in the file is read as text. A variable in the query, such as <code class="ic">username == ${user}</code>, gets its quotes from Optics. <code class="ic">Read Data</code> is designed to fetch one row; with several matching rows, the variable gets a combined value that's hard to use.</p>
 <h2 id="rules-inside-a-loop">Rules inside a loop<a class="anchor" href="#rules-inside-a-loop" aria-label="Link to this section">#</a></h2>

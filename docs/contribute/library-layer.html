@@ -352,28 +352,28 @@ page_source = optics.capture_pagesource()</code></pre></figure>
 optics.condition(&quot;${variable} == 'value'&quot;, &quot;module_name&quot;)
 
 # Data operations
-data = optics.read_data(&quot;${data}&quot;, &quot;data.csv&quot;)
+data = optics.read_data(&quot;data.csv&quot;)
 result = optics.invoke_api(&quot;collection.api_name&quot;)
 
 # Loops
 optics.run_loop(&quot;module_name&quot;, &quot;5&quot;)
 
 # Evaluation
-value = optics.evaluate(&quot;${total}&quot;, &quot;${var1} + ${var2}&quot;)
-date = optics.date_evaluate(&quot;${tomorrow}&quot;, &quot;04/25/2025&quot;, &quot;+1 day&quot;)">Copy</button><pre><code><span class="c-dim"># Conditional execution</span>
+value = optics.evaluate(&quot;${var1} + ${var2}&quot;, store_as=&quot;total&quot;)
+date = optics.date_evaluate(&quot;04/25/2025&quot;, &quot;+1 day&quot;)">Copy</button><pre><code><span class="c-dim"># Conditional execution</span>
 optics.condition(<span class="c-lit">"${variable} == 'value'"</span>, <span class="c-lit">"module_name"</span>)
 
 <span class="c-dim"># Data operations</span>
-data = optics.read_data(<span class="c-lit">"${data}"</span>, <span class="c-lit">"data.csv"</span>)
+data = optics.read_data(<span class="c-lit">"data.csv"</span>)
 result = optics.invoke_api(<span class="c-lit">"collection.api_name"</span>)
 
 <span class="c-dim"># Loops</span>
 optics.run_loop(<span class="c-lit">"module_name"</span>, <span class="c-lit">"5"</span>)
 
 <span class="c-dim"># Evaluation</span>
-value = optics.evaluate(<span class="c-lit">"${total}"</span>, <span class="c-lit">"${var1} + ${var2}"</span>)
-date = optics.date_evaluate(<span class="c-lit">"${tomorrow}"</span>, <span class="c-lit">"04/25/2025"</span>, <span class="c-lit">"+1 day"</span>)</code></pre></figure>
-<ul><li><code class="ic">condition(*args)</code> takes condition-target pairs and an optional else target. A condition is an expression or a module name.</li><li><code class="ic">read_data(element, source, query="")</code> stores the rows under <code class="ic">element</code>. The source is a <code class="ic">.csv</code> or <code class="ic">.json</code> file or a 2D list.</li><li><code class="ic">invoke_api(api)</code> calls an API from the definitions you load with <code class="ic">add_api</code>, by <code class="ic">collection.api_name</code>.</li><li><code class="ic">run_loop(target, *args)</code> runs a module a number of times, or once for each value of a variable.</li><li><code class="ic">evaluate(param1, param2)</code> stores the result of the expression <code class="ic">param2</code> under <code class="ic">param1</code>.</li><li><code class="ic">date_evaluate(param1, param2, param3, param4="%d %B")</code> stores the date <code class="ic">param2</code> moved by <code class="ic">param3</code>, in the format <code class="ic">param4</code>.</li></ul>
+value = optics.evaluate(<span class="c-lit">"${var1} + ${var2}"</span>, store_as=<span class="c-lit">"total"</span>)
+date = optics.date_evaluate(<span class="c-lit">"04/25/2025"</span>, <span class="c-lit">"+1 day"</span>)</code></pre></figure>
+<ul><li><code class="ic">condition(*args)</code> takes condition-target pairs and an optional else target. A condition is an expression or a module name.</li><li><code class="ic">read_data(source, query="")</code> returns the rows. The source is a <code class="ic">.csv</code> or <code class="ic">.json</code> file or a 2D list.</li><li><code class="ic">invoke_api(api)</code> calls an API from the definitions you load with <code class="ic">add_api</code>, by <code class="ic">collection.api_name</code>.</li><li><code class="ic">run_loop(target, *args)</code> runs a module a number of times, or once for each value of a variable.</li><li><code class="ic">evaluate(expression)</code> returns the result of the expression.</li><li><code class="ic">date_evaluate(date, expression, output_format="%d %B")</code> returns <code class="ic">date</code> moved by <code class="ic">expression</code>, in the format <code class="ic">output_format</code>.</li><li><code class="ic">read_data</code>, <code class="ic">evaluate</code>, <code class="ic">date_evaluate</code> and <code class="ic">condition</code> take <code class="ic">store_as="name"</code>, which keeps the value as <code class="ic">${name}</code> for later steps.</li></ul>
 <p>See the <a href="../../docs/reference/keywords/flow">flow control keywords</a> for every rule.</p>
 <h2 id="session-management">Session management<a class="anchor" href="#session-management" aria-label="Link to this section">#</a></h2>
 <h3 id="session-lifecycle">Session lifecycle<a class="anchor" href="#session-lifecycle" aria-label="Link to this section">#</a></h3>

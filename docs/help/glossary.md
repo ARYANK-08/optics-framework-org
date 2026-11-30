@@ -240,7 +240,7 @@ The UI tree is the structure of everything an app or web page shows, with each e
 
 ### Variable
 
-A variable is a named value written as `${name}` in a step, defined in the elements file or created by a step such as `Evaluate`. Optics replaces it in a whole cell and inside other text. See [Variables](https://optics-framework.org/docs/advanced/variables).
+A variable is a named value written as `${name}` in a step, defined in the elements file or kept by a step with `store_as`. Optics replaces it in a whole cell and inside other text. See [Variables](https://optics-framework.org/docs/advanced/variables).
 
 ## X
 

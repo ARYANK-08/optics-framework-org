@@ -65,12 +65,12 @@ The `Run Loop` row needs a column for each value, so the header of the modules f
 
 ```csv
 module_name,module_step,param_1,param_2,param_3
-Sign In As Admin,Read Data,${admin_email},test_data/users.csv,role == 'admin';select=email
+Sign In As Admin,Read Data,test_data/users.csv,role == 'admin';select=email,store_as=admin_email
 Sign In As Admin,Enter Text,${email_field},${admin_email}
 ```
 
 - The filter selects the row, and `select=` selects the column. Compare with quoted text.
-- `Read Data,${password},ENV:BIRCH_PASSWORD` reads an environment variable. Use it for each secret.
+- `Read Data,ENV:BIRCH_PASSWORD,store_as=password` reads an environment variable. Use it for each secret.
 - Write the filter so that one row matches.
 
 ## 4. Keep a value for a later step
@@ -82,8 +82,8 @@ Check Price,Press Element,${add_to_cart}
 Check Price,Assert Text,${cart_total},${price}
 ```
 
-- `store_as=<name>` keeps the value that the keyword returns. `Get Text`, `Execute Script` and `Invoke Api` return a value.
-- `Evaluate,${total},${price} * 2` computes a value. Each value is text, so quote text that you join.
+- `store_as=<name>` keeps the value that the keyword returns. `Get Text`, `Execute Script`, `Invoke Api`, `Read Data` and `Evaluate` return a value.
+- `Evaluate,${price} * 2,store_as=total` computes a value. Each value is text, so quote text that you join.
 - A value stays for the full run.
 
 ## 5. Prove it

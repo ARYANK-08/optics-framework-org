@@ -209,9 +209,9 @@ Variables And Flow
     Condition    \${status} == 'ready'    Proceed
     Condition    \${count} > 10    Proceed
     Run Loop    Proceed    3
-    Evaluate    \${total}    \${count} * 2
-    ${future_date}=    Date Evaluate    \${future_date}    2026-10-10    +1 day
-    ${data}=    Read Data    \${users}    users.csv    status=='active';select=username,email
+    Evaluate    \${count} * 2    store_as=total
+    ${future_date}=    Date Evaluate    2026-10-10    +1 day
+    ${data}=    Read Data    users.csv    status=='active';select=username,email
     Add API    api.yaml
     ${response}=    Invoke API    users.get_user
     Log    API response: ${response}
@@ -222,7 +222,7 @@ Good to know:
 - Robot passes every argument as text, so numbers such as `100` work.
 - Optics doesn't look up `${name}` in action keywords. Pass the list that `Get Element Value` returns, or a Robot variable that holds the locator.
 - `Condition` and `Run Loop` run modules that you define with `Add Module`. `Add Module` takes a list of `(keyword, [values])` pairs. Here, `BuiltIn.Evaluate` builds that list. A plain `Evaluate` or `Sleep` runs the Optics keyword.
-- `Read Data`, `Evaluate` and `Date Evaluate` take the variable to write first. `Invoke API` takes `collection.api`.
+- `Read Data`, `Evaluate` and `Date Evaluate` return their value. Add `store_as=name` to keep it as `${name}` for later Optics steps. `Invoke API` takes `collection.api`.
 
 ## Organize suites
 

@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Run one Optics flow for each value of a list with Run Loop, read test data from a CSV file, a JSON file or an environment variable with Read Data, and keep a value from one step for a later step. Use when a person asks for a parametrized or data-driven test, or when a suite repeats the same steps with different values.",
       "url": "/.well-known/agent-skills/data-driven-tests/SKILL.md",
-      "digest": "sha256:8fe76eab2141736bccae97e3dfceca8e7452c6e1c642b1201fa2261834e6d746"
+      "digest": "sha256:e0d8d5f72b4d55530e90e86e630e3d00fad1e290d7cbd751ea442d1edb47096c"
     },
     {
       "name": "detect-error-screens",
@@ -69,14 +69,14 @@
       "type": "skill-md",
       "description": "Migrate an Appium, Selenium, Playwright, Cypress, Maestro, Detox, Espresso or XCUITest suite to Optics (optics-framework) one test at a time, with each assertion kept and each migrated test run on the app. Use when a person asks to move, port or convert UI tests to Optics.",
       "url": "/.well-known/agent-skills/migrate-to-optics/SKILL.md",
-      "digest": "sha256:539fefb885804eb8fef450c5dbc7a9a74b91456e9372a229e85678b8d042afee"
+      "digest": "sha256:2a0b60e706e483844520b6a6ab1aee6606b9864f4fba099db6d7415544a611d7"
     },
     {
       "name": "optics-framework",
       "type": "skill-md",
       "description": "Drive Android, iOS, smart TV, desktop app and browser sessions with the Optics (optics-framework) MCP server, and write or fix Optics CSV/YAML test suites (test_cases, modules, elements, error_definitions). Use when automating or testing a real app UI with Optics, or when an Optics keyword name, parameter or default is uncertain.",
       "url": "/.well-known/agent-skills/optics-framework/SKILL.md",
-      "digest": "sha256:2edbaed34f0ad4a9a58c9db29248cb4ba0fc5254f4daa4c52b1e46d8c8c42397"
+      "digest": "sha256:2673671df3e8cee691bb0fb10a69873319e02e61ff88bdff6b6a3778d1954fff"
     },
     {
       "name": "reproduce-a-bug",
@@ -90,7 +90,7 @@
       "type": "skill-md",
       "description": "Add an Optics suite to GitHub Actions, GitLab CI or another CI system, with the engines installed, a headless browser or an emulator, the JUnit report published and the output kept. Use when a person asks to run Optics tests on every push, pull request or build.",
       "url": "/.well-known/agent-skills/run-in-ci/SKILL.md",
-      "digest": "sha256:a7b12f30b6b2295c4827a47435fa9af605d7eee99548b689cdeda0f8eeb6dc32"
+      "digest": "sha256:b3473be1ccb349d002d707272839cf99375c41ef6926cd27b94a74bff23e494c"
     },
     {
       "name": "set-up-android",
@@ -132,7 +132,7 @@
       "type": "skill-md",
       "description": "Sign in to an app or a website in an Optics session or suite, and keep passwords, tokens and one-time codes out of files, logs and reports. Use when a flow needs a sign-in, when a suite types a credential, or when a secret shows in a log or a commit.",
       "url": "/.well-known/agent-skills/sign-in-and-secrets/SKILL.md",
-      "digest": "sha256:cbfbc4b8893542eb8bb70c9f91322de9cff2aecb59a6b60cc3f3d68b856c0e96"
+      "digest": "sha256:72cccddc69ba40ceb025821b8665e3202a1106ac73455a9ee369160902ad2be9"
     },
     {
       "name": "test-mobile-web",
@@ -146,7 +146,7 @@
       "type": "skill-md",
       "description": "Turn the steps of an Optics MCP session into a test suite that `optics execute` runs and that a person can read and review. Use when a person asks to save, record or write a flow as an Optics suite, or after a session ended and its steps must become a test.",
       "url": "/.well-known/agent-skills/write-a-suite/SKILL.md",
-      "digest": "sha256:a322728438f48aad1870f0e988a78b6a8f51e0a6cc5ce03ed1a98e234603f3b3"
+      "digest": "sha256:66b94a3186f495293e2300428687f0d521c55a52b6962ab87510ca4bc885e151"
     }
   ]
 }

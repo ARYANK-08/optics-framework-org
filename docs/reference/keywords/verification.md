@@ -212,7 +212,7 @@ Compares two values as text, without spaces at the start and end. The step fails
 | `event_name` | Empty | Label for a timed event, recorded only when the values match. |
 
 ```csv
-Cart,Evaluate,${total},${price} * 2
+Cart,Evaluate,${price} * 2,store_as=total
 Cart,Assert Equality,${total},240
 ```
 

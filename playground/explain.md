@@ -59,7 +59,7 @@ Search Every Term,Run Loop,Search And Check,${term},trail|pace|ridge,${expected}
 Search And Check,Press Element,${search_bar}
 Search And Check,Enter Text Direct,${term}
 Search And Check,Assert Presence,${expected},10
-Sign In As Gold Shopper,Read Data,${gold_email},test_data/users.csv,tier == 'gold';select=email
+Sign In As Gold Shopper,Read Data,test_data/users.csv,tier == 'gold';select=email,store_as=gold_email
 Sign In As Gold Shopper,Enter Text,${email_field},${gold_email}
 Sign In As Gold Shopper,Press Element,${sign_in}
 Sign In As Gold Shopper,Assert Presence,Gold member,10

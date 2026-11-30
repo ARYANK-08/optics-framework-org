@@ -214,7 +214,7 @@ Elements:
 - A file with `Element_Name` and another `Element_` column, but no `Element_ID`, stops the run before a session starts. An example is `Element_Name,Element_Locator`. The `Cannot start: E0503` panel names the file. A [Read Data](https://optics-framework.org/docs/reference/keywords/flow#read-data) file with an `element_name` column and no other `element_` column is not an elements file, so it still loads.
 - A second row with the same name adds more fallback values.
 - When a step uses `${name}`, Optics tries each value in turn until the step passes, up to 20 attempts. It moves on only when the element isn't found. Steps inside `Run Loop`, `Condition` and `Execute Module` do the same.
-- Variables that a step creates while running, such as the target of `Evaluate`, `Read Data` or `store_as`, need no row. Do not add a placeholder row for them.
+- Variables that a step creates while running, such as a `store_as` name, need no row. Do not add a placeholder row for them.
 
 Optics decides what kind of locator a value is from its form:
 

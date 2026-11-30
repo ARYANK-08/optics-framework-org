@@ -155,8 +155,8 @@ Checkout,Is Element,${terms_checkbox},checked,5">Copy</button><pre><code><span c
 <h3 id="assert-equality">Assert Equality<a class="anchor" href="#assert-equality" aria-label="Link to this section">#</a></h3>
 <p>Compares two values as text, without spaces at the start and end. The step fails when the values are different.</p>
 <div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">output</code></td><td>Required</td><td>The first value. Can be <code class="ic">${name}</code>.</td></tr><tr><td><code class="ic">expression</code></td><td>Required</td><td>The second value. Can be <code class="ic">${name}</code>.</td></tr><tr><td><code class="ic">event_name</code></td><td>Empty</td><td>Label for a timed event, recorded only when the values match.</td></tr></tbody></table></div>
-<figure class="code doc-code" data-lang="csv"><button class="copy" type="button" aria-label="Copy code" data-copy="Cart,Evaluate,${total},${price} * 2
-Cart,Assert Equality,${total},240">Copy</button><pre><code><span class="c-mod">Cart</span><span class="c-dim">,</span><b>Evaluate</b><span class="c-dim">,</span><span class="c-var">${total}</span><span class="c-dim">,</span><span class="c-var">${price}</span> * 2
+<figure class="code doc-code" data-lang="csv"><button class="copy" type="button" aria-label="Copy code" data-copy="Cart,Evaluate,${price} * 2,store_as=total
+Cart,Assert Equality,${total},240">Copy</button><pre><code><span class="c-mod">Cart</span><span class="c-dim">,</span><b>Evaluate</b><span class="c-dim">,</span><span class="c-var">${price}</span> * 2<span class="c-dim">,</span>store_as=total
 <span class="c-mod">Cart</span><span class="c-dim">,</span><b>Assert Equality</b><span class="c-dim">,</span><span class="c-var">${total}</span><span class="c-dim">,</span>240</code></pre></figure>
 <figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="- Assert Equality ${total} 240">Copy</button><pre><code>- Assert Equality <span class="c-var">${total}</span> 240</code></pre></figure>
 <p>Good to know:</p>

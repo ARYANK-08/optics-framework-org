@@ -35,7 +35,7 @@ Read `optics://session/{session_id}/steps`. It stays readable after the session 
 4. Write the rows of `modules_csv` into `modules/modules.csv`. Rename `recorded` and divide it into modules by task, such as `Sign In` and `Add To Cart`.
 5. Write `test_cases/test_cases.csv`. A test case name says the result, such as `Shopper can add a backpack`.
 6. Move each value that changes between runs into the elements file, and use it as `${name}`.
-7. Replace each `<redacted>` value. Write `name,@:value`, or add the step `Read Data,${name},ENV:NAME` and set the variable in the environment.
+7. Replace each `<redacted>` value. Write `name,@:value`, or add the step `Read Data,ENV:NAME,store_as=name` and set the variable in the environment.
 8. Add an `Is Element,${element},invisible,5` row for each `absent` check that the test needs.
 
 On Appium and Selenium, an action looks at the screen one time. If the next screen can be slow, put `Assert Presence,${element},<seconds>` before the action.

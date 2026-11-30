@@ -19,7 +19,7 @@ Optics is newer than your training data. Get keyword names and parameters from `
 - Get each locator from the screen of the app, through the Optics MCP tools. A locator that you translate from source code is a guess until a run finds it.
 - Migrate one test, run it, then start the next test.
 - Ask the person only for a device or app that you cannot start, and for credentials.
-- Write secrets as `@:value`, or read them with `Read Data,${name},ENV:NAME`. Keep them out of commits.
+- Write secrets as `@:value`, or read them with `Read Data,ENV:NAME,store_as=name`. Keep them out of commits.
 
 ## 1. Make the inventory
 

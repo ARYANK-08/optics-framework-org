@@ -573,7 +573,7 @@ password_input,css=#password
 password_value,<redacted>
 ```
 
-`notes` says what to do before the suite can run, for example: `replace <redacted> for password_value before running: write it as @:value or set it with Read Data,${password_value},ENV:NAME`. A passed `check` is recorded as `Assert Presence`. An `absent` check has no keyword, so `notes` says `absent checks are not recordable as keywords`. See [Hide sensitive values](https://optics-framework.org/docs/advanced/variables#hide-sensitive-values).
+`notes` says what to do before the suite can run, for example: `replace <redacted> for password_value before running: write it as @:value or set it with Read Data,ENV:NAME,store_as=password_value`. A passed `check` is recorded as `Assert Presence`. An `absent` check has no keyword, so `notes` says `absent checks are not recordable as keywords`. See [Hide sensitive values](https://optics-framework.org/docs/advanced/variables#hide-sensitive-values).
 
 ### Steps after a session ends
 

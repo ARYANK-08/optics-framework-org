@@ -105,7 +105,7 @@ ben,ben@birch.shop,shopper
 
 ```csv
 module_name,module_step,param_1,param_2,param_3
-Sign In As Admin,Read Data,${admin_email},test_data/users.csv,role == 'admin';select=email
+Sign In As Admin,Read Data,test_data/users.csv,role == 'admin';select=email,store_as=admin_email
 Sign In As Admin,Enter Text,${email_field},${admin_email}
 ```
 

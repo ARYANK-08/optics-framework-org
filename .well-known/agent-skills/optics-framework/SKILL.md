@@ -61,7 +61,7 @@ To install Optics and connect its MCP server, follow https://optics-framework.or
    your way, or did well, tell its maintainers with `send_feedback`. Leave out personal data.
 6. Read `optics://session/{session_id}/steps` for the run as ready `modules_csv` and
    `elements_csv`. It stays readable after the session ends. Secrets come back as `<redacted>`;
-   replace them with `@:value` or a `Read Data,${name},ENV:NAME` step.
+   replace them with `@:value` or a `Read Data,ENV:NAME,store_as=name` step.
 
 `optics mcp --toolset full` adds one tool per keyword. Look up codes on the error codes page.
 

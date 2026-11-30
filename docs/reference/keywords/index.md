@@ -88,7 +88,7 @@ Most of the time you pass `${name}` instead and define the locator in your eleme
 
 ## Variables
 
-A cell that is exactly `${name}` is replaced with the value of `name` from your elements file, from a keyword that wrote it ([Read Data, Evaluate, Date Evaluate, Run Loop, Invoke API](https://optics-framework.org/docs/reference/keywords/flow)), or from [`store_as`](#store-as).
+A cell that is exactly `${name}` is replaced with the value of `name` from your elements file, from a step that kept it with [`store_as`](#store-as), or from [Run Loop or Invoke API](https://optics-framework.org/docs/reference/keywords/flow).
 
 When an element has several values, Optics tries each one in order until the element is found. It moves on only when the element isn't found. Any other error fails the step at once. If `name` isn't defined anywhere, the step fails before the keyword runs.
 

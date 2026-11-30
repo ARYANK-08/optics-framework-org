@@ -285,9 +285,9 @@ Variables And Flow
     Condition    \${status} == 'ready'    Proceed
     Condition    \${count} &gt; 10    Proceed
     Run Loop    Proceed    3
-    Evaluate    \${total}    \${count} * 2
-    ${future_date}=    Date Evaluate    \${future_date}    2026-10-10    +1 day
-    ${data}=    Read Data    \${users}    users.csv    status=='active';select=username,email
+    Evaluate    \${count} * 2    store_as=total
+    ${future_date}=    Date Evaluate    2026-10-10    +1 day
+    ${data}=    Read Data    users.csv    status=='active';select=username,email
     Add API    api.yaml
     ${response}=    Invoke API    users.get_user
     Log    API response: ${response}">Copy</button><pre><code><span class="c-mod">*** Settings ***</span>
@@ -357,14 +357,14 @@ Variables And Flow
     <span class="c-info">Condition</span>    \<span class="c-var">${status}</span> == 'ready'    Proceed
     <span class="c-info">Condition</span>    \<span class="c-var">${count}</span> &gt; 10    Proceed
     <span class="c-info">Run Loop</span>    Proceed    3
-    <span class="c-info">Evaluate</span>    \<span class="c-var">${total}</span>    \<span class="c-var">${count}</span> * 2
-    <span class="c-info"><span class="c-var">${future_date}</span>=</span>    Date Evaluate    \<span class="c-var">${future_date}</span>    2026-10-10    +1 day
-    <span class="c-info"><span class="c-var">${data}</span>=</span>    Read Data    \<span class="c-var">${users}</span>    users.csv    status=='active';select=username,email
+    <span class="c-info">Evaluate</span>    \<span class="c-var">${count}</span> * 2    store_as=total
+    <span class="c-info"><span class="c-var">${future_date}</span>=</span>    Date Evaluate    2026-10-10    +1 day
+    <span class="c-info"><span class="c-var">${data}</span>=</span>    Read Data    users.csv    status=='active';select=username,email
     <span class="c-info">Add API</span>    api.yaml
     <span class="c-info"><span class="c-var">${response}</span>=</span>    Invoke API    users.get_user
     <span class="c-info">Log</span>    API response: <span class="c-var">${response}</span></code></pre></figure>
 <p>Good to know:</p>
-<ul><li>Robot passes every argument as text, so numbers such as <code class="ic">100</code> work.</li><li>Optics doesn't look up <code class="ic">${name}</code> in action keywords. Pass the list that <code class="ic">Get Element Value</code> returns, or a Robot variable that holds the locator.</li><li><code class="ic">Condition</code> and <code class="ic">Run Loop</code> run modules that you define with <code class="ic">Add Module</code>. <code class="ic">Add Module</code> takes a list of <code class="ic">(keyword, [values])</code> pairs. Here, <code class="ic">BuiltIn.Evaluate</code> builds that list. A plain <code class="ic">Evaluate</code> or <code class="ic">Sleep</code> runs the Optics keyword.</li><li><code class="ic">Read Data</code>, <code class="ic">Evaluate</code> and <code class="ic">Date Evaluate</code> take the variable to write first. <code class="ic">Invoke API</code> takes <code class="ic">collection.api</code>.</li></ul>
+<ul><li>Robot passes every argument as text, so numbers such as <code class="ic">100</code> work.</li><li>Optics doesn't look up <code class="ic">${name}</code> in action keywords. Pass the list that <code class="ic">Get Element Value</code> returns, or a Robot variable that holds the locator.</li><li><code class="ic">Condition</code> and <code class="ic">Run Loop</code> run modules that you define with <code class="ic">Add Module</code>. <code class="ic">Add Module</code> takes a list of <code class="ic">(keyword, [values])</code> pairs. Here, <code class="ic">BuiltIn.Evaluate</code> builds that list. A plain <code class="ic">Evaluate</code> or <code class="ic">Sleep</code> runs the Optics keyword.</li><li><code class="ic">Read Data</code>, <code class="ic">Evaluate</code> and <code class="ic">Date Evaluate</code> return their value. Add <code class="ic">store_as=name</code> to keep it as <code class="ic">${name}</code> for later Optics steps. <code class="ic">Invoke API</code> takes <code class="ic">collection.api</code>.</li></ul>
 <h2 id="organize-suites">Organize suites<a class="anchor" href="#organize-suites" aria-label="Link to this section">#</a></h2>
 <p>Put shared steps in a resource file and import it in each suite:</p>
 <figure class="code doc-code has-title" data-lang="robot"><figcaption><span>keywords.robot</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="*** Settings ***
