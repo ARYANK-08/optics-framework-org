@@ -311,7 +311,7 @@ Attach,Upload File,Choose files,test_data/a.pdf|test_data/b.pdf">Copy</button><p
 Export,Wait For Download,report.csv,10,store_as=report">Copy</button><pre><code><span class="c-dim">Export,Press Element,Export</span>
 <span class="c-mod">Export</span><span class="c-dim">,</span><b>Wait For Download</b><span class="c-dim">,</span>report.csv<span class="c-dim">,</span>10<span class="c-dim">,</span>store_as=report</code></pre></figure>
 <p>Good to know:</p>
-<ul><li>It also takes a download that started before the step.</li><li>When no download comes before the timeout, the step fails with E0401 and shows the downloads that came.</li></ul>
+<ul><li>It also takes a download that started before the step.</li><li>When no download comes before the timeout, the step fails with E0401 and shows the downloads that came.</li><li>The timeout also covers the time the file takes to download. A download that is not complete stays for the next Wait For Download.</li><li>When the folder already has a file with that name, the new file gets a number: <code class="ic">report (1).csv</code>.</li></ul>
 <h2 id="read-and-wait">Read and wait<a class="anchor" href="#read-and-wait" aria-label="Link to this section">#</a></h2>
 <h3 id="get-text">Get Text<a class="anchor" href="#get-text" aria-label="Link to this section">#</a></h3>
 <p>Reads the text of an element. On the web, it reads the value of a field.</p>
