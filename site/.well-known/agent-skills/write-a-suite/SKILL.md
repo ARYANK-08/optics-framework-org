@@ -29,7 +29,7 @@ Read `optics://session/{session_id}/steps`. It stays readable after the session 
 
 Make the suite from these rows. Do not copy steps from an earlier suite.
 
-- Use only the keywords that the session ran. A keyword that did not run in the session is not tested.
+- Use only the screen keywords (taps, typing, assertions) that the session ran. A keyword that did not run in the session is not tested. Data and control-flow keywords such as `Read Data`, `Condition` and `Run Loop` are allowed.
 - Keep each recorded locator. Do not replace a text or an element with `Press By Percentage`. A tap on a position hits what is there, for example a notification.
 - Do what each note says.
 
