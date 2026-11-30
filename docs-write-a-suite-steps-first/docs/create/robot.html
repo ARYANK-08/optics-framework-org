@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use Optics in Robot Framework · Optics Framework docs</title>
+  <meta name="description" content="Import Optics as a Robot Framework library and use its keywords in .robot files.">
+  <meta name="ai-summary" content="Import Optics as a Robot Framework library and use its keywords in .robot files.">
+  <link rel="canonical" href="https://optics-framework.org/docs/create/robot">
+  <link rel="alternate" type="text/markdown" href="robot.md" title="This page as Markdown">
+  <meta property="og:title" content="Use Optics in Robot Framework · Optics Framework docs">
+  <meta property="og:description" content="Import Optics as a Robot Framework library and use its keywords in .robot files.">
+  <meta property="og:image" content="https://optics-framework.org/media/optics-og.jpg">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../../logo.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Set the theme before first paint so there is no flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("optics-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="../../styles.css?v=045d3afd85">
+  <link rel="stylesheet" href="../../docs.css?v=381c853657">
+  <link rel="stylesheet" href="../../scenes.css?v=dfaca74b88">
+</head>
+<body class="docs " data-docs-root="../../docs/"><!--email_off-->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav docs-nav">
+    <div class="docs-bar">
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="../../" aria-label="Optics home">
+        <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+        <span>Optics</span>
+      </a>
+      <a class="docs-label" href="../../docs/">Docs</a>
+      <button class="search-open" type="button" aria-haspopup="dialog" aria-label="Search the docs">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <span class="search-ph">Search the docs</span>
+        <kbd class="search-kbd">/</kbd>
+      </button>
+      <div class="nav-actions">
+        <a class="nav-text" href="https://github.com/mozarkai/optics-framework">GitHub</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="dtabs" aria-label="Documentation sections"><a class="dtab" href="../../docs/get-started/">Get started</a><a class="dtab on" href="../../docs/create/" aria-current="true">Create tests</a><a class="dtab" href="../../docs/elements/">Find elements</a><a class="dtab" href="../../docs/run/">Run and report</a><a class="dtab" href="../../docs/platforms/">Platforms</a><a class="dtab" href="../../docs/advanced/">Advanced</a><a class="dtab" href="../../docs/guides/">Guides</a><a class="dtab" href="../../docs/reference/">Reference</a><a class="dtab" href="../../docs/contribute/">Contribute</a><a class="dtab" href="../../docs/help/">Help</a></nav>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation">
+      <div class="sidebar-inner"><div class="side-section" data-section="get-started"><p class="side-title">Get started</p><ul><li><a href="../../docs/get-started/">Overview</a></li><li><a href="../../docs/get-started/quickstart">Quickstart</a></li><li><a href="../../docs/get-started/install">Install</a></li><li><a href="../../docs/get-started/examples">Examples</a></li></ul><p class="side-group">Learn the basics</p><ul><li><a href="../../docs/get-started/first-test">Write your first test</a></li><li><a href="../../docs/get-started/concepts">Core concepts</a></li><li><a href="../../docs/get-started/next-steps">Next steps</a></li></ul></div><div class="side-section open" data-section="create"><p class="side-title">Create tests</p><ul><li><a href="../../docs/create/">Overview</a></li></ul><p class="side-group">No code</p><ul><li><a href="../../docs/create/write">Write it</a></li><li><a href="../../docs/create/record">Record it</a></li><li><a href="../../docs/create/describe">Describe it</a></li></ul><p class="side-group">With an AI agent</p><ul><li><a href="../../docs/create/agent">Delegate it</a></li></ul><p class="side-group">In code</p><ul><li><a href="../../docs/create/python">Python</a></li><li><a href="../../docs/create/robot" aria-current="page">Robot Framework</a></li></ul><p class="side-group">Organise a suite</p><ul><li><a href="../../docs/create/organise">Organise a suite</a></li><li><a href="../../docs/create/yaml">YAML format</a></li></ul></div><div class="side-section" data-section="elements"><p class="side-title">Find elements</p><ul><li><a href="../../docs/elements/">Overview</a></li><li><a href="../../docs/elements/define">Define elements</a></li></ul><p class="side-group">When the UI tree is not enough</p><ul><li><a href="../../docs/elements/text-and-images">Text and images</a></li><li><a href="../../docs/elements/area-of-interest">Area of interest</a></li><li><a href="../../docs/elements/self-heal">AI self-heal</a></li></ul></div><div class="side-section" data-section="run"><p class="side-title">Run and report</p><ul><li><a href="../../docs/run/">Overview</a></li><li><a href="../../docs/run/results">Results</a></li><li><a href="../../docs/run/error-detection">Error detection</a></li></ul><p class="side-group">Run every day</p><ul><li><a href="../../docs/run/ci">Run tests in CI</a></li><li><a href="../../docs/run/checklist">Readiness checklist</a></li></ul></div><div class="side-section" data-section="platforms"><p class="side-title">Platforms</p><ul><li><a href="../../docs/platforms/">Overview</a></li></ul><p class="side-group">Targets</p><ul><li><a href="../../docs/platforms/android">Android</a></li><li><a href="../../docs/platforms/ios">iOS</a></li><li><a href="../../docs/platforms/web">Web</a></li><li><a href="../../docs/platforms/mobile-web">Mobile web</a></li><li><a href="../../docs/platforms/tv">TV</a></li><li><a href="../../docs/platforms/desktop">Desktop</a></li><li><a href="../../docs/platforms/production">Production devices</a></li></ul></div><div class="side-section" data-section="advanced"><p class="side-title">Advanced</p><ul><li><a href="../../docs/advanced/">Overview</a></li></ul><p class="side-group">Logic and data</p><ul><li><a href="../../docs/advanced/variables">Variables</a></li><li><a href="../../docs/advanced/data-driven">Data-driven tests</a></li><li><a href="../../docs/advanced/conditions">Conditions and loops</a></li><li><a href="../../docs/advanced/popups">Popups</a></li><li><a href="../../docs/advanced/api-calls">Call APIs</a></li></ul><p class="side-group">Integrate</p><ul><li><a href="../../docs/advanced/http-api">HTTP API</a></li><li><a href="../../docs/advanced/generate">Generate code</a></li></ul></div><div class="side-section" data-section="guides"><p class="side-title">Guides</p><ul><li><a href="../../docs/guides/">Overview</a></li></ul><p class="side-group">Task guides</p><ul><li><a href="../../docs/guides/smart-tv-apps">Smart TV apps</a></li><li><a href="../../docs/guides/desktop-apps">Desktop apps</a></li><li><a href="../../docs/guides/protected-apps">Apps that block screenshots</a></li><li><a href="../../docs/guides/ai-agent-phone">AI agent on a phone</a></li></ul><p class="side-group">Compare</p><ul><li><a href="../../docs/guides/optics-vs-maestro">Optics vs Maestro</a></li><li><a href="../../docs/guides/optics-and-appium">Optics and Appium</a></li></ul></div><div class="side-section" data-section="reference"><p class="side-title">Reference</p><ul><li><a href="../../docs/reference/">Reference</a></li></ul><p class="side-group">Keywords</p><ul><li><a href="../../docs/reference/keywords/">Keywords</a></li><li><a href="../../docs/reference/keywords/app">App management</a></li><li><a href="../../docs/reference/keywords/actions">Actions</a></li><li><a href="../../docs/reference/keywords/verification">Verification</a></li><li><a href="../../docs/reference/keywords/flow">Flow control</a></li></ul><p class="side-group">Tools and files</p><ul><li><a href="../../docs/reference/cli">CLI</a></li><li><a href="../../docs/reference/config">config.yaml</a></li><li><a href="../../docs/reference/files">Project files</a></li><li><a href="../../docs/reference/engines">Engines and extras</a></li><li><a href="../../docs/reference/mcp">MCP server reference</a></li><li><a href="../../docs/reference/http-api">HTTP API reference</a></li><li><a href="../../docs/reference/errors">Error codes</a></li></ul></div><div class="side-section" data-section="contribute"><p class="side-title">Contribute</p><ul><li><a href="../../docs/contribute/">Overview</a></li><li><a href="../../docs/contribute/setup">Development setup</a></li></ul><p class="side-group">How Optics is built</p><ul><li><a href="../../docs/contribute/architecture">Architecture</a></li><li><a href="../../docs/contribute/components">Components</a></li><li><a href="../../docs/contribute/engines">Engines</a></li><li><a href="../../docs/contribute/strategies">Strategies</a></li><li><a href="../../docs/contribute/execution">Execution</a></li><li><a href="../../docs/contribute/events">Event system</a></li><li><a href="../../docs/contribute/errors">Error handling</a></li><li><a href="../../docs/contribute/logging">Logging</a></li></ul><p class="side-group">Entry points</p><ul><li><a href="../../docs/contribute/cli-layer">CLI layer</a></li><li><a href="../../docs/contribute/api-layer">REST API layer</a></li><li><a href="../../docs/contribute/library-layer">Python library layer</a></li></ul><p class="side-group">Change Optics</p><ul><li><a href="../../docs/contribute/extending">Extend Optics</a></li><li><a href="../../docs/contribute/decisions">Decisions</a></li><li><a href="../../docs/contribute/roadmap">Help wanted</a></li></ul></div><div class="side-section" data-section="help"><p class="side-title">Help</p><ul><li><a href="../../docs/help/">Overview</a></li><li><a href="../../docs/help/troubleshooting">Troubleshooting</a></li><li><a href="../../docs/help/faq">FAQ</a></li><li><a href="../../docs/help/glossary">Glossary</a></li></ul></div></div>
+    </aside>
+    <div class="scrim" hidden></div>
+
+    <main id="main" class="doc">
+      <article class="doc-article">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/">Docs</a><span class="sep" aria-hidden="true">/</span><a href="../../docs/create/">Create tests</a><span class="sep" aria-hidden="true">/</span><span>In code</span></nav>
+        <header class="doc-head">
+          <h1>Use Optics in Robot Framework</h1>
+          <p class="doc-summary">Import Optics as a Robot Framework library and use its keywords in .robot files.</p>
+          <div class="doc-meta">
+            <p class="doc-level">Advanced, about 10 min</p>
+            <div class="page-actions">
+              <button class="page-copy" type="button" data-md="robot.md">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+                <span>Copy page</span>
+              </button>
+              <a class="page-md" href="robot.md">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15V9l2.5 3L12 9v6M15.5 9v6m0 0L13.5 13m2 2 2-2"/></svg>
+                <span>View as Markdown</span>
+              </a>
+            </div>
+          </div>
+        </header>
+        <div class="prose">
+<p>Optics is also a <a href="https://robotframework.org" rel="noopener">Robot Framework</a> library. If your team already writes <code class="ic">.robot</code> suites, you can add Optics keywords to them and get its fallbacks, OCR and image matching without changing tools.</p>
+<h2 id="before-you-begin">Before you begin<a class="anchor" href="#before-you-begin" aria-label="Link to this section">#</a></h2>
+<p>Robot Framework isn't installed with Optics. Add it to the same environment:</p>
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="pip install robotframework &quot;optics-framework[appium]&quot;">Copy</button><pre><code><span class="prompt">$</span> <b>pip</b> install robotframework "optics-framework[appium]"</code></pre></figure>
+<p>Swap <code class="ic">appium</code> for the engine you use. You also need a <code class="ic">config.yaml</code> with <code class="ic">driver_sources</code> and <code class="ic">elements_sources</code>. Any Optics project's config works.</p>
+<h2 id="write-a-suite">Write a suite<a class="anchor" href="#write-a-suite" aria-label="Link to this section">#</a></h2>
+<figure class="code doc-code has-title" data-lang="robot"><figcaption><span>checkout.robot</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="*** Settings ***
+Library           OperatingSystem
+Library           optics_framework.optics.Optics
+Suite Setup       Open Optics
+Suite Teardown    Quit
+
+*** Variables ***
+${EMAIL_FIELD}    //*[@resource-id=&quot;com.birch.shop:id/email&quot;]
+
+*** Keywords ***
+Open Optics
+    ${config}=    Get File    ${CURDIR}/config.yaml
+    Setup    config=${config}
+
+*** Test Cases ***
+Shopper Can Sign In
+    Launch App
+    Detect And Press    Allow    timeout=5
+    Enter Text    ${EMAIL_FIELD}    ava@birch.shop
+    ${sign_in}=    Create List    //*[@resource-id=&quot;com.birch.shop:id/login&quot;]    Sign in
+    Press Element    ${sign_in}
+    Assert Presence    Picked for you|Search Birch    timeout=20    rule=any">Copy</button><pre><code><span class="c-mod">*** Settings ***</span>
+<b>Library           OperatingSystem</b>
+<b>Library           optics_framework.optics.Optics</b>
+<b>Suite Setup       Open Optics</b>
+<b>Suite Teardown    Quit</b>
+
+<span class="c-mod">*** Variables ***</span>
+<b>${EMAIL_FIELD}    //*[@resource-id="com.birch.shop:id/email"]</b>
+
+<span class="c-mod">*** Keywords ***</span>
+<b>Open Optics</b>
+    <span class="c-info"><span class="c-var">${config}</span>=</span>    Get File    <span class="c-var">${CURDIR}</span>/config.yaml
+    <span class="c-info">Setup</span>    config=<span class="c-var">${config}</span>
+
+<span class="c-mod">*** Test Cases ***</span>
+<b>Shopper Can Sign In</b>
+    <span class="c-info">Launch App</span>
+    <span class="c-info">Detect And Press</span>    Allow    timeout=5
+    <span class="c-info">Enter Text</span>    <span class="c-var">${EMAIL_FIELD}</span>    ava@birch.shop
+    <span class="c-info"><span class="c-var">${sign_in}</span>=</span>    Create List    //*[@resource-id="com.birch.shop:id/login"]    Sign in
+    <span class="c-info">Press Element</span>    <span class="c-var">${sign_in}</span>
+    <span class="c-info">Assert Presence</span>    Picked for you|Search Birch    timeout=20    rule=any</code></pre></figure>
+<p>The suite reads <code class="ic">config.yaml</code>, so the same suite style works for a desktop app with a <a href="../../docs/platforms/desktop#write-config-yaml">desktop config</a>. On a desktop, <code class="ic">Press Keycode</code> takes a key combination such as <code class="ic">primary+a</code>.</p>
+<p>Run it like any Robot suite:</p>
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="robot checkout.robot">Copy</button><pre><code><span class="prompt">$</span> <b>robot</b> checkout.robot</code></pre></figure>
+<h2 id="how-optics-keywords-behave-in-robot">How Optics keywords behave in Robot<a class="anchor" href="#how-optics-keywords-behave-in-robot" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Setup takes the config's contents, not its path.</strong> Read the file with <code class="ic">Get File</code> as shown above, then pass the text to <code class="ic">Setup</code>. If you use image elements, add <code class="ic">project_path: .</code> to the config so Optics can find the pictures.</li><li><strong>Pass fallbacks as a list.</strong> <code class="ic">Create List</code> builds the values to try in order. Writing several plain arguments fills the keyword's next parameters instead.</li><li><strong>Separate several elements with a pipe</strong> inside one argument: <code class="ic">Picked for you|Search Birch</code>.</li><li><strong>Named arguments use the Python names</strong>: <code class="ic">timeout=20</code>, <code class="ic">rule=any</code>, <code class="ic">index=1</code>.</li><li><strong>There is no <code class="ic">store_as</code>.</strong> Keep the return value in a Robot variable: <code class="ic">${price}=    Get Text    ${PRICE_LABEL}</code>, then <code class="ic">Assert Text    ${CART_TOTAL}    ${price}</code>. Assert Text fails on different text.</li><li><strong><code class="ic">Go Back</code></strong> goes back one screen, and <strong><code class="ic">Is Element</code></strong> accepts the states <code class="ic">checked</code> and <code class="ic">unchecked</code>.</li><li><strong>Robot replaces <code class="ic">${…}</code> itself.</strong> To pass an Optics variable to <code class="ic">Evaluate</code> or <code class="ic">Condition</code>, escape it: <code class="ic">\${total}</code>.</li><li><strong><code class="ic">Sleep</code> and <code class="ic">Evaluate</code> exist in Robot's BuiltIn library too.</strong> Robot warns and uses the Optics version, which only accepts whole seconds. Write <code class="ic">BuiltIn.Sleep    2s</code> or <code class="ic">Optics.Sleep    2</code> to be explicit.</li></ul>
+<p>The <a href="../../docs/reference/keywords/">keyword reference</a> lists every keyword. The Python-only keywords in <a href="../../docs/create/python#python-only-methods">Use Optics from Python</a>, such as <code class="ic">Add Element</code> and <code class="ic">Add Module</code>, work in Robot too.</p>
+<h2 id="import-the-library">Import the library<a class="anchor" href="#import-the-library" aria-label="Link to this section">#</a></h2>
+<p>Import the <code class="ic">Optics</code> class by its full path:</p>
+<figure class="code doc-code" data-lang="robot"><button class="copy" type="button" aria-label="Copy code" data-copy="*** Settings ***
+Library    optics_framework.optics.Optics">Copy</button><pre><code><span class="c-mod">*** Settings ***</span>
+<b>Library    optics_framework.optics.Optics</b></code></pre></figure>
+<p>To give it a shorter name, add <code class="ic">WITH NAME</code> and the name:</p>
+<figure class="code doc-code" data-lang="robot"><button class="copy" type="button" aria-label="Copy code" data-copy="*** Settings ***
+Library    optics_framework.optics.Optics    WITH NAME    Optics">Copy</button><pre><code><span class="c-mod">*** Settings ***</span>
+<b>Library    optics_framework.optics.Optics    WITH NAME    Optics</b></code></pre></figure>
+<p>Robot creates one Optics library for the whole run. The session stays open across test cases and suites until <code class="ic">Quit</code>. A new <code class="ic">Setup</code> replaces it.</p>
+<h2 id="set-up-the-session">Set up the session<a class="anchor" href="#set-up-the-session" aria-label="Link to this section">#</a></h2>
+<p><code class="ic">Setup    config=…</code> takes the config as JSON or YAML text. Keep it in a variable:</p>
+<figure class="code doc-code" data-lang="robot"><button class="copy" type="button" aria-label="Copy code" data-copy="*** Settings ***
+Library    optics_framework.optics.Optics
+
+*** Variables ***
+${CONFIG}    {&quot;driver_sources&quot;: [{&quot;appium&quot;: {&quot;enabled&quot;: true, &quot;url&quot;: &quot;http://localhost:4723&quot;}}], &quot;elements_sources&quot;: [{&quot;appium_find_element&quot;: {&quot;enabled&quot;: true}}]}
+
+*** Test Cases ***
+Test With Config
+    Setup    config=${CONFIG}
+    Launch App    com.example.app
+    Quit">Copy</button><pre><code><span class="c-mod">*** Settings ***</span>
+<b>Library    optics_framework.optics.Optics</b>
+
+<span class="c-mod">*** Variables ***</span>
+<b>${CONFIG}    {"driver_sources": [{"appium": {"enabled": true, "url": "http://localhost:4723"}}], "elements_sources": [{"appium_find_element": {"enabled": true}}]}</b>
+
+<span class="c-mod">*** Test Cases ***</span>
+<b>Test With Config</b>
+    <span class="c-info">Setup</span>    config=<span class="c-var">${CONFIG}</span>
+    <span class="c-info">Launch App</span>    com.example.app
+    <span class="c-info">Quit</span></code></pre></figure>
+<p><code class="ic">Setup From File</code> takes the path of a JSON or YAML file:</p>
+<figure class="code doc-code" data-lang="robot"><button class="copy" type="button" aria-label="Copy code" data-copy="*** Test Cases ***
+Test With YAML Config
+    Setup From File    config.yaml
+    Launch App    com.example.app
+    Quit">Copy</button><pre><code><span class="c-mod">*** Test Cases ***</span>
+<b>Test With YAML Config</b>
+    <span class="c-info">Setup From File</span>    config.yaml
+    <span class="c-info">Launch App</span>    com.example.app
+    <span class="c-info">Quit</span></code></pre></figure>
+<p>For a desktop app, give the Appium driver the desktop, <code class="ic">automationName: Xa11y</code> and the app. Run Appium with <code class="ic">appium-xa11y-driver</code> on the machine that shows the app:</p>
+<figure class="code doc-code" data-lang="robot"><button class="copy" type="button" aria-label="Copy code" data-copy="*** Settings ***
+Library    optics_framework.optics.Optics
+
+*** Variables ***
+${CONFIG}    {&quot;driver_sources&quot;: [{&quot;appium&quot;: {&quot;enabled&quot;: true, &quot;url&quot;: &quot;http://127.0.0.1:4723&quot;, &quot;capabilities&quot;: {&quot;platformName&quot;: &quot;Mac&quot;, &quot;automationName&quot;: &quot;Xa11y&quot;, &quot;app&quot;: &quot;com.apple.TextEdit&quot;}}}], &quot;elements_sources&quot;: [{&quot;appium_find_element&quot;: {&quot;enabled&quot;: true}}, {&quot;appium_page_source&quot;: {&quot;enabled&quot;: true}}, {&quot;appium_screenshot&quot;: {&quot;enabled&quot;: true}}]}
+
+*** Test Cases ***
+Type A Note
+    Setup    config=${CONFIG}
+    Launch App
+    Enter Text    //text_area    Hello from Optics
+    Assert Text    //text_area    Hello from Optics
+    Press Keycode    cmd+a
+    Enter Text Using Keyboard    &lt;backspace&gt;
+    Close And Terminate App
+    Quit">Copy</button><pre><code><span class="c-mod">*** Settings ***</span>
+<b>Library    optics_framework.optics.Optics</b>
+
+<span class="c-mod">*** Variables ***</span>
+<b>${CONFIG}    {"driver_sources": [{"appium": {"enabled": true, "url": "http://127.0.0.1:4723", "capabilities": {"platformName": "Mac", "automationName": "Xa11y", "app": "com.apple.TextEdit"}}}], "elements_sources": [{"appium_find_element": {"enabled": true}}, {"appium_page_source": {"enabled": true}}, {"appium_screenshot": {"enabled": true}}]}</b>
+
+<span class="c-mod">*** Test Cases ***</span>
+<b>Type A Note</b>
+    <span class="c-info">Setup</span>    config=<span class="c-var">${CONFIG}</span>
+    <span class="c-info">Launch App</span>
+    <span class="c-info">Enter Text</span>    //text_area    Hello from Optics
+    <span class="c-info">Assert Text</span>    //text_area    Hello from Optics
+    <span class="c-info">Press Keycode</span>    cmd+a
+    <span class="c-info">Enter Text Using Keyboard</span>    &lt;backspace&gt;
+    <span class="c-info">Close And Terminate App</span>
+    <span class="c-info">Quit</span></code></pre></figure>
+<p><code class="ic">Press Keycode</code> takes a key combination: <code class="ic">cmd+a</code> on macOS, <code class="ic">ctrl+a</code> on Linux and Windows, or <code class="ic">primary+a</code> on all three.</p>
+<p><code class="ic">Setup    config=config.yaml</code> doesn't read the file. It fails with <code class="ic">Missing required configuration key: driver_sources</code>. Use <code class="ic">Setup From File</code> for a path.</p>
+<p><code class="ic">Setup</code> also takes the deprecated <code class="ic">driver_sources</code>, <code class="ic">elements_sources</code>, <code class="ic">text_detection</code> and <code class="ic">image_detection</code> arguments as Python literals. Optics logs a warning. Use <code class="ic">config=</code> instead. See <a href="../../docs/create/python#configure-the-session">Configure the session</a> for every option.</p>
+<h2 id="examples-by-task">Examples by task<a class="anchor" href="#examples-by-task" aria-label="Link to this section">#</a></h2>
+<p>Each keyword takes the parameters of the Python method, in the same order. See <a href="../../docs/create/python#every-method">Every method</a>.</p>
+<figure class="code doc-code" data-lang="robot"><button class="copy" type="button" aria-label="Copy code" data-copy="*** Settings ***
+Library    optics_framework.optics.Optics
+Suite Setup    Setup From File    config.yaml
+Suite Teardown    Quit
+
+*** Test Cases ***
+App Keywords
+    Launch App    com.example.app
+    ${version}=    Get App Version
+    Log    App version: ${version}
+    ${session_id}=    Get Driver Session Id
+    Log    Session ID: ${session_id}
+
+Tap And Type
+    Press Element    Submit
+    ${fallbacks}=    Create List    button1    button2    //button[@id='submit']
+    Press Element    ${fallbacks}
+    Press By Coordinates    100    200
+    Press By Percentage    50    50
+    Press Element With Index    button    0
+    Enter Text    username_field    testuser
+    Enter Text Direct    text
+    Enter Text Using Keyboard    &lt;enter&gt;
+    Enter Number    number_field    123
+    Clear Element Text    input_field
+
+Swipe And Scroll
+    Swipe    540    1500    up    800
+    Swipe By Percentage    50    50    up    25
+    Swipe Until Element Appears    target_element    direction=up
+    Swipe From Element    source_element    left    300
+    Scroll    down
+    Scroll Until Element Appears    target_element    direction=down
+    Scroll From Element    source_element    down    400
+
+Keys And Scripts
+    Press Keycode    4
+    ${text}=    Get Text    element_id
+    Log    Element text: ${text}
+    Sleep    2
+    ${result}=    Execute Script    {&quot;script&quot;: &quot;mobile: shell&quot;, &quot;args&quot;: {&quot;command&quot;: &quot;echo hello&quot;}}
+    Log    Script result: ${result}
+
+Check The Screen
+    Validate Element    welcome_message
+    Assert Presence    element1|element2    rule=all
+    Assert Presence    element1|element2    rule=any
+    ${found}=    Validate Screen    header|content|footer
+    ${screenshot}=    Capture Screenshot
+    Log    Screenshot: ${screenshot}
+    ${page_source}=    Capture Pagesource
+    Log    Page source: ${page_source}
+    ${elements}=    Get Interactive Elements
+    Log    Elements: ${elements}
+
+Variables And Flow
+    Add Element    submit_button    //button[@id='submit']
+    ${element_value}=    Get Element Value    submit_button
+    Log    Element value: ${element_value}
+    Press Element    ${element_value}
+    Add Element    status    ready
+    Add Element    count    15
+    ${steps}=    BuiltIn.Evaluate    [(&quot;Press Element&quot;, [&quot;Continue&quot;])]
+    Add Module    Proceed    ${steps}
+    Condition    \${status} == 'ready'    Proceed
+    Condition    \${count} &gt; 10    Proceed
+    Run Loop    Proceed    3
+    Evaluate    \${count} * 2    store_as=total
+    ${future_date}=    Date Evaluate    2026-10-10    +1 day
+    ${data}=    Read Data    users.csv    status=='active';select=username,email
+    Add API    api.yaml
+    ${response}=    Invoke API    users.get_user
+    Log    API response: ${response}">Copy</button><pre><code><span class="c-mod">*** Settings ***</span>
+<b>Library    optics_framework.optics.Optics</b>
+<b>Suite Setup    Setup From File    config.yaml</b>
+<b>Suite Teardown    Quit</b>
+
+<span class="c-mod">*** Test Cases ***</span>
+<b>App Keywords</b>
+    <span class="c-info">Launch App</span>    com.example.app
+    <span class="c-info"><span class="c-var">${version}</span>=</span>    Get App Version
+    <span class="c-info">Log</span>    App version: <span class="c-var">${version}</span>
+    <span class="c-info"><span class="c-var">${session_id}</span>=</span>    Get Driver Session Id
+    <span class="c-info">Log</span>    Session ID: <span class="c-var">${session_id}</span>
+
+<b>Tap And Type</b>
+    <span class="c-info">Press Element</span>    Submit
+    <span class="c-info"><span class="c-var">${fallbacks}</span>=</span>    Create List    button1    button2    //button[@id='submit']
+    <span class="c-info">Press Element</span>    <span class="c-var">${fallbacks}</span>
+    <span class="c-info">Press By Coordinates</span>    100    200
+    <span class="c-info">Press By Percentage</span>    50    50
+    <span class="c-info">Press Element With Index</span>    button    0
+    <span class="c-info">Enter Text</span>    username_field    testuser
+    <span class="c-info">Enter Text Direct</span>    text
+    <span class="c-info">Enter Text Using Keyboard</span>    &lt;enter&gt;
+    <span class="c-info">Enter Number</span>    number_field    123
+    <span class="c-info">Clear Element Text</span>    input_field
+
+<b>Swipe And Scroll</b>
+    <span class="c-info">Swipe</span>    540    1500    up    800
+    <span class="c-info">Swipe By Percentage</span>    50    50    up    25
+    <span class="c-info">Swipe Until Element Appears</span>    target_element    direction=up
+    <span class="c-info">Swipe From Element</span>    source_element    left    300
+    <span class="c-info">Scroll</span>    down
+    <span class="c-info">Scroll Until Element Appears</span>    target_element    direction=down
+    <span class="c-info">Scroll From Element</span>    source_element    down    400
+
+<b>Keys And Scripts</b>
+    <span class="c-info">Press Keycode</span>    4
+    <span class="c-info"><span class="c-var">${text}</span>=</span>    Get Text    element_id
+    <span class="c-info">Log</span>    Element text: <span class="c-var">${text}</span>
+    <span class="c-info">Sleep</span>    2
+    <span class="c-info"><span class="c-var">${result}</span>=</span>    Execute Script    {"script": "mobile: shell", "args": {"command": "echo hello"}}
+    <span class="c-info">Log</span>    Script result: <span class="c-var">${result}</span>
+
+<b>Check The Screen</b>
+    <span class="c-info">Validate Element</span>    welcome_message
+    <span class="c-info">Assert Presence</span>    element1|element2    rule=all
+    <span class="c-info">Assert Presence</span>    element1|element2    rule=any
+    <span class="c-info"><span class="c-var">${found}</span>=</span>    Validate Screen    header|content|footer
+    <span class="c-info"><span class="c-var">${screenshot}</span>=</span>    Capture Screenshot
+    <span class="c-info">Log</span>    Screenshot: <span class="c-var">${screenshot}</span>
+    <span class="c-info"><span class="c-var">${page_source}</span>=</span>    Capture Pagesource
+    <span class="c-info">Log</span>    Page source: <span class="c-var">${page_source}</span>
+    <span class="c-info"><span class="c-var">${elements}</span>=</span>    Get Interactive Elements
+    <span class="c-info">Log</span>    Elements: <span class="c-var">${elements}</span>
+
+<b>Variables And Flow</b>
+    <span class="c-info">Add Element</span>    submit_button    //button[@id='submit']
+    <span class="c-info"><span class="c-var">${element_value}</span>=</span>    Get Element Value    submit_button
+    <span class="c-info">Log</span>    Element value: <span class="c-var">${element_value}</span>
+    <span class="c-info">Press Element</span>    <span class="c-var">${element_value}</span>
+    <span class="c-info">Add Element</span>    status    ready
+    <span class="c-info">Add Element</span>    count    15
+    <span class="c-info"><span class="c-var">${steps}</span>=</span>    BuiltIn.Evaluate    [("Press Element", ["Continue"])]
+    <span class="c-info">Add Module</span>    Proceed    <span class="c-var">${steps}</span>
+    <span class="c-info">Condition</span>    \<span class="c-var">${status}</span> == 'ready'    Proceed
+    <span class="c-info">Condition</span>    \<span class="c-var">${count}</span> &gt; 10    Proceed
+    <span class="c-info">Run Loop</span>    Proceed    3
+    <span class="c-info">Evaluate</span>    \<span class="c-var">${count}</span> * 2    store_as=total
+    <span class="c-info"><span class="c-var">${future_date}</span>=</span>    Date Evaluate    2026-10-10    +1 day
+    <span class="c-info"><span class="c-var">${data}</span>=</span>    Read Data    users.csv    status=='active';select=username,email
+    <span class="c-info">Add API</span>    api.yaml
+    <span class="c-info"><span class="c-var">${response}</span>=</span>    Invoke API    users.get_user
+    <span class="c-info">Log</span>    API response: <span class="c-var">${response}</span></code></pre></figure>
+<p>Good to know:</p>
+<ul><li>Robot passes every argument as text, so numbers such as <code class="ic">100</code> work.</li><li>Optics doesn't look up <code class="ic">${name}</code> in action keywords. Pass the list that <code class="ic">Get Element Value</code> returns, or a Robot variable that holds the locator.</li><li><code class="ic">Condition</code> and <code class="ic">Run Loop</code> run modules that you define with <code class="ic">Add Module</code>. <code class="ic">Add Module</code> takes a list of <code class="ic">(keyword, [values])</code> pairs. Here, <code class="ic">BuiltIn.Evaluate</code> builds that list. A plain <code class="ic">Evaluate</code> or <code class="ic">Sleep</code> runs the Optics keyword.</li><li><code class="ic">Read Data</code>, <code class="ic">Evaluate</code> and <code class="ic">Date Evaluate</code> return their value. Add <code class="ic">store_as=name</code> to keep it as <code class="ic">${name}</code> for later Optics steps. <code class="ic">Invoke API</code> takes <code class="ic">collection.api</code>.</li></ul>
+<h2 id="organize-suites">Organize suites<a class="anchor" href="#organize-suites" aria-label="Link to this section">#</a></h2>
+<p>Put shared steps in a resource file and import it in each suite:</p>
+<figure class="code doc-code has-title" data-lang="robot"><figcaption><span>keywords.robot</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="*** Settings ***
+Library    optics_framework.optics.Optics
+
+*** Keywords ***
+Login
+    [Arguments]    ${username}    ${password}
+    Enter Text    username_field    ${username}
+    Enter Text    password_field    ${password}
+    Press Element    login_button
+    Validate Element    welcome_message
+
+Logout
+    Press Element    logout_button
+    Validate Element    login_screen">Copy</button><pre><code><span class="c-mod">*** Settings ***</span>
+<b>Library    optics_framework.optics.Optics</b>
+
+<span class="c-mod">*** Keywords ***</span>
+<b>Login</b>
+    <span class="c-info">[Arguments]</span>    <span class="c-var">${username}</span>    <span class="c-var">${password}</span>
+    <span class="c-info">Enter Text</span>    username_field    <span class="c-var">${username}</span>
+    <span class="c-info">Enter Text</span>    password_field    <span class="c-var">${password}</span>
+    <span class="c-info">Press Element</span>    login_button
+    <span class="c-info">Validate Element</span>    welcome_message
+
+<b>Logout</b>
+    <span class="c-info">Press Element</span>    logout_button
+    <span class="c-info">Validate Element</span>    login_screen</code></pre></figure>
+<figure class="code doc-code has-title" data-lang="robot"><figcaption><span>login_test.robot</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="*** Settings ***
+Documentation    Example test suite using Optics Framework
+Library    optics_framework.optics.Optics
+Resource    keywords.robot
+
+*** Variables ***
+${CONFIG_FILE}    config.yaml
+${APP_PACKAGE}    com.example.app
+
+*** Test Cases ***
+Login Test
+    [Documentation]    Sign in and sign out
+    [Tags]    smoke    login
+    Setup From File    ${CONFIG_FILE}
+    Launch App    ${APP_PACKAGE}
+    Login    testuser    testpass
+    Logout
+    Quit">Copy</button><pre><code><span class="c-mod">*** Settings ***</span>
+<b>Documentation    Example test suite using Optics Framework</b>
+<b>Library    optics_framework.optics.Optics</b>
+<b>Resource    keywords.robot</b>
+
+<span class="c-mod">*** Variables ***</span>
+<b>${CONFIG_FILE}    config.yaml</b>
+<b>${APP_PACKAGE}    com.example.app</b>
+
+<span class="c-mod">*** Test Cases ***</span>
+<b>Login Test</b>
+    <span class="c-info">[Documentation]</span>    Sign in and sign out
+    <span class="c-info">[Tags]</span>    smoke    login
+    <span class="c-info">Setup From File</span>    <span class="c-var">${CONFIG_FILE}</span>
+    <span class="c-info">Launch App</span>    <span class="c-var">${APP_PACKAGE}</span>
+    <span class="c-info">Login</span>    testuser    testpass
+    <span class="c-info">Logout</span>
+    <span class="c-info">Quit</span></code></pre></figure>
+<h2 id="run-suites">Run suites<a class="anchor" href="#run-suites" aria-label="Link to this section">#</a></h2>
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="robot tests/login_test.robot
+robot --include smoke tests/
+robot --exclude flaky tests/
+robot -v CONFIG_FILE:config.yaml -v APP_PACKAGE:com.example.app tests/
+robot --outputdir results tests/">Copy</button><pre><code><span class="prompt">$</span> <b>robot</b> tests/login_test.robot
+<span class="prompt">$</span> <b>robot</b> <span class="c-info">--include</span> smoke tests/
+<span class="prompt">$</span> <b>robot</b> <span class="c-info">--exclude</span> flaky tests/
+<span class="prompt">$</span> <b>robot</b> <span class="c-info">-v</span> CONFIG_FILE:config.yaml <span class="c-info">-v</span> APP_PACKAGE:com.example.app tests/
+<span class="prompt">$</span> <b>robot</b> <span class="c-info">--outputdir</span> results tests/</code></pre></figure>
+<p><code class="ic">--include</code> and <code class="ic">--exclude</code> pick test cases by tag. <code class="ic">-v</code> sets a variable from the command line. <code class="ic">--outputdir</code> sets where Robot writes its log and report.</p>
+<h2 id="good-practice">Good practice<a class="anchor" href="#good-practice" aria-label="Link to this section">#</a></h2>
+<ul><li>Keep the config in a YAML file, and load it with <code class="ic">Setup From File</code>.</li><li>Keep locators and test data in variables, and large data sets in files. For many data sets, use Robot's data-driven tests.</li><li>Put shared keywords in resource files, group test cases in suites, and tag them, for example <code class="ic">smoke</code> or <code class="ic">flaky</code>.</li><li>Handle expected failures with Robot's built-in keywords, such as <code class="ic">Run Keyword And Return Status</code>.</li><li>Add <code class="ic">[Documentation]</code> to each test case.</li></ul>
+<h2 id="generate-robot-code-from-a-suite">Generate Robot code from a suite<a class="anchor" href="#generate-robot-code-from-a-suite" aria-label="Link to this section">#</a></h2>
+<p>If you already have a CSV or YAML suite, <code class="ic">optics generate</code> can write a starting <code class="ic">.robot</code> file from it. See <a href="../../docs/advanced/generate">Generate pytest or Robot code</a>.</p>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="../../docs/create/python">Use Optics from Python</a></li><li><a href="../../docs/reference/config">config.yaml reference</a></li></ul>
+        </div>
+        <footer class="doc-foot">
+          <div class="helpful" data-issue="https://github.com/mozarkai/optics-framework/issues/new?title=Docs%3A%20Use%20Optics%20in%20Robot%20Framework&amp;body=Page%3A%20https%3A%2F%2Foptics-framework.org%2Fdocs%2Fcreate%2Frobot%0A%0AWhat%20was%20missing%20or%20wrong%3F%0A">
+            <p>Was this page helpful?</p>
+            <div class="helpful-btns">
+              <button type="button" data-vote="yes">Yes</button>
+              <button type="button" data-vote="no">No</button>
+            </div>
+            <p class="helpful-thanks" hidden>Thanks for telling us. <a href="https://github.com/mozarkai/optics-framework/issues/new?title=Docs%3A%20Use%20Optics%20in%20Robot%20Framework&amp;body=Page%3A%20https%3A%2F%2Foptics-framework.org%2Fdocs%2Fcreate%2Frobot%0A%0AWhat%20was%20missing%20or%20wrong%3F%0A">Tell us what was missing</a> and we will fix it.</p>
+          </div>
+          <nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="../../docs/create/python"><span>Previous</span>Python</a><a class="pager-next" href="../../docs/create/organise"><span>Next</span>Organise a suite</a></nav>
+          <p class="doc-edit"><a href="https://github.com/mozarkai/optics-framework-org/edit/main/docs/create/robot.md">Edit this page on GitHub</a><a href="https://github.com/mozarkai/optics-framework/issues">Ask a question</a></p>
+        </footer>
+      </article>
+      <nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-l2"><a href="#before-you-begin">Before you begin</a></li><li class="toc-l2"><a href="#write-a-suite">Write a suite</a></li><li class="toc-l2"><a href="#how-optics-keywords-behave-in-robot">How Optics keywords behave in Robot</a></li><li class="toc-l2"><a href="#import-the-library">Import the library</a></li><li class="toc-l2"><a href="#set-up-the-session">Set up the session</a></li><li class="toc-l2"><a href="#examples-by-task">Examples by task</a></li><li class="toc-l2"><a href="#organize-suites">Organize suites</a></li><li class="toc-l2"><a href="#run-suites">Run suites</a></li><li class="toc-l2"><a href="#good-practice">Good practice</a></li><li class="toc-l2"><a href="#generate-robot-code-from-a-suite">Generate Robot code from a suite</a></li><li class="toc-l2"><a href="#see-also">See also</a></li></ul></nav>
+    </main>
+  </div>
+
+  <footer class="foot" data-hour="9">
+    <div class="wrap">
+      <div class="foot-cols">
+        <div class="foot-lead">
+          <a class="brand" href="../../" aria-label="Optics home">
+            <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+            <span>Optics</span>
+          </a>
+          <a class="foot-rel" href="../../releases"><b>1.11.5</b><span class="label">Latest, <time datetime="2026-11-20">20 Nov 2026</time></span></a>
+        </div>
+        <nav class="foot-col" aria-label="Product">
+          <h2 class="label">Product</h2>
+          <ul><li><a href="../../#install">Install</a></li><li><a href="../../playground">Playground</a></li><li><a href="../../releases">Releases</a></li><li><a href="../../birch/">Birch demo app</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Docs">
+          <h2 class="label">Docs</h2>
+          <ul><li><a href="../../docs/get-started/">Get started</a></li><li><a href="../../docs/guides/">Guides</a></li><li><a href="../../docs/reference/keywords/">Keyword reference</a></li><li><a href="../../docs/contribute/">Contribute</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Project">
+          <h2 class="label">Project</h2>
+          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="../../blog">Blog</a></li><li><a href="../../feed.xml">RSS feed</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="For agents">
+          <h2 class="label">For agents</h2>
+          <ul><li><a href="../../llms.txt">llms.txt</a></li><li><a href="../../agents.md">Agent setup</a></li><li><a href="../../.well-known/mcp/server-card.json">MCP server card</a></li><li><a href="../../openapi.json">OpenAPI</a></li></ul>
+        </nav>
+      </div>
+      <div class="foot-base label">
+        <p>Open source under the Apache 2.0 licence</p>
+        <p class="foot-trust"><a href="../../about">About</a><a href="../../contact">Contact</a><a href="../../privacy">Privacy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" aria-label="Search the docs">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input class="search-input" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <button class="search-close" type="button" aria-label="Close search">Esc</button>
+    </div>
+    <ul class="search-results" role="listbox" aria-label="Results"></ul>
+    <p class="search-empty" hidden>No pages match. Try a keyword name such as <code class="ic">Press Element</code> or a command such as <code class="ic">optics live</code>.</p>
+  </dialog>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 600 600">
+      <g fill="none" stroke-width="83" stroke-linecap="round">
+        <path stroke="#9672F8" d="M216.5 49.5V172Q216.5 216.5 172 216.5H49.5"/>
+        <path stroke="#24C3AB" d="M383.5 49.5V172Q383.5 216.5 428 216.5H550.5"/>
+        <path stroke="#F3BE00" d="M550.5 383.5H428Q383.5 383.5 383.5 428V550.5"/>
+        <path stroke="#F56FA1" d="M49.5 383.5H172Q216.5 383.5 216.5 428V550.5"/>
+      </g>
+      <path style="fill:var(--star);stroke:var(--star)" stroke-width="18" stroke-linejoin="round" d="M300 232C302 280 320 298 368 300C320 302 302 320 300 368C298 320 280 302 232 300C280 298 298 280 300 232Z"/>
+    </symbol>
+  </svg>
+
+  <script src="../../app.js?v=aaa72e04a3" defer></script>
+  <script src="../../track.js?v=a7621959d3" defer></script>
+  <script src="../../docs.js?v=096cddadbf" defer></script>
+  <script src="../../scenes.js?v=6b863b536f" defer></script>
+  <script src="../../scene-defs.js?v=6a4fa428af" defer></script>
+<!--/email_off--></body>
+</html>
