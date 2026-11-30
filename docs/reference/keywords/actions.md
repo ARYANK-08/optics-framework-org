@@ -667,6 +667,8 @@ Good to know:
 
 - It also takes a download that started before the step.
 - When no download comes before the timeout, the step fails with E0401 and shows the downloads that came.
+- The timeout also covers the time the file takes to download. A download that is not complete stays for the next Wait For Download.
+- When the folder already has a file with that name, the new file gets a number: `report (1).csv`.
 
 ## Read and wait
 
