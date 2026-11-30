@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Call APIs in a test · Optics Framework docs</title>
+  <meta name="description" content="Call an HTTP API in the middle of a test, check the response, and use values from it in later steps.">
+  <meta name="ai-summary" content="Call an HTTP API in the middle of a test, check the response, and use values from it in later steps.">
+  <link rel="canonical" href="https://optics-framework.org/docs/advanced/api-calls">
+  <link rel="alternate" type="text/markdown" href="api-calls.md" title="This page as Markdown">
+  <meta property="og:title" content="Call APIs in a test · Optics Framework docs">
+  <meta property="og:description" content="Call an HTTP API in the middle of a test, check the response, and use values from it in later steps.">
+  <meta property="og:image" content="https://optics-framework.org/media/optics-og.jpg">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../../logo.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Set the theme before first paint so there is no flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("optics-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="../../styles.css?v=045d3afd85">
+  <link rel="stylesheet" href="../../docs.css?v=4d0ea3c5f8">
+  <link rel="stylesheet" href="../../scenes.css?v=dfaca74b88">
+</head>
+<body class="docs " data-docs-root="../../docs/"><!--email_off-->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav docs-nav">
+    <div class="docs-bar">
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="../../" aria-label="Optics home">
+        <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+        <span>Optics</span>
+      </a>
+      <a class="docs-label" href="../../docs/">Docs</a>
+      <button class="search-open" type="button" aria-haspopup="dialog" aria-label="Search the docs">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <span class="search-ph">Search the docs</span>
+        <kbd class="search-kbd">/</kbd>
+      </button>
+      <div class="nav-actions">
+        <a class="nav-text" href="https://github.com/mozarkai/optics-framework">GitHub</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="dtabs" aria-label="Documentation sections"><a class="dtab" href="../../docs/get-started/">Get started</a><a class="dtab" href="../../docs/create/">Create tests</a><a class="dtab" href="../../docs/elements/">Find elements</a><a class="dtab" href="../../docs/run/">Run and report</a><a class="dtab" href="../../docs/platforms/">Platforms</a><a class="dtab on" href="../../docs/advanced/" aria-current="true">Advanced</a><a class="dtab" href="../../docs/guides/">Guides</a><a class="dtab" href="../../docs/reference/">Reference</a><a class="dtab" href="../../docs/contribute/">Contribute</a><a class="dtab" href="../../docs/help/">Help</a></nav>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation">
+      <div class="sidebar-inner"><div class="side-section" data-section="get-started"><p class="side-title">Get started</p><ul><li><a href="../../docs/get-started/">Overview</a></li><li><a href="../../docs/get-started/quickstart">Quickstart</a></li><li><a href="../../docs/get-started/install">Install</a></li><li><a href="../../docs/get-started/examples">Examples</a></li></ul><p class="side-group">Learn the basics</p><ul><li><a href="../../docs/get-started/first-test">Write your first test</a></li><li><a href="../../docs/get-started/concepts">Core concepts</a></li><li><a href="../../docs/get-started/next-steps">Next steps</a></li></ul></div><div class="side-section" data-section="create"><p class="side-title">Create tests</p><ul><li><a href="../../docs/create/">Overview</a></li></ul><p class="side-group">No code</p><ul><li><a href="../../docs/create/write">Write it</a></li><li><a href="../../docs/create/record">Record it</a></li><li><a href="../../docs/create/describe">Describe it</a></li></ul><p class="side-group">With an AI agent</p><ul><li><a href="../../docs/create/agent">Delegate it</a></li></ul><p class="side-group">In code</p><ul><li><a href="../../docs/create/python">Python</a></li><li><a href="../../docs/create/robot">Robot Framework</a></li></ul><p class="side-group">Organise a suite</p><ul><li><a href="../../docs/create/organise">Organise a suite</a></li><li><a href="../../docs/create/yaml">YAML format</a></li></ul></div><div class="side-section" data-section="elements"><p class="side-title">Find elements</p><ul><li><a href="../../docs/elements/">Overview</a></li><li><a href="../../docs/elements/define">Define elements</a></li></ul><p class="side-group">When the UI tree is not enough</p><ul><li><a href="../../docs/elements/text-and-images">Text and images</a></li><li><a href="../../docs/elements/area-of-interest">Area of interest</a></li><li><a href="../../docs/elements/self-heal">AI self-heal</a></li></ul></div><div class="side-section" data-section="run"><p class="side-title">Run and report</p><ul><li><a href="../../docs/run/">Overview</a></li><li><a href="../../docs/run/results">Results</a></li><li><a href="../../docs/run/error-detection">Error detection</a></li></ul><p class="side-group">Run every day</p><ul><li><a href="../../docs/run/ci">Run tests in CI</a></li><li><a href="../../docs/run/checklist">Readiness checklist</a></li></ul></div><div class="side-section" data-section="platforms"><p class="side-title">Platforms</p><ul><li><a href="../../docs/platforms/">Overview</a></li></ul><p class="side-group">Targets</p><ul><li><a href="../../docs/platforms/android">Android</a></li><li><a href="../../docs/platforms/ios">iOS</a></li><li><a href="../../docs/platforms/web">Web</a></li><li><a href="../../docs/platforms/mobile-web">Mobile web</a></li><li><a href="../../docs/platforms/tv">TV</a></li><li><a href="../../docs/platforms/desktop">Desktop</a></li><li><a href="../../docs/platforms/production">Production devices</a></li></ul></div><div class="side-section open" data-section="advanced"><p class="side-title">Advanced</p><ul><li><a href="../../docs/advanced/">Overview</a></li></ul><p class="side-group">Logic and data</p><ul><li><a href="../../docs/advanced/variables">Variables</a></li><li><a href="../../docs/advanced/data-driven">Data-driven tests</a></li><li><a href="../../docs/advanced/conditions">Conditions and loops</a></li><li><a href="../../docs/advanced/popups">Popups</a></li><li><a href="../../docs/advanced/api-calls" aria-current="page">Call APIs</a></li></ul><p class="side-group">Integrate</p><ul><li><a href="../../docs/advanced/http-api">HTTP API</a></li><li><a href="../../docs/advanced/generate">Generate code</a></li></ul></div><div class="side-section" data-section="guides"><p class="side-title">Guides</p><ul><li><a href="../../docs/guides/">Overview</a></li></ul><p class="side-group">Task guides</p><ul><li><a href="../../docs/guides/smart-tv-apps">Smart TV apps</a></li><li><a href="../../docs/guides/desktop-apps">Desktop apps</a></li><li><a href="../../docs/guides/protected-apps">Apps that block screenshots</a></li><li><a href="../../docs/guides/ai-agent-phone">AI agent on a phone</a></li></ul><p class="side-group">Compare</p><ul><li><a href="../../docs/guides/optics-vs-maestro">Optics vs Maestro</a></li><li><a href="../../docs/guides/optics-and-appium">Optics and Appium</a></li></ul></div><div class="side-section" data-section="reference"><p class="side-title">Reference</p><ul><li><a href="../../docs/reference/">Reference</a></li></ul><p class="side-group">Keywords</p><ul><li><a href="../../docs/reference/keywords/">Keywords</a></li><li><a href="../../docs/reference/keywords/app">App management</a></li><li><a href="../../docs/reference/keywords/actions">Actions</a></li><li><a href="../../docs/reference/keywords/verification">Verification</a></li><li><a href="../../docs/reference/keywords/flow">Flow control</a></li></ul><p class="side-group">Tools and files</p><ul><li><a href="../../docs/reference/cli">CLI</a></li><li><a href="../../docs/reference/config">config.yaml</a></li><li><a href="../../docs/reference/files">Project files</a></li><li><a href="../../docs/reference/engines">Engines and extras</a></li><li><a href="../../docs/reference/mcp">MCP server reference</a></li><li><a href="../../docs/reference/http-api">HTTP API reference</a></li><li><a href="../../docs/reference/errors">Error codes</a></li></ul></div><div class="side-section" data-section="contribute"><p class="side-title">Contribute</p><ul><li><a href="../../docs/contribute/">Overview</a></li><li><a href="../../docs/contribute/setup">Development setup</a></li></ul><p class="side-group">How Optics is built</p><ul><li><a href="../../docs/contribute/architecture">Architecture</a></li><li><a href="../../docs/contribute/components">Components</a></li><li><a href="../../docs/contribute/engines">Engines</a></li><li><a href="../../docs/contribute/strategies">Strategies</a></li><li><a href="../../docs/contribute/execution">Execution</a></li><li><a href="../../docs/contribute/events">Event system</a></li><li><a href="../../docs/contribute/errors">Error handling</a></li><li><a href="../../docs/contribute/logging">Logging</a></li></ul><p class="side-group">Entry points</p><ul><li><a href="../../docs/contribute/cli-layer">CLI layer</a></li><li><a href="../../docs/contribute/api-layer">REST API layer</a></li><li><a href="../../docs/contribute/library-layer">Python library layer</a></li></ul><p class="side-group">Change Optics</p><ul><li><a href="../../docs/contribute/extending">Extend Optics</a></li><li><a href="../../docs/contribute/decisions">Decisions</a></li><li><a href="../../docs/contribute/roadmap">Help wanted</a></li></ul></div><div class="side-section" data-section="help"><p class="side-title">Help</p><ul><li><a href="../../docs/help/">Overview</a></li><li><a href="../../docs/help/troubleshooting">Troubleshooting</a></li><li><a href="../../docs/help/faq">FAQ</a></li><li><a href="../../docs/help/glossary">Glossary</a></li></ul></div></div>
+    </aside>
+    <div class="scrim" hidden></div>
+
+    <main id="main" class="doc">
+      <article class="doc-article">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/">Docs</a><span class="sep" aria-hidden="true">/</span><a href="../../docs/advanced/">Advanced</a><span class="sep" aria-hidden="true">/</span><span>Logic and data</span></nav>
+        <header class="doc-head">
+          <h1>Call APIs in a test</h1>
+          <p class="doc-summary">Call an HTTP API in the middle of a test, check the response, and use values from it in later steps.</p>
+          <div class="doc-meta">
+            <p class="doc-level">Advanced, about 12 min</p>
+            <div class="page-actions">
+              <button class="page-copy" type="button" data-md="api-calls.md">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+                <span>Copy page</span>
+              </button>
+              <a class="page-md" href="api-calls.md">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15V9l2.5 3L12 9v6M15.5 9v6m0 0L13.5 13m2 2 2-2"/></svg>
+                <span>View as Markdown</span>
+              </a>
+            </div>
+          </div>
+        </header>
+        <div class="prose">
+<p>Some steps are faster or more reliable through an API than through the screen: creating a test account, fetching today's offer code, or checking that an order reached the backend. <code class="ic">Invoke API</code> calls an endpoint you describe in a YAML file, checks the response, and saves values from it as variables for later steps.</p>
+<p>The example on this page runs as written. It uses <a href="https://dummyjson.com" rel="noopener">DummyJSON</a>, a free public API for testing.</p>
+<ol class="doc-steps"><li class="step-item"><div class="step-head"><span class="step-num" aria-hidden="true">1</span><h2 id="describe-the-api">Describe the API<a class="anchor" href="#describe-the-api" aria-label="Link to this section">#</a></h2></div><div class="step-body">
+<p>Create a YAML file anywhere in the project, with a top-level <code class="ic">api:</code> key. Group endpoints into <strong>collections</strong>, each with a base URL:</p>
+<figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>test_data/api.yaml</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="api:
+  collections:
+    dummyjson:
+      name: &quot;DummyJSON&quot;
+      base_url: &quot;https://dummyjson.com&quot;
+      global_headers:
+        content-type: &quot;application/json&quot;
+      apis:
+        login:
+          name: &quot;Sign in&quot;
+          endpoint: &quot;/auth/login&quot;
+          request:
+            method: POST
+            body:
+              username: &quot;${api_username}&quot;
+              password: &quot;${api_password}&quot;
+          expected_result:
+            expected_status: 200
+            jsonpath_assertions:
+              - path: $.accessToken
+                condition: &quot;len($) &gt; 0&quot;
+            extract:
+              access_token: $.accessToken
+        me:
+          name: &quot;Who am I&quot;
+          endpoint: &quot;/auth/me&quot;
+          request:
+            method: GET
+            headers:
+              Authorization: &quot;Bearer ${access_token}&quot;
+          expected_result:
+            extract:
+              email: $.email">Copy</button><pre><code><span class="c-mod">api</span><span class="c-dim">:</span>
+  <span class="c-mod">collections</span><span class="c-dim">:</span>
+    <span class="c-mod">dummyjson</span><span class="c-dim">:</span>
+      <span class="c-mod">name</span><span class="c-dim">:</span> <span class="c-lit">"DummyJSON"</span>
+      <span class="c-mod">base_url</span><span class="c-dim">:</span> <span class="c-lit">"https://dummyjson.com"</span>
+      <span class="c-mod">global_headers</span><span class="c-dim">:</span>
+        <span class="c-mod">content-type</span><span class="c-dim">:</span> <span class="c-lit">"application/json"</span>
+      <span class="c-mod">apis</span><span class="c-dim">:</span>
+        <span class="c-mod">login</span><span class="c-dim">:</span>
+          <span class="c-mod">name</span><span class="c-dim">:</span> <span class="c-lit">"Sign in"</span>
+          <span class="c-mod">endpoint</span><span class="c-dim">:</span> <span class="c-lit">"/auth/login"</span>
+          <span class="c-mod">request</span><span class="c-dim">:</span>
+            <span class="c-mod">method</span><span class="c-dim">:</span> POST
+            <span class="c-mod">body</span><span class="c-dim">:</span>
+              <span class="c-mod">username</span><span class="c-dim">:</span> <span class="c-lit">"<span class="c-var">${api_username}</span>"</span>
+              <span class="c-mod">password</span><span class="c-dim">:</span> <span class="c-lit">"<span class="c-var">${api_password}</span>"</span>
+          <span class="c-mod">expected_result</span><span class="c-dim">:</span>
+            <span class="c-mod">expected_status</span><span class="c-dim">:</span> <span class="c-info">200</span>
+            <span class="c-mod">jsonpath_assertions</span><span class="c-dim">:</span>
+              - <span class="c-mod">path</span><span class="c-dim">:</span> $.accessToken
+                <span class="c-mod">condition</span><span class="c-dim">:</span> <span class="c-lit">"len($) &gt; 0"</span>
+            <span class="c-mod">extract</span><span class="c-dim">:</span>
+              <span class="c-mod">access_token</span><span class="c-dim">:</span> $.accessToken
+        <span class="c-mod">me</span><span class="c-dim">:</span>
+          <span class="c-mod">name</span><span class="c-dim">:</span> <span class="c-lit">"Who am I"</span>
+          <span class="c-mod">endpoint</span><span class="c-dim">:</span> <span class="c-lit">"/auth/me"</span>
+          <span class="c-mod">request</span><span class="c-dim">:</span>
+            <span class="c-mod">method</span><span class="c-dim">:</span> GET
+            <span class="c-mod">headers</span><span class="c-dim">:</span>
+              <span class="c-mod">Authorization</span><span class="c-dim">:</span> <span class="c-lit">"Bearer <span class="c-var">${access_token}</span>"</span>
+          <span class="c-mod">expected_result</span><span class="c-dim">:</span>
+            <span class="c-mod">extract</span><span class="c-dim">:</span>
+              <span class="c-mod">email</span><span class="c-dim">:</span> $.email</code></pre></figure>
+<ul><li><strong><code class="ic">request</code></strong> sets the method, headers and a JSON body. <code class="ic">${name}</code> is replaced anywhere in the endpoint, headers and body.</li><li><strong><code class="ic">expected_status</code></strong> is the HTTP status that the response must have. The step fails when the status is different, before Optics runs any other check or extracts any value.</li><li><strong><code class="ic">jsonpath_assertions</code></strong> checks the response. <code class="ic">path</code> picks a value, and <code class="ic">condition</code> is a small expression where <code class="ic">$</code> stands for that value. A false condition fails the step.</li><li><strong><code class="ic">extract</code></strong> saves values from the response as variables, using JSONPath: <code class="ic">$.accessToken</code>, <code class="ic">$.customer.id</code>, <code class="ic">$.items[0].name</code>.</li></ul>
+</div></li><li class="step-item"><div class="step-head"><span class="step-num" aria-hidden="true">2</span><h2 id="add-the-inputs-to-your-elements-file">Add the inputs to your elements file<a class="anchor" href="#add-the-inputs-to-your-elements-file" aria-label="Link to this section">#</a></h2></div><div class="step-body">
+<figure class="code doc-code has-title" data-lang="csv"><figcaption><span>test_data/elements.csv</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="Element_Name,Element_ID
+api_username,emilys
+api_password,emilyspass
+access_token,placeholder
+email,placeholder">Copy</button><pre><code><span class="c-dim">Element_Name,Element_ID</span>
+<span class="c-mod">api_username</span><span class="c-dim">,</span><b>emilys</b>
+<span class="c-mod">api_password</span><span class="c-dim">,</span><b>emilyspass</b>
+<span class="c-mod">access_token</span><span class="c-dim">,</span><b>placeholder</b>
+<span class="c-mod">email</span><span class="c-dim">,</span><b>placeholder</b></code></pre></figure>
+<p>The <code class="ic">placeholder</code> rows let <code class="ic">optics dry_run</code> accept variables that only get their value during the run.</p>
+</div></li><li class="step-item"><div class="step-head"><span class="step-num" aria-hidden="true">3</span><h2 id="call-the-endpoints-in-a-module">Call the endpoints in a module<a class="anchor" href="#call-the-endpoints-in-a-module" aria-label="Link to this section">#</a></h2></div><div class="step-body">
+<p>Refer to an endpoint as <code class="ic">collection.name</code>:</p>
+<figure class="code doc-code has-title" data-lang="csv"><figcaption><span>modules/modules.csv</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="module_name,module_step,param_1
+Sign In Over The API,Invoke API,dummyjson.login
+Sign In Over The API,Invoke API,dummyjson.me">Copy</button><pre><code><span class="c-dim">module_name,module_step,param_1</span>
+<span class="c-mod">Sign In Over The API</span><span class="c-dim">,</span><b>Invoke API</b><span class="c-dim">,</span>dummyjson.login
+<span class="c-mod">Sign In Over The API</span><span class="c-dim">,</span><b>Invoke API</b><span class="c-dim">,</span>dummyjson.me</code></pre></figure>
+<p>Add a test case that runs the module:</p>
+<figure class="code doc-code has-title" data-lang="csv"><figcaption><span>test_cases/test_cases.csv</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="test_case,test_step
+API sign in works,Sign In Over The API">Copy</button><pre><code><span class="c-dim">test_case,test_step</span>
+<span class="c-mod">API sign in works</span><span class="c-dim">,</span><b>Sign In Over The API</b></code></pre></figure>
+<p>The first call signs in and saves <code class="ic">access_token</code>. The second sends the token and saves the account's <code class="ic">email</code>. From here, any step can use <code class="ic">${email}</code>: type it into a field, check it on screen, or compare it in a <a href="../../docs/advanced/conditions">condition</a>.</p>
+<p>A project with only API and other flow control steps needs no driver. Set every <code class="ic">driver_sources</code> entry in <code class="ic">config.yaml</code> to <code class="ic">enabled: false</code>. If a step uses an action, app or verification keyword, enable a driver.</p>
+</div></li><li class="step-item"><div class="step-head"><span class="step-num" aria-hidden="true">4</span><h2 id="run-it">Run it<a class="anchor" href="#run-it" aria-label="Link to this section">#</a></h2></div><div class="step-body">
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="optics execute api-demo">Copy</button><pre><code><span class="prompt">$</span> <b>optics</b> execute api-demo</code></pre></figure>
+<figure class="code doc-code no-copy" data-lang="terminal"><pre><code>└── API sign in works                                       |  1.31s |    <span class="c-pass">PASS</span>
+    └── Sign In Over The API                                |  1.31s |    <span class="c-pass">PASS</span>
+        ├── Invoke API (dummyjson.login)                    |  0.66s |    <span class="c-pass">PASS</span>
+        └── Invoke API (dummyjson.me)                       |  0.64s |    <span class="c-pass">PASS</span></code></pre></figure>
+<p>Every request and response is logged to <code class="ic">execution_output/api_details.log</code>, and to <code class="ic">api_details.har</code>, which you can open in a browser's developer tools.</p></div></li></ol>
+<h2 id="combine-api-and-ui-steps">Combine API and UI steps<a class="anchor" href="#combine-api-and-ui-steps" aria-label="Link to this section">#</a></h2>
+<p>A common pattern is to set up data through the API, then check it in the app:</p>
+<figure class="code doc-code has-title" data-lang="csv"><figcaption><span>modules/modules.csv</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="module_name,module_step,param_1,param_2
+Order Shows In App,Invoke API,birch.create_order
+Order Shows In App,Press Element,Orders
+Order Shows In App,Assert Presence,${order_number}">Copy</button><pre><code><span class="c-dim">module_name,module_step,param_1,param_2</span>
+<span class="c-mod">Order Shows In App</span><span class="c-dim">,</span><b>Invoke API</b><span class="c-dim">,</span>birch.create_order
+<span class="c-mod">Order Shows In App</span><span class="c-dim">,</span><b>Press Element</b><span class="c-dim">,</span>Orders
+<span class="c-mod">Order Shows In App</span><span class="c-dim">,</span><b>Assert Presence</b><span class="c-dim">,</span><span class="c-var">${order_number}</span></code></pre></figure>
+<p>Creating the order through the API takes a second. Going through the checkout screens takes a minute and tests something you probably cover elsewhere.</p>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Responses must be JSON</strong> when an endpoint has <code class="ic">expected_result</code>. Other responses fail the step.</li><li><strong>A different status fails the step.</strong> With <code class="ic">expected_status</code> set, the failure reads, for example, <code class="ic">API 'Sign in' returned status 200, expected 401.</code> It has no error code. <code class="ic">json_schema</code> is accepted in the file but not checked yet. Check a field in the body instead.</li><li><strong>Every request times out after 30 seconds.</strong> <code class="ic">request.timeout</code> isn't used yet.</li><li><strong>Keep credentials out of the file.</strong> Put them in variables and read them from the environment with <code class="ic">Read Data,${api_password},ENV:BIRCH_API_PASSWORD</code>. See <a href="../../docs/advanced/variables#hide-sensitive-values">Variables</a>.</li><li><strong>API logs are not masked.</strong> <code class="ic">api_details.log</code> and <code class="ic">api_details.har</code> show requests and responses in clear text, secrets included. Values from <code class="ic">extract</code> are not hidden in other logs either.</li><li><strong>The top-level key must be <code class="ic">api:</code>.</strong> A file starting with <code class="ic">apis:</code> is recognised but loads nothing.</li></ul>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="../../docs/reference/keywords/flow#invoke-api">Invoke API reference</a></li><li><a href="../../docs/advanced/variables">Variables</a></li><li><a href="../../docs/advanced/conditions">Conditions and loops</a></li></ul>
+        </div>
+        <footer class="doc-foot">
+          <div class="helpful" data-issue="https://github.com/mozarkai/optics-framework/issues/new?title=Docs%3A%20Call%20APIs%20in%20a%20test&amp;body=Page%3A%20https%3A%2F%2Foptics-framework.org%2Fdocs%2Fadvanced%2Fapi-calls%0A%0AWhat%20was%20missing%20or%20wrong%3F%0A">
+            <p>Was this page helpful?</p>
+            <div class="helpful-btns">
+              <button type="button" data-vote="yes">Yes</button>
+              <button type="button" data-vote="no">No</button>
+            </div>
+            <p class="helpful-thanks" hidden>Thanks for telling us. <a href="https://github.com/mozarkai/optics-framework/issues/new?title=Docs%3A%20Call%20APIs%20in%20a%20test&amp;body=Page%3A%20https%3A%2F%2Foptics-framework.org%2Fdocs%2Fadvanced%2Fapi-calls%0A%0AWhat%20was%20missing%20or%20wrong%3F%0A">Tell us what was missing</a> and we will fix it.</p>
+          </div>
+          <nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="../../docs/advanced/popups"><span>Previous</span>Popups</a><a class="pager-next" href="../../docs/advanced/http-api"><span>Next</span>HTTP API</a></nav>
+          <p class="doc-edit"><a href="https://github.com/mozarkai/optics-framework-org/edit/main/docs/advanced/api-calls.md">Edit this page on GitHub</a><a href="https://github.com/mozarkai/optics-framework/issues">Ask a question</a></p>
+        </footer>
+      </article>
+      <nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-l2"><a href="#describe-the-api">Describe the API</a></li><li class="toc-l2"><a href="#add-the-inputs-to-your-elements-file">Add the inputs to your elements file</a></li><li class="toc-l2"><a href="#call-the-endpoints-in-a-module">Call the endpoints in a module</a></li><li class="toc-l2"><a href="#run-it">Run it</a></li><li class="toc-l2"><a href="#combine-api-and-ui-steps">Combine API and UI steps</a></li><li class="toc-l2"><a href="#good-to-know">Good to know</a></li><li class="toc-l2"><a href="#see-also">See also</a></li></ul></nav>
+    </main>
+  </div>
+
+  <footer class="foot" data-hour="9">
+    <div class="wrap">
+      <div class="foot-cols">
+        <div class="foot-lead">
+          <a class="brand" href="../../" aria-label="Optics home">
+            <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+            <span>Optics</span>
+          </a>
+          <a class="foot-rel" href="../../releases"><b>1.11.5</b><span class="label">Latest, <time datetime="2026-11-20">20 Nov 2026</time></span></a>
+        </div>
+        <nav class="foot-col" aria-label="Product">
+          <h2 class="label">Product</h2>
+          <ul><li><a href="../../#install">Install</a></li><li><a href="../../playground">Playground</a></li><li><a href="../../releases">Releases</a></li><li><a href="../../birch/">Birch demo app</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Docs">
+          <h2 class="label">Docs</h2>
+          <ul><li><a href="../../docs/get-started/">Get started</a></li><li><a href="../../docs/guides/">Guides</a></li><li><a href="../../docs/reference/keywords/">Keyword reference</a></li><li><a href="../../docs/contribute/">Contribute</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Project">
+          <h2 class="label">Project</h2>
+          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="../../blog">Blog</a></li><li><a href="../../feed.xml">RSS feed</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="For agents">
+          <h2 class="label">For agents</h2>
+          <ul><li><a href="../../llms.txt">llms.txt</a></li><li><a href="../../agents.md">Agent setup</a></li><li><a href="../../.well-known/mcp/server-card.json">MCP server card</a></li><li><a href="../../openapi.json">OpenAPI</a></li></ul>
+        </nav>
+      </div>
+      <div class="foot-base label">
+        <p>Open source under the Apache 2.0 licence</p>
+        <p class="foot-trust"><a href="../../about">About</a><a href="../../contact">Contact</a><a href="../../privacy">Privacy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" aria-label="Search the docs">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input class="search-input" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <button class="search-close" type="button" aria-label="Close search">Esc</button>
+    </div>
+    <ul class="search-results" role="listbox" aria-label="Results"></ul>
+    <p class="search-empty" hidden>No pages match. Try a keyword name such as <code class="ic">Press Element</code> or a command such as <code class="ic">optics live</code>.</p>
+  </dialog>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 600 600">
+      <g fill="none" stroke-width="83" stroke-linecap="round">
+        <path stroke="#9672F8" d="M216.5 49.5V172Q216.5 216.5 172 216.5H49.5"/>
+        <path stroke="#24C3AB" d="M383.5 49.5V172Q383.5 216.5 428 216.5H550.5"/>
+        <path stroke="#F3BE00" d="M550.5 383.5H428Q383.5 383.5 383.5 428V550.5"/>
+        <path stroke="#F56FA1" d="M49.5 383.5H172Q216.5 383.5 216.5 428V550.5"/>
+      </g>
+      <path style="fill:var(--star);stroke:var(--star)" stroke-width="18" stroke-linejoin="round" d="M300 232C302 280 320 298 368 300C320 302 302 320 300 368C298 320 280 302 232 300C280 298 298 280 300 232Z"/>
+    </symbol>
+  </svg>
+
+  <script src="../../app.js?v=aaa72e04a3" defer></script>
+  <script src="../../track.js?v=a7621959d3" defer></script>
+  <script src="../../docs.js?v=441d3bb36d" defer></script>
+  <script src="../../scenes.js?v=6b863b536f" defer></script>
+  <script src="../../scene-defs.js?v=6a4fa428af" defer></script>
+<!--/email_off--></body>
+</html>
