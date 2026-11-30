@@ -4966,6 +4966,7 @@ Optics runs the same tests on phones, TVs, browsers, desktop apps and locked pro
 | LG webOS | `appium` (`platformName: LGTV`) | `appium_find_element`, plus OCR | Element keywords move the remote focus. Touch keywords fail with E0105. |
 | Web (Playwright) | `playwright` | `playwright_find_element`, `playwright_page_source`, `playwright_screenshot` | No server. Opens Chromium, Firefox or WebKit on your machine, or connects to a remote browser. Can emulate a phone. |
 | Web (Selenium) | `selenium` | `selenium_find_element`, `selenium_page_source`, `selenium_screenshot` | Needs a WebDriver server or Grid. Chrome or Firefox. |
+| Electron apps | `playwright` with `app` | `playwright_find_element`, `playwright_page_source`, `playwright_screenshot` | Starts the app from its folder or package. Reads its pages over CDP and runs JavaScript in its main process. |
 | Desktop (macOS, Linux, Windows) | `appium` (`automationName: Xa11y`) | `appium_find_element`, `appium_page_source`, `appium_screenshot` | Needs Appium and appium-xa11y-driver on the computer that shows the app. Windows is experimental. |
 | Production devices (BLE + camera) | `ble` | `camera_screenshot`, plus OCR or image matching | Taps, types and opens apps through an airhand dongle that the device sees as a Bluetooth keyboard and pointer, and sees the screen through a camera. iOS, Android, macOS, Windows and Linux. Without a camera, position and key keywords still work. |
 
@@ -5876,6 +5877,24 @@ Check the docs of each provider for its current endpoint and options.
 
 Optics opens a new context in the remote browser, with the configured `viewport`. Set `context: existing` to use the browser's own context and its open tab instead. Use it when a provider documents `browser.contexts[0]` because its session settings or recording are there, when a browser cannot make new contexts, or to use a profile that is signed in. The page then keeps the browser's own window size, Optics does not apply `viewport`, and at the end of the run Optics disconnects without closing the tabs of that context.
 
+## Dialogs, files, downloads and tabs
+
+Playwright dismisses alert, confirm and prompt dialogs until a test uses [Handle Dialogs](https://optics-framework.org/docs/reference/keywords/actions#handle-dialogs). [Upload File](https://optics-framework.org/docs/reference/keywords/actions#upload-file) gives files to a file field or a file chooser, and [Wait For Download](https://optics-framework.org/docs/reference/keywords/actions#wait-for-download) saves a download in `execution_output/downloads`:
+
+`modules/modules.csv`:
+
+```csv
+module_name,module_step,param_1,param_2
+Profile,Upload File,Photo,test_data/me.png
+Export,Press Element,Download CSV
+Export,Wait For Download,orders.csv,10
+Help,Press Element,Help
+Help,Switch Window,Help center
+Help,Close Window
+```
+
+When a page opens a tab, the session follows it. [Switch Window](https://optics-framework.org/docs/reference/keywords/app#switch-window) goes to a tab by its title.
+
 ## Timeouts
 
 All values are in milliseconds, under `capabilities`:
@@ -6651,7 +6670,6 @@ driver_sources:
         platformName: Mac
         automationName: Xa11y
         app: com.apple.TextEdit
-        appArguments: ["-ApplePersistenceIgnoreState", "YES"]
 elements_sources:
   - appium_find_element: {enabled: true}
   - appium_page_source:  {enabled: true}
@@ -6733,7 +6751,12 @@ On macOS, the driver finds an app name such as `TextEdit` as `TextEdit.app` in t
 On Windows, some executables are launchers that start a different process and exit, for example `calc.exe`. The session attaches to the app that the launcher starts.
 
 **Warning:**
-On macOS, the driver starts a Chromium app, such as an Electron app or Spotify, with `--force-renderer-accessibility`. This flag puts the web content of the app in the tree. If the app runs without the flag and refuses to give its web tree, the driver quits the app and starts it again. Save your work in that app before the session starts.
+On macOS and Linux, the driver starts a Chromium app, such as an Electron app or Spotify, with `--force-renderer-accessibility`. This flag puts the web content of the app in the tree. On macOS, if the app runs without the flag and refuses to give its web tree, the driver quits the app and starts it again. Save your work in that app before the session starts.
+
+On macOS, the driver starts other apps with `-ApplePersistenceIgnoreState YES`, so they do not open the windows of their last run. On Linux, the driver finds a Chromium app by the files next to its executable. A Snap or Flatpak app does not have them: add `appArguments: ["--force-renderer-accessibility"]` for it. Both flags need appium-xa11y-driver 0.1.5 or later.
+
+**Tip:**
+To test the web content of an Electron app with CSS locators, and to run code in its main process, use the Playwright way. See [Electron](https://optics-framework.org/docs/platforms/electron).
 
 ### Attach to an app that runs
 
@@ -6891,6 +6914,8 @@ A value that is one special key in angle brackets presses that key: `<enter>`, `
 
 Clear Element Text selects all the text with Cmd+A or Ctrl+A, then deletes it.
 
+If the field loses the focus while the driver types, for example because a different window comes to the front, Enter Text fails with E0405. Optics does not type the text again, because a part of it can be in a different control. A Tab or Return in the text can move the focus, so the driver does not check the focus after one. This needs appium-xa11y-driver 0.1.5 or later.
+
 **Tip:**
 On a macOS test Host, turn off inline predictive text: **System Settings > Keyboard > Text Input > Edit > Show inline predictive text**. A prediction adds words to a field, and Optics cannot set the text while it shows.
 
@@ -6930,6 +6955,22 @@ In gnome-calculator, the first `text_area` is the display. Assert Text checks th
 
 Keys, typing and mouse actions go only to the app of the session. Before each of these steps, the driver brings that app to the front. If a different window stays in front, for example a system alert, the step fails and sends nothing.
 
+## Work with windows
+
+Get Window Titles lists the windows of the app, Switch Window brings one to the front and Close Window closes one. Switch Window waits for a window that opens late, for example after a menu command:
+
+`modules/modules.csv`:
+
+```csv
+module_name,module_step,param_1,param_2
+Preferences,Press Keycode,primary+comma
+Preferences,Switch Window,Settings
+Preferences,Press Element,${DarkTheme}
+Preferences,Close Window,Settings
+```
+
+The tree always has the elements of all windows of the app, so a step can find an element in any window. Switch Window is necessary for keys and typing, which go to the window in front. See [Switch Window](https://optics-framework.org/docs/reference/keywords/app#switch-window).
+
 ## Keywords that differ on a desktop
 
 | Keyword | On a desktop |
@@ -6939,6 +6980,7 @@ Keys, typing and mouse actions go only to the app of the session. Before each of
 | Close And Terminate App | Closes the app that the session started. |
 | Go Back | Fails with E0105. Press the app's key combination for back instead. |
 | Get App Version | Fails with E0105. |
+| Get Window Titles, Switch Window, Close Window | Work on the windows of the app. See [Work with windows](#work-with-windows). |
 | Enter Text with phone keys | `<back>`, `<menu>` and the volume keys fail with E0105. |
 
 All other keywords work as on a phone: Press Element, Assert Presence, Get Text, Scroll, Detect And Press and the others.
@@ -7095,7 +7137,7 @@ Hosted macOS runners do not give the Accessibility permission. For macOS, use a 
 - **"Unknown key '<name>'".** Press Keycode got a key name that the driver does not know. Use a name from [Press keys and key combinations](#press-keys-and-key-combinations).
 - **E0105: "'go_back' is not supported on Mac".** The keyword works only on phones. See [Keywords that differ on a desktop](#keywords-that-differ-on-a-desktop).
 - **"DISPLAY ':1' is not a local X11 display".** On Linux, the driver needs a local X11 display. Remove the `--display` option and run the setup script again, so that it starts Xvfb.
-- **An old document opens on macOS.** The app restored its last session. Add `appArguments: ["-ApplePersistenceIgnoreState", "YES"]`.
+- **An old document opens on macOS.** The app restored its last session. Update appium-xa11y-driver to 0.1.5 or later, or add `appArguments: ["-ApplePersistenceIgnoreState", "YES"]`.
 - **The element is not found on Linux, but the locator has `@id`.** Linux has no ids. Use `@name` or visible text.
 - **`Operation not permitted` for a file in `~/Documents` on macOS.** macOS privacy blocks the terminal. See [Operation not permitted on macOS](https://optics-framework.org/docs/help/troubleshooting#macos-operation-not-permitted).
 - **`optics doctor` warns about adb.** A desktop project does not need adb. The warning does not stop the run.
@@ -7107,6 +7149,167 @@ Hosted macOS runners do not give the Accessibility permission. For macOS, use a 
 - [Keyword reference](https://optics-framework.org/docs/reference/keywords/)
 - [config.yaml reference](https://optics-framework.org/docs/reference/config)
 - [appium-xa11y-driver on GitHub](https://github.com/chinmayajha/appium-xa11y-driver)
+
+---
+
+Source: https://optics-framework.org/docs/platforms/electron
+
+# Test Electron apps
+
+> Start an Electron app from your project, then test its windows, its main process, its dialogs and its files.
+
+Optics tests Electron apps in two ways:
+
+- **Playwright** starts the app and reads its web pages through the Chrome DevTools Protocol. Locators are CSS and DOM XPath, as on a website. The test can also run JavaScript in the main process of the app. Use this way for most Electron apps.
+- **Appium with appium-xa11y-driver** reads the app through the accessibility tree of the operating system, as for any desktop app. Use this way when the test also uses native windows, the menu bar or other apps. See [Desktop](https://optics-framework.org/docs/platforms/desktop).
+
+This page is about the first way.
+
+## Set up
+
+Install the Playwright engine:
+
+```shell
+$ optics setup --install playwright
+```
+
+The app must have Electron in its `node_modules`. In the folder of the app:
+
+```shell
+$ npm install electron
+```
+
+Then give the app to the Playwright driver with `app`:
+
+`config.yaml`:
+
+```yaml
+driver_sources:
+  - playwright:
+      enabled: true
+      capabilities:
+        app: ../notes-app                    # the app folder, from this project folder
+        # args: ["--lang=en"]                # arguments for the app
+        # env: {NOTES_API: "http://localhost:8080"}
+elements_sources:
+  - playwright_find_element: {enabled: true}
+  - playwright_page_source:  {enabled: true}
+  - playwright_screenshot:   {enabled: true}
+```
+
+`app` can be:
+
+| Value | Optics starts |
+|---|---|
+| The app folder, with a `package.json` | The Electron in `node_modules` of the folder or a parent folder, with the folder |
+| The main script, such as `main.js` | The same Electron, with the script |
+| A packaged app: an executable, or an `.app` on macOS | The app itself |
+
+Run `optics doctor` in the project folder. It shows a failure when it cannot find the app or its Electron.
+
+To start from a sample project, run `optics init notes --template electron`, then `npm install` in its `app` folder.
+
+## Write steps
+
+Launch App with no value starts the app. Then the steps are the same as for a website:
+
+`modules/modules.csv`:
+
+```csv
+module_name,module_step,param_1,param_2
+Open Notes,Launch App
+Write a note,Enter Text,css=#note,Buy milk
+Write a note,Press Element,Save
+Write a note,Assert Presence,Saved: Buy milk
+Close Notes,Close And Terminate App
+```
+
+Close And Terminate App stops the app and all its helper processes. Optics gives each run a new user data folder and deletes it after the run, so a run does not see the settings of the run before it. To keep the data, set `user_data_dir`.
+
+## Work with windows
+
+When the app opens a window, the session follows the new window. Use the window keywords to go to a different window:
+
+`modules/modules.csv`:
+
+```csv
+module_name,module_step,param_1,param_2
+Settings,Press Element,Open settings
+Settings,Switch Window,Settings
+Settings,Press Element,Dark theme
+Settings,Close Window
+Settings,Assert Presence,Saved: Buy milk
+```
+
+Switch Window waits for the window to open, so no Sleep is necessary. See [Switch Window](https://optics-framework.org/docs/reference/keywords/app#switch-window).
+
+## Run code in the main process
+
+The main process controls the windows, the menus and the files of the app. Execute Main Script runs JavaScript there. The `electron` module is available:
+
+`modules/modules.csv`:
+
+```csv
+module_name,module_step,param_1,param_2
+Check,Execute Main Script,electron.app.getName(),store_as=name
+Check,Assert Equality,${name},notes-app
+Menu,Execute Main Script,electron.Menu.getApplicationMenu().getMenuItemById('settings').click()
+Menu,Switch Window,Settings
+```
+
+Use it to click a menu item, read app state or prepare data. Use the window for steps that a user does. See [Execute Main Script](https://optics-framework.org/docs/reference/keywords/actions#execute-main-script).
+
+## Dialogs, files and downloads
+
+These keywords work on Electron apps and on websites that Playwright opens:
+
+| Keyword | Use it to |
+|---|---|
+| [Handle Dialogs](https://optics-framework.org/docs/reference/keywords/actions#handle-dialogs) | Accept or dismiss the alert, confirm and prompt dialogs that come next. Until a test uses it, Optics dismisses them. |
+| [Get Dialog Message](https://optics-framework.org/docs/reference/keywords/actions#get-dialog-message) | Read the message of the last dialog. |
+| [Upload File](https://optics-framework.org/docs/reference/keywords/actions#upload-file) | Give files to a file field, or to the file chooser that a button opens. |
+| [Wait For Download](https://optics-framework.org/docs/reference/keywords/actions#wait-for-download) | Wait for a download and save it in `execution_output/downloads`. |
+
+`modules/modules.csv`:
+
+```csv
+module_name,module_step,param_1,param_2
+Delete,Handle Dialogs,accept
+Delete,Press Element,Delete
+Delete,Get Dialog Message,store_as=message
+Delete,Assert Equality,${message},Delete the note?
+Attach,Upload File,Attach,test_data/photo.png
+Export,Press Element,Export
+Export,Wait For Download,notes.csv,10
+```
+
+Optics always accepts a dialog that asks to leave the page, so that Close Window and Close And Terminate App can close the page.
+
+Dialogs that the main process opens, such as `dialog.showMessageBox` and `dialog.showOpenDialog`, are native windows. Playwright cannot see them. Use Execute Main Script to call the code that the dialog button calls, or use the Appium way.
+
+## Run in CI without a screen
+
+On Linux, run the tests in a virtual display:
+
+```shell
+$ xvfb-run -a optics execute .
+```
+
+Optics adds `--no-sandbox` on Linux, because the sandbox helper of an npm Electron is not set up in containers.
+
+## Limits
+
+- Execute Main Script uses the Node inspector of the app. A packaged app can turn it off with its fuses, and then the keyword gives E0105. To use it, start the app from its folder. The windows work in both cases.
+- A packaged app must keep `--remote-debugging-port` on. For an app that turns it off with its fuses, use the Appium way.
+- Electron apps do not show `prompt()`. Handle Dialogs answers their alert and confirm dialogs.
+- Sessions of `optics serve` and of an MCP server on HTTP cannot set `app`, `args` or `env`, and cannot run Execute Main Script or Upload File. This is also true on the same computer. Use a project config.yaml or a local stdio MCP server.
+- Only a project config.yaml can set `user_data_dir`.
+
+## See also
+
+- [Desktop](https://optics-framework.org/docs/platforms/desktop): Electron apps through the accessibility tree
+- [Web](https://optics-framework.org/docs/platforms/web): Playwright capabilities that Electron apps share
+- [App management keywords](https://optics-framework.org/docs/reference/keywords/app)
 
 ---
 
@@ -8825,7 +9028,7 @@ Elements are XPath over the accessibility tree, such as `//button[@name="Save"]`
 
 ## Keep desktop tests reliable
 
-- **Start each app clean.** On macOS, add `appArguments: ["-ApplePersistenceIgnoreState", "YES"]`, so the app does not open old documents.
+- **Start each app clean.** On macOS, appium-xa11y-driver 0.1.5 and later start each app so that it does not open old documents.
 - **Close system alerts.** Before keys and clicks, the driver brings your app to the front. A system alert that stays in front makes the step fail.
 - **Use ids on macOS and Windows.** An `@id` stays the same when the label text changes. Linux has no ids, so use `@name` there.
 - **Run Optics on the Host in CI.** Each step is one round trip, so a tunnel makes a suite slower.
@@ -9512,7 +9715,8 @@ Cart,Assert Text,${cart_total},${price}
 These keywords return a value:
 
 - Launch App, Get App Version and Get Driver Session Id
-- Get Text and Execute Script
+- Get Text, Execute Script and Execute Main Script
+- Get Window Titles, Get Dialog Message and Wait For Download
 - Assert Presence, Assert Visibility and Validate Screen, which return `True` or `False`, and Assert Equality, which returns `True`
 - Capture Screenshot, Capture Pagesource, Get Interactive Elements and Get Screen Elements
 
@@ -9536,6 +9740,9 @@ Over [`optics serve`](https://optics-framework.org/docs/reference/cli), MCP and 
 | Force Terminate App | Kill a specific app | [Force Terminate App](https://optics-framework.org/docs/reference/keywords/app#force-terminate-app) |
 | Get App Version | Read the installed app's version | [Get App Version](https://optics-framework.org/docs/reference/keywords/app#get-app-version) |
 | Get Driver Session Id | Return the current driver session id | [Get Driver Session Id](https://optics-framework.org/docs/reference/keywords/app#get-driver-session-id) |
+| Get Window Titles | List the titles of the windows or tabs | [Get Window Titles](https://optics-framework.org/docs/reference/keywords/app#get-window-titles) |
+| Switch Window | Go to a window or tab by its title | [Switch Window](https://optics-framework.org/docs/reference/keywords/app#switch-window) |
+| Close Window | Close a window or tab | [Close Window](https://optics-framework.org/docs/reference/keywords/app#close-window) |
 | Initialise Setup | Do nothing | [Initialise Setup](https://optics-framework.org/docs/reference/keywords/app#initialise-setup) |
 
 ### Actions
@@ -9562,6 +9769,11 @@ Over [`optics serve`](https://optics-framework.org/docs/reference/cli), MCP and 
 | Go Back | Go back one screen or one page | [Go Back](https://optics-framework.org/docs/reference/keywords/actions#go-back) |
 | Press Keycode | Send a hardware, system or remote key | [Press Keycode](https://optics-framework.org/docs/reference/keywords/actions#press-keycode) |
 | Execute Script | Run a driver command or browser JavaScript | [Execute Script](https://optics-framework.org/docs/reference/keywords/actions#execute-script) |
+| Execute Main Script | Run JavaScript in the main process of an Electron app | [Execute Main Script](https://optics-framework.org/docs/reference/keywords/actions#execute-main-script) |
+| Upload File | Give files to a file field or file chooser | [Upload File](https://optics-framework.org/docs/reference/keywords/actions#upload-file) |
+| Handle Dialogs | Accept or dismiss the dialogs that come next | [Handle Dialogs](https://optics-framework.org/docs/reference/keywords/actions#handle-dialogs) |
+| Get Dialog Message | Read the message of the last dialog | [Get Dialog Message](https://optics-framework.org/docs/reference/keywords/actions#get-dialog-message) |
+| Wait For Download | Wait for a download and save it | [Wait For Download](https://optics-framework.org/docs/reference/keywords/actions#wait-for-download) |
 | Get Text | Read an element's text | [Get Text](https://optics-framework.org/docs/reference/keywords/actions#get-text) |
 | Sleep | Wait a number of seconds | [Sleep](https://optics-framework.org/docs/reference/keywords/actions#sleep) |
 | Press Checkbox | Deprecated: use Press Element | [Press Checkbox](https://optics-framework.org/docs/reference/keywords/actions#press-checkbox) |
@@ -9766,6 +9978,62 @@ Good to know:
 - On Selenium, it closes the current browser window and ignores `app_name`.
 - Playwright doesn't support it. The step fails.
 - On the BLE driver, it works on iOS and Android. It opens the app by its name, then closes it from the App Switcher. See [What works and what does not](https://optics-framework.org/docs/platforms/production#what-works-and-what-does-not).
+
+## Windows
+
+Window keywords work on Playwright, Selenium and desktop apps. On a browser, a window is a tab. Other drivers fail with E0105.
+
+### Get Window Titles
+
+Returns the titles of the windows of the app, or the tabs of the browser. The window that the session uses is first.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `store_as` | Empty | Keeps the list as `${name}`. See [store_as](https://optics-framework.org/docs/reference/keywords/#store-as). |
+
+```csv
+Windows,Get Window Titles,store_as=titles
+```
+
+### Switch Window
+
+Makes the session use a different window or tab. Waits for the window to open.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `title` | Required | The title, or a part of it. Case is not important. |
+| `timeout` | `10` | Seconds to wait for the window. |
+| `event_name` | Empty | Label for a timed event. |
+
+```csv
+Help,Press Element,Open help
+Help,Switch Window,Help center
+```
+
+```yaml
+- Switch Window "Help center"
+```
+
+Good to know:
+
+- A title that is the same as `title` wins. Else, the one title that contains `title` wins.
+- When `title` is in more than one title, the step fails with E0403 and shows the titles. Give more of the title.
+- When no window opens before the timeout, the step fails with E0201 and shows the titles.
+- On a desktop, the step brings the window to the front. The elements of all windows of the app are always in the tree.
+
+### Close Window
+
+Closes a window or tab. Then the session uses the window that opened it (Playwright), the window that it used before (Selenium), or the last window.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `title` | Empty | The title, or a part of it. Empty closes the window that the session uses. |
+| `event_name` | Empty | Label for a timed event. |
+
+```csv
+Help,Close Window
+Help,Close Window,Help center
+```
 
 ## Inspect
 
@@ -10386,6 +10654,106 @@ Good to know:
 - On Playwright, give an expression such as `document.title`, or a script with `return` and `arguments[0]`, as on Selenium and Appium.
 - On a desktop, only the `xa11y:` methods of the driver work, such as `{"script": "xa11y: listWindows"}`. Other scripts fail with `unknown method`. See [Call the driver directly](https://optics-framework.org/docs/platforms/desktop#call-the-driver-directly).
 - The BLE driver doesn't support it. The step fails with error E0105.
+
+### Execute Main Script
+
+Runs JavaScript in the main process of an Electron app that the Playwright driver started. See [Electron](https://optics-framework.org/docs/platforms/electron#run-code-in-the-main-process).
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `script` | Required | An expression, or a script that uses `return`. The `electron` module is available, and the script can use `await`. |
+
+```csv
+Check,Execute Main Script,electron.app.getName(),store_as=name
+Menu,Execute Main Script,electron.Menu.getApplicationMenu().getMenuItemById('settings').click()
+Windows,Execute Main Script,"const wins = electron.BrowserWindow.getAllWindows(); return wins.length",store_as=count
+```
+
+Good to know:
+
+- The value must be JSON: a number, text, a list or an object. Other values, such as a window, give nothing.
+- A packaged app can turn off the inspector with its fuses. Then the step fails with E0105.
+- Other drivers, and a browser that Playwright opens, fail with E0105.
+- Sessions of `optics serve` and of an MCP server on HTTP cannot use it, also on the same computer. A project config.yaml or a local stdio MCP server can.
+
+## Dialogs and files
+
+These keywords work on Playwright. Upload File also works on Selenium for a file field.
+
+### Handle Dialogs
+
+Sets how the session answers the alert, confirm and prompt dialogs that come next. Until a test uses it, Optics dismisses them.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `answer` | `dismiss` | `accept` or `dismiss`. |
+| `text` | Empty | The text that a prompt gets when it is accepted. |
+
+```csv
+Delete,Handle Dialogs,accept
+Delete,Press Element,Delete
+Rename,Handle Dialogs,accept,New name
+```
+
+Good to know:
+
+- Use it before the step that opens the dialog. It stays set for the rest of the session.
+- Optics writes each dialog and its answer to the log.
+- Optics always accepts a dialog that asks to leave the page, so that a step can close the page.
+
+### Get Dialog Message
+
+Returns the message of the last dialog, or nothing when no dialog came.
+
+```csv
+Delete,Get Dialog Message,store_as=message
+Delete,Assert Equality,${message},Delete the note?
+```
+
+### Upload File
+
+Gives files to a file field, or to the file chooser that an element opens.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `element` | Required | The file field, its label, or the element that opens the file chooser. |
+| `paths` | Required | A file path, from the project folder or absolute. Put `\|` between files to give more than one. |
+| `index` | `0` | Which match to use when several match. |
+| `event_name` | Empty | Label for a timed event. |
+
+```csv
+Attach,Upload File,Attachment,test_data/photo.png
+Attach,Upload File,Choose files,test_data/a.pdf|test_data/b.pdf
+```
+
+Good to know:
+
+- A file field gets the files directly, also when it is hidden. Any other element is pressed, and its file chooser gets the files.
+- When a file is missing, the step fails with E0501 before it does anything.
+- On Selenium, give the file field or its label. Selenium cannot answer a file chooser.
+- Sessions of `optics serve` and of an MCP server on HTTP cannot use it, also on the same computer. A project config.yaml or a local stdio MCP server can.
+- A file chooser that the main process of an Electron app opens with `dialog.showOpenDialog` is a native window. Upload File cannot answer it.
+
+### Wait For Download
+
+Waits for a download, saves it in `execution_output/downloads` and returns its path.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `file_name` | Empty | A part of the file name. Empty takes the first download. |
+| `timeout` | `30` | Seconds to wait. |
+
+```csv
+Export,Press Element,Export
+Export,Wait For Download,report.csv,10,store_as=report
+```
+
+Good to know:
+
+- It also takes a download that started before the step.
+- When no download comes before the timeout, the step fails with E0401 and shows the downloads that came.
+- The timeout also covers the time the file takes to download. A download that is not complete stays for the next Wait For Download.
+- When the folder already has a file with that name, the new file gets a number: `report (1).csv`.
 
 ## Read and wait
 

@@ -308,6 +308,24 @@ Check the docs of each provider for its current endpoint and options.
 
 Optics opens a new context in the remote browser, with the configured `viewport`. Set `context: existing` to use the browser's own context and its open tab instead. Use it when a provider documents `browser.contexts[0]` because its session settings or recording are there, when a browser cannot make new contexts, or to use a profile that is signed in. The page then keeps the browser's own window size, Optics does not apply `viewport`, and at the end of the run Optics disconnects without closing the tabs of that context.
 
+## Dialogs, files, downloads and tabs
+
+Playwright dismisses alert, confirm and prompt dialogs until a test uses [Handle Dialogs](https://optics-framework.org/docs/reference/keywords/actions#handle-dialogs). [Upload File](https://optics-framework.org/docs/reference/keywords/actions#upload-file) gives files to a file field or a file chooser, and [Wait For Download](https://optics-framework.org/docs/reference/keywords/actions#wait-for-download) saves a download in `execution_output/downloads`:
+
+`modules/modules.csv`:
+
+```csv
+module_name,module_step,param_1,param_2
+Profile,Upload File,Photo,test_data/me.png
+Export,Press Element,Download CSV
+Export,Wait For Download,orders.csv,10
+Help,Press Element,Help
+Help,Switch Window,Help center
+Help,Close Window
+```
+
+When a page opens a tab, the session follows it. [Switch Window](https://optics-framework.org/docs/reference/keywords/app#switch-window) goes to a tab by its title.
+
 ## Timeouts
 
 All values are in milliseconds, under `capabilities`:

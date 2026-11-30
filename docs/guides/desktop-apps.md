@@ -66,7 +66,7 @@ Elements are XPath over the accessibility tree, such as `//button[@name="Save"]`
 
 ## Keep desktop tests reliable
 
-- **Start each app clean.** On macOS, add `appArguments: ["-ApplePersistenceIgnoreState", "YES"]`, so the app does not open old documents.
+- **Start each app clean.** On macOS, appium-xa11y-driver 0.1.5 and later start each app so that it does not open old documents.
 - **Close system alerts.** Before keys and clicks, the driver brings your app to the front. A system alert that stays in front makes the step fail.
 - **Use ids on macOS and Windows.** An `@id` stays the same when the label text changes. Linux has no ids, so use `@name` there.
 - **Run Optics on the Host in CI.** Each step is one round trip, so a tunnel makes a suite slower.

@@ -133,6 +133,62 @@ Good to know:
 - Playwright doesn't support it. The step fails.
 - On the BLE driver, it works on iOS and Android. It opens the app by its name, then closes it from the App Switcher. See [What works and what does not](https://optics-framework.org/docs/platforms/production#what-works-and-what-does-not).
 
+## Windows
+
+Window keywords work on Playwright, Selenium and desktop apps. On a browser, a window is a tab. Other drivers fail with E0105.
+
+### Get Window Titles
+
+Returns the titles of the windows of the app, or the tabs of the browser. The window that the session uses is first.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `store_as` | Empty | Keeps the list as `${name}`. See [store_as](https://optics-framework.org/docs/reference/keywords/#store-as). |
+
+```csv
+Windows,Get Window Titles,store_as=titles
+```
+
+### Switch Window
+
+Makes the session use a different window or tab. Waits for the window to open.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `title` | Required | The title, or a part of it. Case is not important. |
+| `timeout` | `10` | Seconds to wait for the window. |
+| `event_name` | Empty | Label for a timed event. |
+
+```csv
+Help,Press Element,Open help
+Help,Switch Window,Help center
+```
+
+```yaml
+- Switch Window "Help center"
+```
+
+Good to know:
+
+- A title that is the same as `title` wins. Else, the one title that contains `title` wins.
+- When `title` is in more than one title, the step fails with E0403 and shows the titles. Give more of the title.
+- When no window opens before the timeout, the step fails with E0201 and shows the titles.
+- On a desktop, the step brings the window to the front. The elements of all windows of the app are always in the tree.
+
+### Close Window
+
+Closes a window or tab. Then the session uses the window that opened it (Playwright), the window that it used before (Selenium), or the last window.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `title` | Empty | The title, or a part of it. Empty closes the window that the session uses. |
+| `event_name` | Empty | Label for a timed event. |
+
+```csv
+Help,Close Window
+Help,Close Window,Help center
+```
+
 ## Inspect
 
 ### Get App Version
