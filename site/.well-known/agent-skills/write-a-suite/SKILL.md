@@ -21,11 +21,17 @@ Read `optics://project-format` from the Optics MCP server for the file formats. 
 
 ## 2. Read the steps
 
-Read `optics://session/{session_id}/steps`. It stays readable after the session ended.
+Read `optics://session/{session_id}/steps`. It stays readable after the session ended. If the recording is short, the `terminate_session` reply also holds its rows.
 
 - `modules_csv` holds one module named `recorded`, with a row for each step that passed.
 - `elements_csv` holds each element with the locators that Optics used, and the visible text as the last value.
-- `notes` lists what the rows do not hold, such as an `absent` check.
+- `notes` lists what the rows do not hold, such as an `absent` check, and values that can change between runs.
+
+Make the suite from these rows. Do not copy steps from an earlier suite.
+
+- Use only the keywords that the session ran. A keyword that did not run in the session is not tested.
+- Keep each recorded locator. Do not replace a text or an element with `Press By Percentage`. A tap on a position hits what is there, for example a notification.
+- Do what each note says.
 
 ## 3. Write the project
 
