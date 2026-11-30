@@ -274,6 +274,50 @@
     openTableAt(location.hash);
   }
 
+  // ---- sortable tables ---------------------------------------------------------
+  var RANKS = {
+    priority: ["low", "low to medium", "medium", "medium to high", "high"],
+    difficulty: ["beginner", "beginner to intermediate", "intermediate", "intermediate to advanced", "advanced"]
+  };
+  document.querySelectorAll(".prose .table-wrap table").forEach(function (table) {
+    var body = table.tBodies[0];
+    var rows = Array.prototype.slice.call(body.rows);
+    var cols = [];
+    Array.prototype.forEach.call(table.querySelectorAll("thead th"), function (th, i) {
+      var order = RANKS[th.textContent.trim().toLowerCase()];
+      if (!order) return;
+      var ranks = rows.map(function (r) { return order.indexOf(r.cells[i].textContent.trim().toLowerCase()); });
+      if (ranks.indexOf(-1) < 0) cols.push({ th: th, ranks: ranks });
+    });
+    if (!cols.length) return;
+    var state = { col: cols[0], dir: 1 };
+    function sort() {
+      var keys = [state.col].concat(cols.filter(function (c) { return c !== state.col; }));
+      var order = rows.map(function (_, i) { return i; }).sort(function (a, b) {
+        for (var k = 0; k < keys.length; k++) {
+          var d = keys[k].ranks[a] - keys[k].ranks[b];
+          if (d) return k ? d : d * state.dir;
+        }
+        return a - b;
+      });
+      order.forEach(function (i) { body.appendChild(rows[i]); });
+      cols.forEach(function (c) { c.th.setAttribute("aria-sort", c === state.col ? (state.dir > 0 ? "ascending" : "descending") : "none"); });
+    }
+    cols.forEach(function (c) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sort-btn";
+      btn.textContent = c.th.textContent.trim();
+      c.th.textContent = "";
+      c.th.appendChild(btn);
+      btn.addEventListener("click", function () {
+        if (state.col === c) state.dir = -state.dir; else state = { col: c, dir: 1 };
+        sort();
+      });
+    });
+    sort();
+  });
+
   // ---- was this helpful --------------------------------------------------------
   var helpful = document.querySelector(".helpful");
   if (helpful) helpful.querySelectorAll("[data-vote]").forEach(function (b) {
