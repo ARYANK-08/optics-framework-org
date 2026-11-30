@@ -2,7 +2,6 @@
 title: Help wanted
 nav: Help wanted
 tables: full
-text: justify
 summary: The ideas we want to build with contributors.
 ---
 
