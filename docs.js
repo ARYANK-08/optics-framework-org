@@ -176,6 +176,15 @@
   document.querySelectorAll(".doc-code .copy, .doc-prompt .copy").forEach(function (btn) {
     btn.addEventListener("click", function () { writeClipboard(btn.dataset.copy).then(function () { copied(btn); }); });
   });
+  document.querySelectorAll(".doc-prompt").forEach(function (prompt) {
+    var head = prompt.previousElementSibling;
+    while (head && !/^H[23]$/.test(head.tagName)) head = head.previousElementSibling;
+    if (!head || head.tagName !== "H3") return;
+    var row = document.createElement("div");
+    row.className = "idea-head";
+    head.before(row);
+    row.append(head, prompt);
+  });
   var pageCopy = document.querySelector(".page-copy");
   if (pageCopy) pageCopy.addEventListener("click", function () {
     fetch(pageCopy.dataset.md).then(function (r) { return r.text(); }).then(writeClipboard).then(function () { copied(pageCopy, "Copied as Markdown"); });

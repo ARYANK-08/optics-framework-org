@@ -10,17 +10,15 @@ These are the ideas we want to build with you. Each idea says what we imagine, n
 
 Read the idea and the code that it touches.
 
-### Open an issue and a pull request
+### Open a pull request with a linked issue
 
-You open both. Search the [open issues](https://github.com/mozarkai/optics-framework/issues) first. If there is none, [open one](https://github.com/mozarkai/optics-framework/issues/new?template=feature_request.yml) with your plan. Then open a pull request that links the issue with `Fixes #<issue_number>`. We do not accept a pull request that has no issue.
+Link the issue with `Fixes #<issue_number>`. If the issue does not exist, [create it](https://github.com/mozarkai/optics-framework/issues/new?template=feature_request.yml) first. We do not accept a pull request without an issue.
 
-### Build it
+Please consider [starring the repository](https://github.com/mozarkai/optics-framework) for a faster review.
 
-Start with [Set up for development](https://optics-framework.org/docs/contribute/setup) and the steps in [Contribute](https://optics-framework.org/docs/contribute/).
+### Build it, then join Mozark
 
-### Work on Optics full time
-
-When a maintainer merges your pull request, you can pick the next idea. Mozark, the company that builds Optics, hires contributors whose work we merge. You can then work on Optics full time.
+Start with [Set up for development](https://optics-framework.org/docs/contribute/setup) and the steps in [Contribute](https://optics-framework.org/docs/contribute/). If we like your work, you can get the chance to work full time at Mozark, the sponsor of Optics.
 
 ## Ideas at a glance
 
@@ -61,6 +59,8 @@ Point Optics at a set of devices, such as a rack of phones, a group of emulators
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "Run one suite on many devices at once" (https://optics-framework.org/docs/contribute/roadmap#many-devices).
 
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
+
 Clone the repository and read CLAUDE.md first. Then follow the path of `optics execute` from the CLI to the device, and read how a session, its drivers and its event manager are built.
 
 Help me understand:
@@ -88,6 +88,8 @@ Many copies of `optics serve` work as one service. A session can move to another
 
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "Move a session to another server" (https://optics-framework.org/docs/contribute/roadmap#move-sessions), and issue #351.
+
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
 
 Clone the repository and read CLAUDE.md first. Then read how `SessionManager` and `Session` are built, how `optics serve` (common/expose_api.py) and `optics mcp` (helper/mcp_server.py) create and look up sessions, and what a session holds.
 
@@ -119,6 +121,8 @@ A test does every gesture a person does: reorder a list by drag, open a menu wit
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "Drag, long press and pinch" (https://optics-framework.org/docs/contribute/roadmap#gestures).
 
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
+
 Clone the repository and read CLAUDE.md first. Then read how `Press Element` and `Swipe From Element` work, from the keyword in api/action_keyword.py down to each driver in engines/drivers/.
 
 Help me understand:
@@ -146,6 +150,8 @@ A test reads what the app copied, such as a referral code, and puts text on the 
 
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "Clipboard and biometrics" (https://optics-framework.org/docs/contribute/roadmap#device-features).
+
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
 
 Clone the repository and read CLAUDE.md first. Then read the section on optional driver capabilities, `DriverInterface` (common/driver_interface.py), and how the Appium driver groups platforms with `PlatformProfile` and `@supported_on`.
 
@@ -175,6 +181,8 @@ A Flutter app is as easy to test as a native app. A test finds widgets by their 
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "Flutter apps" (https://optics-framework.org/docs/contribute/roadmap#flutter).
 
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
+
 Clone the repository and read CLAUDE.md first. Then read how Optics locates an element: `determine_element_type` in common/utils.py, the strategies in common/strategies.py, and the Appium element sources in engines/elementsources/.
 
 Help me understand:
@@ -202,6 +210,8 @@ A web test checks what the page asked the server, not only what it shows. A step
 
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "Check what a web page asks the server" (https://optics-framework.org/docs/contribute/roadmap#network), and issue #686.
+
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
 
 Clone the repository and read CLAUDE.md first. Then read the Playwright driver (engines/drivers/playwright.py), the Selenium driver (engines/drivers/selenium.py), and how `Invoke API` saves values from a response (api/flow_control.py).
 
@@ -231,6 +241,8 @@ Each platform brings its strongest lookup, such as UI Automator selectors on And
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "Locators that each platform knows best" (https://optics-framework.org/docs/contribute/roadmap#platform-locators).
 
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
+
 Clone the repository and read CLAUDE.md first. Then read the element location pipeline: `determine_element_type` and `resolve_locator` in common/utils.py, `StrategyFactory` and `StrategyManager` in common/strategies.py, and the Appium and Playwright locator code.
 
 Help me understand:
@@ -258,6 +270,8 @@ A test finds an element on any screen, also where there is no element tree: a ga
 
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "Find elements by what they look like" (https://optics-framework.org/docs/contribute/roadmap#vision).
+
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
 
 Clone the repository and read CLAUDE.md first. Then read `ImageInterface` and `TextInterface` (common/), the engines in engines/vision_models/, and the vision strategies in common/strategies.py.
 
@@ -289,6 +303,8 @@ API and database checks are as natural in a suite as screen steps. One test crea
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "Test the API and the database behind the app" (https://optics-framework.org/docs/contribute/roadmap#data). Pull request #752 adds database checks.
 
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
+
 Clone the repository and read CLAUDE.md first. Then read `Invoke API`, `Evaluate`, `Condition` and `Read Data` in api/flow_control.py, how the runner loads API files (helper/execute.py, common/runner/data_reader.py), and the page https://optics-framework.org/docs/advanced/api-calls.
 
 Help me understand:
@@ -316,6 +332,8 @@ A test hears the device. It checks that a voice assistant answered correctly or 
 
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "Check what the device says" (https://optics-framework.org/docs/contribute/roadmap#audio).
+
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
 
 Clone the repository and read CLAUDE.md first. Then read how Optics reads a screen: the screenshot and OCR path in common/strategies.py, the element source interface in common/elementsource_interface.py, and how assertions wait in `Verifier` (api/verifier.py).
 
@@ -347,6 +365,8 @@ Anyone builds a test by pointing at a live screen. They select an element, see h
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "Build tests visually" (https://optics-framework.org/docs/contribute/roadmap#visual-builder).
 
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
+
 Clone the repository and read CLAUDE.md first. Then read the live session journey (helper/live.py, helper/live_tui.py), the screen elements endpoint of `optics serve` (common/expose_api.py) and how the MCP server lists rows and locators (common/screen_snapshot.py).
 
 Help me understand:
@@ -374,6 +394,8 @@ A team learns from its own sessions. A person chooses to export the screens, act
 
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "Learn from recorded sessions" (https://optics-framework.org/docs/contribute/roadmap#traces).
+
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
 
 Clone the repository and read CLAUDE.md first. Then read how sessions are recorded: the `Recorder` and `AgentSession` in common/agent_core.py, the `steps` resource in helper/mcp_server.py, `/save` in helper/live.py, and how AI self-heal records its steps (common/ai_self_heal.py).
 
@@ -405,6 +427,8 @@ Optics finds an element in the time of its fastest strategy that succeeds, not t
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "Find elements faster" (https://optics-framework.org/docs/contribute/roadmap#faster-location).
 
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
+
 Clone the repository and read CLAUDE.md first. Then read the element location pipeline: `StrategyManager.locate` and `_assert` in common/strategies.py, `_act_until_success` in api/action_keyword.py, and the four fallback layers that CLAUDE.md describes.
 
 Help me understand:
@@ -432,6 +456,8 @@ A team runs one `optics serve` on its network and shares it safely. Each caller 
 
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "A server that a team can share" (https://optics-framework.org/docs/contribute/roadmap#server-security), and issue #314.
+
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
 
 Clone the repository and read CLAUDE.md first. Then read the HTTP server (common/expose_api.py, helper/serve.py), the guards in common/http_guard.py and common/caller_policy.py, and how the MCP server ties each session to the client that started it (helper/mcp_server.py).
 
@@ -461,6 +487,8 @@ A run spends its time on the app, not on Optics, and a report shows where the ti
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "Make every run faster" (https://optics-framework.org/docs/contribute/roadmap#performance).
 
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
+
 Clone the repository and read CLAUDE.md first. Then read how a keyword runs from the test runner to the driver (common/runner/test_runnner.py, api/action_keyword.py, common/strategies.py), how engines are created and cached (common/base_factory.py), and how events flow (common/events.py).
 
 Help me understand:
@@ -488,6 +516,8 @@ A new keyword, engine or driver takes one change in one place, and every entry p
 
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "One place for each decision" (https://optics-framework.org/docs/contribute/roadmap#simplify), and issues #484 and #300.
+
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
 
 Clone the repository and read CLAUDE.md first, especially "Keyword entry points" and "Layer order". Then read api/keywords.py, common/runner/keyword_register.py, optics.py and scripts/check_layers.py.
 
@@ -519,6 +549,8 @@ Every behavior a user can see has one journey test, and the journeys run on ever
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "Journeys on every platform" (https://optics-framework.org/docs/contribute/roadmap#test-journeys), and issue #365.
 
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
+
 Clone the repository and read CLAUDE.md first, especially the "Tests" section. Then read scripts/check_tests.py, the journeys in tests/integration/, and the CI workflows in .github/workflows/.
 
 Help me understand:
@@ -547,6 +579,8 @@ Everyone finds their answer on this site in a few minutes, with real examples fo
 ```text
 I want to contribute to the Optics documentation (https://optics-framework.org/docs/). I am looking at this idea from its Help wanted page: "Documentation" (https://optics-framework.org/docs/contribute/roadmap#documentation).
 
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
+
 Clone https://github.com/mozarkai/optics-framework-org and read CLAUDE.md first, especially the "Documentation" section. Then read docs/nav.json and the pages under docs/run/ and docs/help/.
 
 Help me understand:
@@ -574,6 +608,8 @@ Every pull request shows what it changes in coverage and speed, and the containe
 
 ```text
 I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "CI and tooling" (https://optics-framework.org/docs/contribute/roadmap#infrastructure), and issue #320.
+
+Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
 
 Clone the repository and read CLAUDE.md first. Then read .github/workflows/, .pre-commit-config.yaml, pytest.toml, scripts/ and Docker/.
 
