@@ -82,8 +82,8 @@ html:has(.docs) { scroll-padding-top: 126px; }
 .prose { margin-top: 28px; color: var(--ink-2); line-height: 1.7; }
 .prose > * + * { margin-top: 18px; }
 .prose p, .prose li { text-wrap: pretty; }
-/* Running text keeps a reading measure (about 75 characters); code and tables use the full column. */
-.prose > p, .prose > ul, .prose > ol:not(.doc-steps), .prose > blockquote, .step-body > p, .step-body > ul, .step-body > ol, .callout p { max-width: 35em; }
+/* Outside the docs, running text keeps a reading measure (about 75 characters). */
+.prose > p, .prose > ul, .prose > ol:not(.doc-steps), .prose > blockquote, .step-body > p, .step-body > ul, .step-body > ol, .callout p { max-width: var(--measure, 35em); }
 .prose strong { color: var(--ink); font-weight: 620; }
 .prose a { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 3px; }
 .prose a:hover { text-decoration-color: currentColor; }
@@ -144,8 +144,10 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; color: var(--acc
 .doc-code .copy:hover { opacity: 1; }
 .doc-code .prompt { user-select: none; }
 
-.text-justify .prose > p, .text-justify .prose > ul, .text-justify .prose > ol:not(.doc-steps), .text-justify .step-body > p, .text-justify .step-body > ul, .text-justify .callout p { max-width: none; text-align: justify; hyphens: auto; }
-.text-justify .prose code { hyphens: none; }
+.docs { --measure: none; }
+.prose code, .prose kbd { hyphens: none; }
+.docs .prose :is(p, li, blockquote) { hyphens: auto; }
+@media (min-width: 641px) { .docs .prose :is(p, li, blockquote) { text-align: justify; } }
 /* prompt buttons: copy text a reader pastes into a coding agent */
 .idea-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 36px; }
 .prose .idea-head > h3 { margin-top: 0; }
