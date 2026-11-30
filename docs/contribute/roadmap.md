@@ -2,27 +2,29 @@
 title: Help wanted
 nav: Help wanted
 tables: full
-summary: The ideas we want to build with contributors, with a prompt for your agent on each one.
+summary: The ideas we want to build with contributors.
 ---
 
 These are the ideas we want to build with you. Each idea says what we imagine, not how to build it. The design is the part we work out together.
-
-**Copy prompt** gives your coding agent a prompt that explains the idea's area of the Optics code. It asks for understanding, not for code.
 
 ## Propose work {#propose-work}
 
 :::steps
 ### Pick an idea and explore it
 
-Copy its prompt into Claude Code, Codex or another agent, and read the code that the agent points to.
+Read the idea and the code that it touches.
 
-### Open an issue with your plan
+### Open an issue and a pull request
 
-Search the [open issues](https://github.com/mozarkai/optics-framework/issues) first. If there is none, [open one](https://github.com/mozarkai/optics-framework/issues/new?template=feature_request.yml). Agree on the direction with a maintainer before a large pull request.
+You open both. Search the [open issues](https://github.com/mozarkai/optics-framework/issues) first. If there is none, [open one](https://github.com/mozarkai/optics-framework/issues/new?template=feature_request.yml) with your plan. Then open a pull request that links the issue with `Fixes #<issue_number>`. We do not accept a pull request that has no issue.
 
 ### Build it
 
 Start with [Set up for development](/docs/contribute/setup) and the steps in [Contribute](/docs/contribute/).
+
+### Work on Optics full time
+
+When a maintainer merges your pull request, you can pick the next idea. Mozark, the company that builds Optics, hires contributors whose work we merge. You can then work on Optics full time.
 :::
 
 ## Ideas at a glance {#ideas-at-a-glance}

@@ -114,6 +114,12 @@ html:has(.docs) { scroll-padding-top: 126px; }
 .prose tbody tr:first-child td { border-top: 0; }
 .prose td .ic { white-space: nowrap; }
 .prose td:first-child .ic { white-space: nowrap; }
+.sort-btn { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: .5em; cursor: pointer; text-transform: inherit; letter-spacing: inherit; }
+.sort-btn::after { content: "\2195"; color: var(--ink-3); }
+.sort-btn:hover::after { color: var(--ink); }
+.sort-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+th[aria-sort="ascending"] .sort-btn::after { content: "\2191"; color: var(--accent); }
+th[aria-sort="descending"] .sort-btn::after { content: "\2193"; color: var(--accent); }
 .long-table .table-wrap { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .long-table.clipped:not(.filtering) tbody > tr.more { display: none; }
 .long-table.filtering .table-more { display: none; }
