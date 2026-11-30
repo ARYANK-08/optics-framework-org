@@ -123,7 +123,7 @@ Creating the order through the API takes a second. Going through the checkout sc
 - **Responses must be JSON** when an endpoint has `expected_result`. Other responses fail the step.
 - **A different status fails the step.** With `expected_status` set, the failure reads, for example, `API 'Sign in' returned status 200, expected 401.` It has no error code. `json_schema` is accepted in the file but not checked yet. Check a field in the body instead.
 - **Every request times out after 30 seconds.** `request.timeout` isn't used yet.
-- **Keep credentials out of the file.** Put them in variables and read them from the environment with `Read Data,${api_password},ENV:BIRCH_API_PASSWORD`. See [Variables](/docs/advanced/variables#hide-sensitive-values).
+- **Keep credentials out of the file.** Put them in variables and read them from the environment with `Read Data,ENV:BIRCH_API_PASSWORD,store_as=api_password`. See [Variables](/docs/advanced/variables#hide-sensitive-values).
 - **API logs are not masked.** `api_details.log` and `api_details.har` show requests and responses in clear text, secrets included. Values from `extract` are not hidden in other logs either.
 - **The top-level key must be `api:`.** A file starting with `apis:` is recognised but loads nothing.
 

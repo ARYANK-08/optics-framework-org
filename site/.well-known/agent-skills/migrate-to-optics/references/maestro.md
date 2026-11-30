@@ -23,7 +23,7 @@ A Maestro flow is a YAML list of commands. Each flow becomes one test case, and 
 | `runFlow: sign-in.yaml` | `Execute Module,Sign In` |
 | `runFlow` with `when:` | `Condition,<condition>,<module>` |
 | `repeat: { times: 3 }` | `Run Loop,<module>,3` |
-| `${EMAIL}` from `env` | A row in the elements file, or `Read Data,${email},ENV:EMAIL` |
+| `${EMAIL}` from `env` | A row in the elements file, or `Read Data,ENV:EMAIL,store_as=email` |
 | `runScript`, `evalScript` | `Evaluate` for a value, `Invoke Api` for an HTTP call |
 | `takeScreenshot` | `Capture Screenshot` |
 

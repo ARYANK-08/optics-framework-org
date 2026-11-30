@@ -393,12 +393,10 @@
     var special = SPECIAL_PARAMS[kw.slug] ? SPECIAL_PARAMS[kw.slug](b, kw, i, bound) : null;
     if (special !== null) return special;
     var what = paramDocs(b, kw);
-    if (kw.definesVariable && i === 0) return what + writesBox(S.wholeVarName(b.value) || b.value);
     if (/^elements?$/.test(b.name)) return what + ladder(b.value);
     return what + varsBox(b.value, kw);
   }
 
-  function writesBox(name) { return "<p>This step writes " + chip(name, "s-var") + ". Later steps read it as ${" + esc(name) + "}.</p>"; }
 
   var SPECIAL_PARAMS = { run_loop: loopParam, condition: conditionParam };
 
@@ -454,7 +452,8 @@
 
   function storeBox(store, kw) {
     if (!store.v) return "<p>store_as needs a name, such as <code>store_as=balance</code>.</p>";
-    return "<p>Keeps what " + esc(kw ? kw.title : "the keyword") + " returns in " + chip("${" + store.v + "}", "s-var") + ". Later steps read it, also in later test cases. A keyword that returns nothing fails the step.</p>";
+    if (kw && !kw.returns) return "<p>" + esc(kw.title) + " returns no value, so it takes no store_as.</p>";
+    return "<p>Keeps what " + esc(kw ? kw.title : "the keyword") + " returns in " + chip("${" + store.v + "}", "s-var") + ". Later steps read it, also in later test cases.</p>";
   }
 
   function defaultsBox(kw, bound) {
@@ -470,7 +469,7 @@
     if (kw.slug === "condition") return conditionBox(params);
     if (kw.slug === "invoke_api") return apiCallBox(params[0]);
     if (kw.slug === "execute_module" && params[0]) return targetSteps(params[0].v);
-    if (kw.slug === "read_data" && params[2]) return queryBox(params[2].v);
+    if (kw.slug === "read_data" && params[1]) return queryBox(params[1].v);
     return "";
   }
 

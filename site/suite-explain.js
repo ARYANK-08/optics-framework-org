@@ -26,7 +26,7 @@
     assert_equality: "Fail unless {output} equals {expression}", capture_screenshot: "Take a screenshot", capture_pagesource: "Save the UI tree",
     get_interactive_elements: "List the elements you can tap or type into", get_screen_elements: "Take a screenshot and list every element",
     execute_module: "Run the module {module_name}", run_loop: "Run {target} in a loop", condition: "Run the first module whose condition is true",
-    read_data: "Read {file_path} into {input_element}", evaluate: "Compute {param2} and keep it in {param1}", date_evaluate: "Move {param2} by {param3} and keep it in {param1}",
+    read_data: "Read {file_path}", evaluate: "Compute {expression}", date_evaluate: "Move {date} by {expression}",
     invoke_api: "Call the API {api_identifier}",
   };
 
@@ -121,11 +121,8 @@
     var add = function (kind, at, extra) { found.push(Object.assign({ kind: kind, at: at, module: step.module }, extra)); };
     if (split.storeAs && split.storeAs.v === name) add("store_as", split.storeAs.cell.at);
     if (!kw) return;
-    if (writesName(kw, first, name)) add(kw.title, first.at);
     if (kw.slug === "run_loop") loopVars(split.params).forEach(function (v) { if (v.name === name) add("Run Loop", v.at, { target: first.v }); });
   }
-
-  function writesName(kw, first, name) { return kw.definesVariable && first && (S.wholeVarName(first.v) || first.v.trim()) === name; }
 
   function locators(p, value) {
     var name = S.wholeVarName(value), list = name === null ? value.split("|") : (p.elements.get(name) || { values: [] }).values.map(function (v) { return v.v; });
@@ -300,7 +297,7 @@
     var found = [];
     eachStep(p, function (s) {
       var kw = p.catalogue.keywords[S.slug(s.keyword)];
-      if (kw && kw.slug === "read_data" && s.params[1] && path.indexOf(s.params[1].v.replace(/^\.\//, "")) >= 0) found.push(s);
+      if (kw && kw.slug === "read_data" && s.params[0] && path.indexOf(s.params[0].v.replace(/^\.\//, "")) >= 0) found.push(s);
     });
     return found;
   }

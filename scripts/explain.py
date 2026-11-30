@@ -52,14 +52,17 @@ def parameter(p: inspect.Parameter) -> dict:
 
 def keyword(cls: type, name: str) -> dict:
     method = getattr(cls, name)
-    params = [parameter(p) for p in inspect.signature(method).parameters.values() if p.name != "self"]
+    params = [
+        parameter(p) for p in inspect.signature(method).parameters.values()
+        if p.name != "self" and p.kind is not inspect.Parameter.KEYWORD_ONLY
+    ]
     entry = {"slug": name, "group": cls.__name__, "params": params}
     if raw := list(getattr(method, "_raw_param_indices", ())):
         entry["raw"] = raw
     if getattr(method, "_substitutes_own_vars", False):
         entry["substitutesOwnVars"] = True
-    if getattr(method, "_defines_variable", False):
-        entry["definesVariable"] = True
+    if getattr(method, "_stores_result", False):
+        entry["returns"] = True
     return entry
 
 

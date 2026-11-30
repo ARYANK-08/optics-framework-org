@@ -18,7 +18,7 @@ The page [Run tests in CI](https://optics-framework.org/docs/run/ci.md) has a co
 
 1. Run `optics dry_run <folder>`, then `optics execute <folder> --output plain`.
 2. For a web suite, set `headless: true` in the capabilities of the `playwright` entry of `config.yaml`. A CI computer has no display.
-3. Put each secret in an environment variable, and read it in the suite with `Read Data,${name},ENV:NAME`. In `config.yaml`, write `${NAME}`.
+3. Put each secret in an environment variable, and read it in the suite with `Read Data,ENV:NAME,store_as=name`. In `config.yaml`, write `${NAME}`.
 
 ## 2. Write the workflow
 

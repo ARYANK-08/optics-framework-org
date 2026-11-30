@@ -122,7 +122,7 @@ Do the section below that matches the task the person gave you. If the task was 
 4. Act on rows by their ref with `tap`, `type_text`, `batch` (for a form), `press_key` and `scroll`. Add `expect_present` to each action, so that the reply verifies the result. Do not tap by coordinates.
 5. If the app needs a sign-in, read `optics://browser-profiles` and ask the person which profile to use. If they choose none, ask for test credentials.
 6. Read `optics://session/{session_id}/steps` for the steps as ready `modules.csv` and `elements.csv` rows, and `optics://project-format` for the file rules. The steps stay readable after `terminate_session`.
-7. Write the suite in a new folder of the project, for example `tests/optics/`. A typed secret comes back as `<redacted>`. Replace it with a `Read Data,${name},ENV:NAME` step, and tell the person which variable to set. Set `headless: true` in `config.yaml` if this machine has no display.
+7. Write the suite in a new folder of the project, for example `tests/optics/`. A typed secret comes back as `<redacted>`. Replace it with a `Read Data,ENV:NAME,store_as=name` step, and tell the person which variable to set. Set `headless: true` in `config.yaml` if this machine has no display.
 8. Run `OPTICS dry_run tests/optics`, then `OPTICS execute tests/optics`. Fix the steps that fail and run again.
 9. Call `terminate_session`.
 

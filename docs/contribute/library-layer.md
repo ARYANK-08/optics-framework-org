@@ -248,23 +248,24 @@ Flow-control methods work on variables and modules in the session. `condition` a
 optics.condition("${variable} == 'value'", "module_name")
 
 # Data operations
-data = optics.read_data("${data}", "data.csv")
+data = optics.read_data("data.csv")
 result = optics.invoke_api("collection.api_name")
 
 # Loops
 optics.run_loop("module_name", "5")
 
 # Evaluation
-value = optics.evaluate("${total}", "${var1} + ${var2}")
-date = optics.date_evaluate("${tomorrow}", "04/25/2025", "+1 day")
+value = optics.evaluate("${var1} + ${var2}", store_as="total")
+date = optics.date_evaluate("04/25/2025", "+1 day")
 ```
 
 - `condition(*args)` takes condition-target pairs and an optional else target. A condition is an expression or a module name.
-- `read_data(element, source, query="")` stores the rows under `element`. The source is a `.csv` or `.json` file or a 2D list.
+- `read_data(source, query="")` returns the rows. The source is a `.csv` or `.json` file or a 2D list.
 - `invoke_api(api)` calls an API from the definitions you load with `add_api`, by `collection.api_name`.
 - `run_loop(target, *args)` runs a module a number of times, or once for each value of a variable.
-- `evaluate(param1, param2)` stores the result of the expression `param2` under `param1`.
-- `date_evaluate(param1, param2, param3, param4="%d %B")` stores the date `param2` moved by `param3`, in the format `param4`.
+- `evaluate(expression)` returns the result of the expression.
+- `date_evaluate(date, expression, output_format="%d %B")` returns `date` moved by `expression`, in the format `output_format`.
+- `read_data`, `evaluate`, `date_evaluate` and `condition` take `store_as="name"`, which keeps the value as `${name}` for later steps.
 
 See the [flow control keywords](/docs/reference/keywords/flow) for every rule.
 

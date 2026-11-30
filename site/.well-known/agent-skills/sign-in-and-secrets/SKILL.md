@@ -55,7 +55,7 @@ In a suite, read each secret from an environment variable:
 
 ```csv
 module_name,module_step,param_1,param_2
-Sign In,Read Data,${password},ENV:BIRCH_PASSWORD
+Sign In,Read Data,ENV:BIRCH_PASSWORD,store_as=password
 Sign In,Enter Text,${email_field},${email}
 Sign In,Enter Text,${password_field},${password}
 Sign In,Press Element,${sign_in}

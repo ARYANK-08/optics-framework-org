@@ -3,10 +3,10 @@ Uses Later Value,Assert Equality,${total},3
 Prepare,Get Text,${label},store_as=prepared
 Keep Total,Get Text,${label},store_as=total
 Use Total,Assert Equality,${total},${prepared}
-Load,Read Data,${user_email},test_data/users.csv,tier == 'gold';select=email
+Load,Read Data,test_data/users.csv,tier == 'gold';select=email,store_as=user_email
 Load,Enter Text,${label},${user_email}
-Compute,Evaluate,${sum},${total} + 1
-Compute,Date Evaluate,${when},2026-10-10,+5 days
+Compute,Evaluate,${total} + 1,store_as=sum
+Compute,Date Evaluate,2026-10-10,+5 days,store_as=when
 Compute,Assert Equality,${sum},${when}
 Looping,Run Loop,Each,${size},US 9|US 10
 Looping,Press Element,${size}

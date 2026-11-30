@@ -323,7 +323,7 @@ dry_run checks the keywords, their params and the names they use. It does not ch
 
 Too many values give `too many positional arguments`. A value in a column and the same parameter as `name=value` give `multiple values for argument '<name>'`. The dry run does not check the steps of a module that `Execute Module`, `Run Loop` or `Condition` runs.
 
-A dry run counts a variable as defined when an earlier step creates it: the first parameter of `Read Data`, `Evaluate` and `Date Evaluate`, and each `store_as=` name. Do not add placeholder rows for them.
+A dry run counts a variable as defined when an earlier step keeps it with `store_as=`. Do not add placeholder rows for them.
 
 It does not run any keyword or touch the device. It does load the engines in config.yaml, so the engine extras must be installed, a driver must be enabled, and its settings must be valid (for example non-empty Appium `capabilities`). A suite that uses only [flow control keywords](/docs/reference/keywords/flow) needs no driver.
 
