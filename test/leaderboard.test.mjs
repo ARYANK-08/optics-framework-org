@@ -74,7 +74,7 @@ test("the leaderboard page shows the rankings first, then craft standouts, with 
   const order = ["lb-rank-heading", "Craft standouts"].map((text) => html.indexOf(text));
   assert.ok(order.every((at, index) => at > 0 && (index === 0 || at > order[index - 1])), `sections out of order: ${order}`);
   assert.doesNotMatch(html, /Core maintainers|lb-stats|Merged work only|Most impactful contributions/i);
-  assert.match(html, /Staged in #811/);
+  assert.match(html, /staged in #811/i);
 });
 
 test("each community row is searchable by username and merged PR number, and track.js reports the search", () => {
