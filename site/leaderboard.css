@@ -8,8 +8,7 @@
 /* Shared section headers */
 .lb-section { margin-top: clamp(36px, 4.5vw, 56px); }
 .lb-card + .lb-section { margin-top: 20px; }
-.lb-sec-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
-.lb-sec-head .label { color: var(--ink-3); }
+.lb-sec-head { margin-bottom: 10px; }
 
 /* Tools & Legend */
 .lb-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 14px; }
