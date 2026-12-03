@@ -11,24 +11,6 @@
 .lb-sec-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
 .lb-sec-head .label { color: var(--ink-3); }
 
-/* Impact Spotlight cards */
-.lb-spot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-.lb-spot-card { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border: 1px solid var(--line-2); background: var(--panel); transition: border-color .2s ease; }
-.lb-spot-card:hover { border-color: var(--ink-3); }
-.lb-spot-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
-.lb-spot-top .lb-pill { padding: 2px 6px; font-size: .7rem; }
-.lb-spot-pr { font: 600 .875rem/1 var(--mono); color: var(--record-t); text-decoration: none; }
-.lb-spot-pr:hover { text-decoration: underline; text-underline-offset: 3px; }
-.lb-spot-author { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: .8125rem; font-weight: 600; text-decoration: none; color: var(--ink); white-space: nowrap; }
-.lb-spot-author:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
-.lb-spot-author .lb-avatar { width: 22px; height: 22px; font-size: .625rem; }
-.lb-spot-card h3 { font-size: 1.0625rem; font-weight: 680; line-height: 1.3; letter-spacing: -.01em; }
-.lb-spot-card h3 a { text-decoration: none; }
-.lb-spot-card h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.lb-spot-solved { font-size: .9rem; line-height: 1.5; color: var(--ink-2); }
-.lb-spot-daily { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); font-size: .84rem; line-height: 1.48; color: var(--ink-2); }
-.lb-spot-daily strong { color: var(--ink); font-weight: 600; }
-
 /* Tools & Legend */
 .lb-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 14px; }
 .lb-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink-3); }
