@@ -53,7 +53,7 @@
   const NEAR_PAGES = 1;
 
   const clamp = (page) => Math.min(Math.max(page, 1), pageCount);
-  const pageFromUrl = () => clamp(Number(new URLSearchParams(location.search).get("page")) || 1);
+  const pageFromUrl = () => clamp(Math.trunc(Number(new URLSearchParams(location.search).get("page"))) || 1);
 
   // 1 … 4 5 6 … 31: the first and last pages, and the pages around the current one.
   function visiblePages(current) {

@@ -331,6 +331,7 @@ writeFileSync(
     { loc: `${ORIGIN}/playground/run`, lastmod: lastModified("site/runs/birch-run.js") },
     { loc: `${ORIGIN}/playground/explain`, lastmod: lastModified(EXPLAIN_PAGE.src) },
     { loc: `${ORIGIN}/releases`, lastmod: proof.github.releases[0].date },
+    { loc: `${ORIGIN}/leaderboard`, lastmod: leaderboard.updated },
     ...docs.entries,
   ]),
 );

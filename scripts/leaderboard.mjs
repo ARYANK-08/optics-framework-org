@@ -7,18 +7,24 @@ import { readFileSync, writeFileSync } from "node:fs";
 const SETTINGS_FILE = "content/leaderboard/settings.json";
 const DATA_FILE = "content/leaderboard/pull-requests.json";
 const SCORED_STATES = new Set(["OPEN", "MERGED"]);
-const FETCH_LIMIT = "2000";
+// GitHub search returns at most this many results, so a fuller answer would be cut short without warning.
+const SEARCH_CAP = 1000;
+// Conventional-commit prefixes that mean the same type as a scored one.
+const TYPE_ALIASES = { feature: "feat", fixes: "fix", bugfix: "fix", tests: "test", performance: "perf" };
 
 const settings = JSON.parse(readFileSync(SETTINGS_FILE, "utf8"));
 const team = new Set(settings.team);
-const listArgs = ["pr", "list", "-R", settings.repo, "--state", "all", "--search", `created:>=${settings.since}`, "--limit", FETCH_LIMIT, "--json", "number,title,author,state"];
-const pulls = JSON.parse(execFileSync("gh", listArgs, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })).filter((pull) => !team.has(pull.author.login));
+const listArgs = ["pr", "list", "-R", settings.repo, "--state", "all", "--search", `created:>=${settings.since}`, "--limit", String(SEARCH_CAP), "--json", "number,title,author,state"];
+const found = JSON.parse(execFileSync("gh", listArgs, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+if (found.length >= SEARCH_CAP) throw new Error(`GitHub search stopped at ${SEARCH_CAP} pull requests; move "since" in ${SETTINGS_FILE} later or fetch in date windows`);
+const isPerson = (author) => Boolean(author?.login) && !author.is_bot && !author.login.includes("/");
+const pulls = found.filter((pull) => isPerson(pull.author) && !team.has(pull.author.login));
 
+// "fix(cli): …" and "feat!: …" give their prefix; a title with no prefix is "other".
 function pullType(title) {
-  const word = (/^\s*([a-z]+)/i.exec(title)?.[1] ?? "").toLowerCase();
-  if (word.startsWith("feat")) return "feat";
-  if (word.startsWith("fix")) return "fix";
-  return word;
+  const prefix = /^\s*([a-z]+)(?:\([^)]*\))?!?:/i.exec(title)?.[1]?.toLowerCase();
+  if (!prefix) return "other";
+  return TYPE_ALIASES[prefix] ?? prefix;
 }
 
 const pullRequests = pulls
