@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-03",
-  "developers": 223,
-  "raised": 372,
+  "developers": 226,
+  "raised": 378,
   "pullRequests": [
     {
       "user": "anuj-kumary",
@@ -36,7 +36,7 @@
       "pr": 849,
       "title": "Fix/613 llm initialization fallback",
       "status": "open",
-      "type": "fix"
+      "type": "other"
     },
     {
       "user": "anuj-kumary",
@@ -78,7 +78,7 @@
       "pr": 871,
       "title": "Fixed live command queue",
       "status": "merged",
-      "type": "fix"
+      "type": "other"
     },
     {
       "user": "SahilP2321",
@@ -133,13 +133,6 @@
       "user": "Purv-Kabaria",
       "pr": 889,
       "title": "feat(locators): run UiAutomator, predicate and class chain lookups",
-      "status": "open",
-      "type": "feat"
-    },
-    {
-      "user": "arjunkadampatil",
-      "pr": 891,
-      "title": "feat(live): export a session as an ATIF agent trajectory",
       "status": "open",
       "type": "feat"
     },
@@ -305,13 +298,6 @@
       "type": "feat"
     },
     {
-      "user": "SB2318",
-      "pr": 935,
-      "title": "chore: remove verbose debug logging across runtime modules",
-      "status": "open",
-      "type": "chore"
-    },
-    {
       "user": "lazywolf01",
       "pr": 940,
       "title": "ci: add ClusterFuzzLite fuzzing for the expression, locator and CSV readers",
@@ -344,7 +330,7 @@
       "pr": 945,
       "title": "Feat/natural language visual grounding",
       "status": "open",
-      "type": "feat"
+      "type": "other"
     },
     {
       "user": "RajkumarDake",
@@ -462,13 +448,6 @@
       "user": "Rajesh07151",
       "pr": 987,
       "title": "feat(quickstart): add non-interactive mode flags",
-      "status": "open",
-      "type": "feat"
-    },
-    {
-      "user": "Abhishekjha12",
-      "pr": 988,
-      "title": "feat(live): auto-append assert_presence to saved NL modules",
       "status": "open",
       "type": "feat"
     },
@@ -1464,7 +1443,7 @@
       "pr": 1269,
       "title": "Feat/serve caller ownership",
       "status": "open",
-      "type": "feat"
+      "type": "other"
     },
     {
       "user": "22chiragmodh",
@@ -1562,7 +1541,7 @@
       "pr": 1300,
       "title": "Improve element location speed with concurrent strategies",
       "status": "open",
-      "type": "improve"
+      "type": "other"
     },
     {
       "user": "Tushar4059x",
@@ -1604,7 +1583,7 @@
       "pr": 1315,
       "title": "Fix/self heal",
       "status": "open",
-      "type": "fix"
+      "type": "other"
     },
     {
       "user": "Aditya-tec",
@@ -2123,6 +2102,48 @@
       "title": "refactor(runner): derive facade keyword arities dynamically (#484)",
       "status": "open",
       "type": "refactor"
+    },
+    {
+      "user": "Prem790",
+      "pr": 1448,
+      "title": "fix(templatematch): count a row of matches left to right despite a pixel of jitter",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "ShrutiNOVA",
+      "pr": 1449,
+      "title": "feat(errors): link configuration docs from CLI startup and REST errors",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Srijan-Ratrey",
+      "pr": 1452,
+      "title": "test(claude): check the short line anchors in CLAUDE.md",
+      "status": "open",
+      "type": "test"
+    },
+    {
+      "user": "Abhinav-Rao24",
+      "pr": 1453,
+      "title": "fix: let a status-only API check pass without a JSON body",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Aakansha-attoom",
+      "pr": 1455,
+      "title": "fix(configure): read model_fields from the Config class, not the instance",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "rex-123",
+      "pr": 1459,
+      "title": "fix(verifier): wait for an element to reach its state in Is Element",
+      "status": "open",
+      "type": "fix"
     }
   ]
 }
