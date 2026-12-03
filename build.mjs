@@ -242,7 +242,7 @@ const leaderboard = loadLeaderboard();
 const LEADERBOARD_PAGE = {
   path: "leaderboard",
   title: "Optics leaderboard: top contributors",
-  description: "Outside contributors to Optics ranked by the user impact and craft of their merged pull requests.",
+  description: "Optics contributors ranked by the impact and craft of their merged pull requests.",
   body: leaderboardBody(leaderboard),
   head: `<link rel="alternate" type="text/markdown" href="leaderboard.md" title="Optics leaderboard, as Markdown">\n  <link rel="stylesheet" href="leaderboard.css">\n  <script src="leaderboard.js" defer></script>`,
 };
