@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { buildDocs } from "./lib/docs.mjs";
 import { loadProof, proofBand, proofMarkdown } from "./lib/proof.mjs";
 import { releasesBody, releasesMarkdown } from "./lib/releases.mjs";
+import { leaderboardBody, leaderboardMarkdown, loadLeaderboard } from "./lib/leaderboard.mjs";
 import { loadRun, runBody, runCard, runMarkdown } from "./lib/run.mjs";
 import { nested, playTabs, playUrl } from "./lib/play.mjs";
 import { STAR_NOTE, siteFooter } from "./lib/footer.mjs";
@@ -236,6 +237,17 @@ const RELEASES_PAGE = {
 };
 writeFileSync("out/releases.html", render(RELEASES_PAGE, { root: "", home: "./", canonical: `${ORIGIN}/releases` }));
 writeFileSync("out/releases.md", releasesMarkdown(proof, headlines));
+// Contributors ranked by the score of their pull requests, from content/leaderboard.json.
+const leaderboard = loadLeaderboard();
+const LEADERBOARD_PAGE = {
+  path: "leaderboard",
+  title: "Optics leaderboard: top contributors",
+  description: "Contributors to Optics ranked by the score of their pull requests, with each GitHub profile and pull request.",
+  body: leaderboardBody(leaderboard),
+  head: `<link rel="alternate" type="text/markdown" href="leaderboard.md" title="Optics leaderboard, as Markdown">\n  <link rel="stylesheet" href="leaderboard.css">\n  <script src="leaderboard.js" defer></script>`,
+};
+writeFileSync("out/leaderboard.html", render(LEADERBOARD_PAGE, { root: "", home: "./", canonical: `${ORIGIN}/leaderboard` }));
+writeFileSync("out/leaderboard.md", leaderboardMarkdown(leaderboard));
 fill("out/index.html", "<!-- footer -->", footer("", "", true));
 fill("out/index.html", "<!-- run:card -->", `<div class="run-card">${runCard(run)}</div>`);
 const filmChapters = readFileSync("site/media/optics-film-chapters.vtt", "utf8")

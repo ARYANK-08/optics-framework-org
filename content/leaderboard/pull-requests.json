@@ -1,0 +1,2128 @@
+{
+  "updated": "2026-12-03",
+  "developers": 223,
+  "raised": 372,
+  "pullRequests": [
+    {
+      "user": "anuj-kumary",
+      "pr": 831,
+      "title": "feat(serve): require a bearer token when OPTICS_API_TOKEN is set",
+      "status": "merged",
+      "type": "feat"
+    },
+    {
+      "user": "anuj-kumary",
+      "pr": 834,
+      "title": "feat(mcp): require the OPTICS_API_TOKEN bearer token on the http transport",
+      "status": "merged",
+      "type": "feat"
+    },
+    {
+      "user": "flashrod",
+      "pr": 838,
+      "title": "fix(templatematch): make confidence_level 1.0 mean pixel-perfect",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "parthchilwerwar",
+      "pr": 844,
+      "title": "fix: keep screenshots on non-ASCII paths and stop two commands dying on a cp1252 stdout",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Dineshjnld",
+      "pr": 849,
+      "title": "Fix/613 llm initialization fallback",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "anuj-kumary",
+      "pr": 853,
+      "title": "feat(playwright): find, list and read elements inside iframes",
+      "status": "merged",
+      "type": "feat"
+    },
+    {
+      "user": "flashrod",
+      "pr": 858,
+      "title": "fix(templatematch): split confidence_level into corr_threshold and sift_ratio",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Sunil1532",
+      "pr": 867,
+      "title": "feat(keywords): pass or fail biometric prompts on emulators and simulators",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "codedbygo",
+      "pr": 868,
+      "title": "feat(locators): let each platform bring its own lookup into the fallback chain",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "akshit9162",
+      "pr": 870,
+      "title": "feat(agent): trace each agent step with OpenTelemetry",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "0xV0YD",
+      "pr": 871,
+      "title": "Fixed live command queue",
+      "status": "merged",
+      "type": "fix"
+    },
+    {
+      "user": "SahilP2321",
+      "pr": 872,
+      "title": "feat(locators): add platform-native lookups (predicate=, classchain=, uiautomator=)",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "parthchilwerwar",
+      "pr": 875,
+      "title": "fix(csv): keep a param on its own column when a cell before it is empty",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "parshipcy",
+      "pr": 877,
+      "title": "ci(docker): publish release and main images to github container registry",
+      "status": "open",
+      "type": "ci"
+    },
+    {
+      "user": "prathzzzz",
+      "pr": 880,
+      "title": "fix(selenium): press special keys instead of typing the enum",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "vkkumars1",
+      "pr": 882,
+      "title": "feat(output): show how long each step looked with each locate strategy",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 883,
+      "title": "feat(playwright): wait for a page's network response and check its body",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Purv-Kabaria",
+      "pr": 884,
+      "title": "fix(web): list the elements inside open shadow roots",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Purv-Kabaria",
+      "pr": 889,
+      "title": "feat(locators): run UiAutomator, predicate and class chain lookups",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "arjunkadampatil",
+      "pr": 891,
+      "title": "feat(live): export a session as an ATIF agent trajectory",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "haybraham360",
+      "pr": 892,
+      "title": "fix(sdk): give every runner keyword an Optics wrapper that takes its params",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "KPRAHUL1",
+      "pr": 893,
+      "title": "feat(printer): mark AI self-healed keywords in live tree",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Rakshanayak24",
+      "pr": 894,
+      "title": "ci(docker): publish production and unstable images",
+      "status": "open",
+      "type": "ci"
+    },
+    {
+      "user": "srivilliamsai",
+      "pr": 896,
+      "title": "ci(docker): verify and publish API and MCP images",
+      "status": "open",
+      "type": "ci"
+    },
+    {
+      "user": "rahultapase",
+      "pr": 897,
+      "title": "feat(report): write where each keyword's time goes to timing.json",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "SohanKsheersagar",
+      "pr": 901,
+      "title": "ci: run the iOS Appium journey on a simulator",
+      "status": "open",
+      "type": "ci"
+    },
+    {
+      "user": "haybraham360",
+      "pr": 903,
+      "title": "fix(verifier): try every locator of an element when fail is off",
+      "status": "merged",
+      "type": "fix"
+    },
+    {
+      "user": "KPRAHUL1",
+      "pr": 904,
+      "title": "fix(cli): standardize missing enabled engine handling across doctor, generate, and dry_run",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "WachasWps",
+      "pr": 907,
+      "title": "feat(serve): give each caller its own token, sessions and limit",
+      "status": "merged",
+      "type": "feat"
+    },
+    {
+      "user": "Gowri-Arun",
+      "pr": 908,
+      "title": "test(samples): guard against engine-to-extra configuration drift",
+      "status": "open",
+      "type": "test"
+    },
+    {
+      "user": "yuvrajtiwary-bitmesraece",
+      "pr": 910,
+      "title": "test: journeys for image locators, areas of interest, data-driven runs and failure outputs",
+      "status": "open",
+      "type": "test"
+    },
+    {
+      "user": "Harshit2569",
+      "pr": 911,
+      "title": "fix(tests): skip selenium journey when chromedriver path is empty",
+      "status": "merged",
+      "type": "fix"
+    },
+    {
+      "user": "SaudSatopay",
+      "pr": 912,
+      "title": "fix(doctor): warn when another OpenCV build shares cv2 with the headless one",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "SaudSatopay",
+      "pr": 913,
+      "title": "feat(serve,mcp): take a full LLM engine entry from OPTICS_LLM_CONFIG",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Gowri-Arun",
+      "pr": 915,
+      "title": "perf(verifier): skip unnecessary interactive element screenshots",
+      "status": "open",
+      "type": "perf"
+    },
+    {
+      "user": "shivam9089",
+      "pr": 916,
+      "title": "fix(playwright): hide HeadlessChrome from the user agent and client h…",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "SaudSatopay",
+      "pr": 921,
+      "title": "ci: smoke-test the built wheel on bare Linux images",
+      "status": "merged",
+      "type": "ci"
+    },
+    {
+      "user": "SaudSatopay",
+      "pr": 922,
+      "title": "fix(generate): generate a project that has no elements file",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "SaudSatopay",
+      "pr": 923,
+      "title": "fix(mcp): require fastmcp 4 so the screenshot resource keeps image/png",
+      "status": "merged",
+      "type": "fix"
+    },
+    {
+      "user": "SaudSatopay",
+      "pr": 924,
+      "title": "feat(setup): name the engines and packages an install added",
+      "status": "merged",
+      "type": "feat"
+    },
+    {
+      "user": "heyitsgautham",
+      "pr": 927,
+      "title": "feat(keywords): check what the device says with Assert Spoken Text",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "agnij-dutta",
+      "pr": 929,
+      "title": "fix(read-data): return a cell as the text its source holds",
+      "status": "merged",
+      "type": "fix"
+    },
+    {
+      "user": "SohanKsheersagar",
+      "pr": 932,
+      "title": "feat(playwright): apply popup rules to DOM dialogs",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "SB2318",
+      "pr": 935,
+      "title": "chore: remove verbose debug logging across runtime modules",
+      "status": "open",
+      "type": "chore"
+    },
+    {
+      "user": "lazywolf01",
+      "pr": 940,
+      "title": "ci: add ClusterFuzzLite fuzzing for the expression, locator and CSV readers",
+      "status": "open",
+      "type": "ci"
+    },
+    {
+      "user": "Karthikeyareddy183",
+      "pr": 941,
+      "title": "feat(keywords): check what the device says with Assert Spoken Text",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "sartha555k",
+      "pr": 943,
+      "title": "fix(playwright): handle taps on zoomed WebKit pages",
+      "status": "merged",
+      "type": "fix"
+    },
+    {
+      "user": "SB2318",
+      "pr": 944,
+      "title": "fix(selenium): follow newly opened tabs and recover when the active tab closes",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "syedahafsa12",
+      "pr": 945,
+      "title": "Feat/natural language visual grounding",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "RajkumarDake",
+      "pr": 948,
+      "title": "perf(appium): read the page source once per look",
+      "status": "open",
+      "type": "perf"
+    },
+    {
+      "user": "yuvrajtiwary-bitmesraece",
+      "pr": 950,
+      "title": "feat(keywords): add Long Press Element and Drag Element",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Nisarg7823",
+      "pr": 951,
+      "title": "fix(googlevision): send configured language hints and report the text read",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Nisarg7823",
+      "pr": 953,
+      "title": "feat(list): show each keyword's columns in optics list",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "SwastikMethi",
+      "pr": 956,
+      "title": "feat(serve): hand off idle Appium sessions",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 957,
+      "title": "fix(session): flush buffered events at teardown",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "darkdeathoriginal",
+      "pr": 962,
+      "title": "feat(session): add stateless session store and cross-server migration",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 963,
+      "title": "refactor(driver): move live device discovery behind the interface",
+      "status": "open",
+      "type": "refactor"
+    },
+    {
+      "user": "susanth04",
+      "pr": 965,
+      "title": "ci: show test coverage on pull requests",
+      "status": "open",
+      "type": "ci"
+    },
+    {
+      "user": "Chitranshushekhawat",
+      "pr": 972,
+      "title": "fix(serve): report self-heal engine startup failures",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "ProMBZ",
+      "pr": 976,
+      "title": "feat(locator): locate elements by description or reference image",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "xiskg",
+      "pr": 978,
+      "title": "fix(web): stop native dropdown selection when an option is missing",
+      "status": "merged",
+      "type": "fix"
+    },
+    {
+      "user": "diksha-singh-17",
+      "pr": 979,
+      "title": "feat(locators): find Flutter widgets by key, text, semantics label and type",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Asymtode712",
+      "pr": 982,
+      "title": "test: add a journey for the project lifecycle on a real browser",
+      "status": "open",
+      "type": "test"
+    },
+    {
+      "user": "Ash052006",
+      "pr": 984,
+      "title": "feat(serve): implement Layer 1 stateless session layer, SessionStore, and migration endpoints",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "arjunawasthi07",
+      "pr": 985,
+      "title": "refactor(common): extract SessionTemplateResolver and clean up session teardown (#300)",
+      "status": "open",
+      "type": "refactor"
+    },
+    {
+      "user": "Rajesh07151",
+      "pr": 987,
+      "title": "feat(quickstart): add non-interactive mode flags",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Abhishekjha12",
+      "pr": 988,
+      "title": "feat(live): auto-append assert_presence to saved NL modules",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "arpittkhandelwal",
+      "pr": 991,
+      "title": "refactor(locate): deduplicate _strict_element_match across drivers and element sources",
+      "status": "open",
+      "type": "refactor"
+    },
+    {
+      "user": "Sonu0305",
+      "pr": 992,
+      "title": "feat(execute): run one suite on many devices at once",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Ashutoshvashisht007",
+      "pr": 994,
+      "title": "ci(android): run the Messages to Chrome journey on demand",
+      "status": "open",
+      "type": "ci"
+    },
+    {
+      "user": "vpn-cli",
+      "pr": 998,
+      "title": "fix(helper): build pip hints from the running interpreter",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Ayush277",
+      "pr": 1001,
+      "title": "fix(selenium): press an SVG node at a point",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "PiKa919",
+      "pr": 1002,
+      "title": "fix(ocr): read small text on large frames with apple_vision",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "PiKa919",
+      "pr": 1003,
+      "title": "fix(templatematch): reject matches whose colours differ from the template",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "PiKa919",
+      "pr": 1004,
+      "title": "fix(selenium): click OCR and image matches where they are drawn",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "dikshant182004",
+      "pr": 1005,
+      "title": "fix(api): mask secrets in API logs and HAR artefacts",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 1006,
+      "title": "feat(live): switch Appium sessions across mobile platforms",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "kunalgoesbyken",
+      "pr": 1009,
+      "title": "fix(serve): pass an omitted optional param as None, not the string \"None\"",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "kunalgoesbyken",
+      "pr": 1010,
+      "title": "fix(verifier): stop is_element visible/invisible from passing on a dead session",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "22chiragmodh",
+      "pr": 1011,
+      "title": "fix(api): check a response against its json_schema",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "devhimanshuhc",
+      "pr": 1012,
+      "title": "feat: read and set the clipboard in web sessions (Playwright and Selenium)",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Vedant817",
+      "pr": 1013,
+      "title": "feat(ble): handle popup rules from OCR rows",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "darved2305",
+      "pr": 1016,
+      "title": "feat(execute): run one suite on several devices at once",
+      "status": "merged",
+      "type": "feat"
+    },
+    {
+      "user": "Ayush277",
+      "pr": 1019,
+      "title": "fix(web): clip a positioned element only by the ancestors that contain it",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "vinay7376",
+      "pr": 1020,
+      "title": "fix(verifier): check every locator in Validate Screen and Is Element",
+      "status": "merged",
+      "type": "fix"
+    },
+    {
+      "user": "Ayush277",
+      "pr": 1021,
+      "title": "feat(selenium): apply popup rules to web pages",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "haybraham360",
+      "pr": 1023,
+      "title": "fix(junit): write the report when a step's text holds characters XML cannot",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 1024,
+      "title": "fix(api): honor request settings and report assertion errors",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 1025,
+      "title": "fix(ocr): prefer higher-confidence Pytesseract matches",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "ParasChavan02",
+      "pr": 1026,
+      "title": "fix(playwright): stabilize zoomed WebKit taps and extract hit-test JS",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 1029,
+      "title": "fix(api): accept status-only responses without JSON",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 1030,
+      "title": "fix(api): run JSONPath assertions on null responses",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 1032,
+      "title": "fix(generate): resolve runtime variables in generated suites",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "IronSyd",
+      "pr": 1033,
+      "title": "fix(generate): read combined YAML project sections",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "atharvajagtap112",
+      "pr": 1035,
+      "title": "fix(verifier): let Is Element tell a shown element from one only in the page",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "vinay7376",
+      "pr": 1037,
+      "title": "fix(generate): redact secret capabilities and expand env vars at runtime",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "pra2107tham",
+      "pr": 1039,
+      "title": "fix(verifier): check all visible markers in the same poll",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "moah0911",
+      "pr": 1048,
+      "title": "fix(runner): refuse in dry_run what a run would refuse",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "premithach",
+      "pr": 1049,
+      "title": "ci: add Android emulator Appium integration job",
+      "status": "open",
+      "type": "ci"
+    },
+    {
+      "user": "vinay7376",
+      "pr": 1050,
+      "title": "fix(drivers): raise E0105 and report unsupported for unimplemented web driver actions",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Ayush277",
+      "pr": 1051,
+      "title": "fix(playwright): report a lost remote browser as a dead session",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "moah0911",
+      "pr": 1053,
+      "title": "fix(verifier): assert a native class locator instead of dropping it",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "grvd5678",
+      "pr": 1057,
+      "title": "perf(templatematch): cache decoded templates and derived features",
+      "status": "open",
+      "type": "perf"
+    },
+    {
+      "user": "Vinciarya",
+      "pr": 1059,
+      "title": "fix(devcontainer): build on python:3-3.12-bookworm and match CI's test setup",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 1060,
+      "title": "feat(playwright): retain traces for failed browser runs",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "ahamed-ali-git",
+      "pr": 1061,
+      "title": "refactor(common): isolate factory registries and consolidate element-source resolution",
+      "status": "open",
+      "type": "refactor"
+    },
+    {
+      "user": "SAIF879",
+      "pr": 1062,
+      "title": "feat(keywords): add Rotate Device and Send App To Background",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1065,
+      "title": "fix: create the configured execution output directory",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "SravanthiRavulakolla",
+      "pr": 1066,
+      "title": "fix(ocr): enable Google Vision confidence scores and rank matches by confidence",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1068,
+      "title": "fix(report): count on-screen errors as one failed test case",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1071,
+      "title": "fix(live): keep saved elements in the existing CSV columns",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1072,
+      "title": "fix(cli): discover project CSV files with quoted headers",
+      "status": "merged",
+      "type": "fix"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1076,
+      "title": "fix(runner): detect final-screen errors consistently",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1077,
+      "title": "fix(sdk): resolve values when loading configuration files",
+      "status": "merged",
+      "type": "fix"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1079,
+      "title": "fix(generate): include configured engine dependencies",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1081,
+      "title": "fix(doctor): check the configured Playwright browser",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "virtuoso-04",
+      "pr": 1083,
+      "title": "refactor: consolidate live TUI on Textual and drop prompt_toolkit",
+      "status": "open",
+      "type": "refactor"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1085,
+      "title": "fix(generate): preserve setup and teardown in pytest exports",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1087,
+      "title": "fix(report): keep logs and JUnit reports from simultaneous sessions",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1089,
+      "title": "fix(execute): allow available backup drivers at startup",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "dewangshree",
+      "pr": 1090,
+      "title": "fix(api): refuse an API file field that Optics does not use, before any request",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "darved2305",
+      "pr": 1091,
+      "title": "fix(execute): stop each device of a pool over a pipe of its own, and run --on on Windows",
+      "status": "merged",
+      "type": "fix"
+    },
+    {
+      "user": "smitshah2253",
+      "pr": 1094,
+      "title": "refactor(runner): unify TestRunner and PytestRunner execution pipeline",
+      "status": "open",
+      "type": "refactor"
+    },
+    {
+      "user": "Prem790",
+      "pr": 1095,
+      "title": "fix(serve): keep templates whose names sanitize alike in separate files",
+      "status": "merged",
+      "type": "fix"
+    },
+    {
+      "user": "Jadessu",
+      "pr": 1099,
+      "title": "fix(live): save a value typed into an ordinary field as typed",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "httpsyash",
+      "pr": 1100,
+      "title": "fix(serve): load project_path config.yaml and layer request overrides",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "httpsyash",
+      "pr": 1102,
+      "title": "fix(appium): match Android hint attribute for text locators and compact labels",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "httpsyash",
+      "pr": 1104,
+      "title": "fix(generate): align Optics facade parameters and map API parameter aliases",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Samurai007AK",
+      "pr": 1106,
+      "title": "fix(flow): refuse a date that Date Evaluate can read two ways",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "SankalpSamarth",
+      "pr": 1108,
+      "title": "fix(selenium): preserve Firefox options and verify browser journeys in CI",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "MaruthiSarathChandra",
+      "pr": 1109,
+      "title": "fix: create configured execution output directory (#1047)",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "sarcasticpanda",
+      "pr": 1111,
+      "title": "test(playwright): cover window switching across browser engines",
+      "status": "merged",
+      "type": "test"
+    },
+    {
+      "user": "Rahul15205",
+      "pr": 1113,
+      "title": "fix(verifier): match a non-breaking space in Assert Text as text locators do",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "abdulhajees",
+      "pr": 1118,
+      "title": "feat(serve): implement stateless session layer and Appium migration",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "pranavkrishnadanda",
+      "pr": 1119,
+      "title": "test: pin the act-once rules of a located step",
+      "status": "open",
+      "type": "test"
+    },
+    {
+      "user": "pranavkrishnadanda",
+      "pr": 1120,
+      "title": "perf(locate): read text by OCR while a web lookup polls for it",
+      "status": "merged",
+      "type": "perf"
+    },
+    {
+      "user": "sarcasticpanda",
+      "pr": 1122,
+      "title": "fix(flow): group each Read Data filter clause",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1124,
+      "title": "fix(cli): complete project directories in Bash and Zsh",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1126,
+      "title": "fix(generate): preserve Robot Framework setup and teardown",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1128,
+      "title": "fix(project): read uppercase project file extensions consistently",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1130,
+      "title": "fix(runner): isolate native pytest collection from parent projects",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "RobinaMirbahar",
+      "pr": 1132,
+      "title": "feat(keywords): add Enroll Biometrics and Answer Biometric Prompt",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Vedant817",
+      "pr": 1133,
+      "title": "fix(ocr): bound Apple Vision text lookups",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 1137,
+      "title": "fix(api): mask the secrets Invoke API learns in every log and report",
+      "status": "merged",
+      "type": "fix"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 1138,
+      "title": "fix(api): fail an extract that matches nothing, and drop a failed call's values",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "sarcasticpanda",
+      "pr": 1141,
+      "title": "fix(flow): preserve semicolons in quoted data filters",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "arpitkjaiswal",
+      "pr": 1146,
+      "title": "fix(playwright): scroll element containers on the requested axis",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "sarcasticpanda",
+      "pr": 1147,
+      "title": "ci: report dry-run performance changes on pull requests",
+      "status": "open",
+      "type": "ci"
+    },
+    {
+      "user": "yogesh16singh",
+      "pr": 1151,
+      "title": "feat(serve): keep a serializable recipe beside each live session",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Shalini-190",
+      "pr": 1155,
+      "title": "fix(read-data): handle quotes, escaping, and select columns in query variables",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Shalini-190",
+      "pr": 1156,
+      "title": "fix(serve): return masked page source string in workspace stream",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Vedant817",
+      "pr": 1159,
+      "title": "fix(sources): roll back partially initialized element sources",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "HimanshuMahto",
+      "pr": 1160,
+      "title": "fix(execute): warn when a config.yaml is skipped for missing sources",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Shalini-190",
+      "pr": 1161,
+      "title": "fix(runner): unescape literal variable references in named parameters and dry-run",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Shalini-190",
+      "pr": 1162,
+      "title": "fix: specify explicit UTF-8 encoding for file I/O and setup subprocesses",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Shalini-190",
+      "pr": 1164,
+      "title": "fix(appium): store UIHelper parsed tree and root per thread",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Shalini-190",
+      "pr": 1165,
+      "title": "fix(serve): validate single-key source objects with E0501",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "OMGITCODE",
+      "pr": 1166,
+      "title": "fix(generate): run Invoke API in exported pytest and Robot suites",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Chitrangana10",
+      "pr": 1168,
+      "title": "fix: create and validate configured execution output directories",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "sanusinha65",
+      "pr": 1172,
+      "title": "feat(api): wait until an API response matches",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "GaneshBamalwa",
+      "pr": 1173,
+      "title": "feat(serve): per-caller tokens, session ownership and usage limits",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "PatelDev48",
+      "pr": 1174,
+      "title": "fix: read the event attributes JSON as UTF-8",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Vishdarkbright21",
+      "pr": 1176,
+      "title": "fix(runner): unescape literal variable references in named parameters",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Mayank21222",
+      "pr": 1177,
+      "title": "test: add a journey for strict element matching",
+      "status": "merged",
+      "type": "test"
+    },
+    {
+      "user": "nilaysrivastava",
+      "pr": 1181,
+      "title": "test: press and assert canvas-drawn text through OCR on every OS",
+      "status": "open",
+      "type": "test"
+    },
+    {
+      "user": "nilaysrivastava",
+      "pr": 1182,
+      "title": "fix(ocr): refuse apple_vision languages that Vision cannot read",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "surajbhanjani",
+      "pr": 1184,
+      "title": "fix(runner): read a YAML section under every key that sorts the file there",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Parthiban1805",
+      "pr": 1187,
+      "title": "fix(elementsources): keep each thread's page read apart",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 1190,
+      "title": "feat(dry-run): refuse an Invoke API id that names no defined API",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Midhun7777",
+      "pr": 1191,
+      "title": "feat(serve): multi-caller auth, session isolation, and per-caller limits",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Vishdarkbright21",
+      "pr": 1192,
+      "title": "fix(serve): reject empty and multi-key source entries",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 1193,
+      "title": "fix(live): call a project's APIs in optics live",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "OnHighEngineer",
+      "pr": 1197,
+      "title": "fix(flow): keep a JSON list whole in Run Loop when a value has a pipe",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "haybraham360",
+      "pr": 1199,
+      "title": "fix(actions): press the shown locator when Detect And Press gets a | list",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "suryanaidu048",
+      "pr": 1200,
+      "title": "feat: add Drag, Long Press and Pinch gestures",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Pr1ncePS2002",
+      "pr": 1206,
+      "title": "feat(serve): readiness probe, session limit and graceful drain",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Pr1ncePS2002",
+      "pr": 1207,
+      "title": "feat(serve): Prometheus metrics at /metrics",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Pr1ncePS2002",
+      "pr": 1208,
+      "title": "feat(drivers): declare session reattach; Appium attaches strictly",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Siva-2517",
+      "pr": 1209,
+      "title": "fix: handle Windows encoding in setup and generated tests",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "nishant-uxs",
+      "pr": 1213,
+      "title": "fix(live): refuse module names that sanitize would silently change",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "hopstreax",
+      "pr": 1216,
+      "title": "fix(security): redact credentials in API logs and HAR files",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "jayavarsan-r",
+      "pr": 1217,
+      "title": "fix(flow): stop a module that runs itself again at 50 levels",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Siddanagowda",
+      "pr": 1218,
+      "title": "feat(network): add shared network capture and Wait For Response keyword",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "flashrod",
+      "pr": 1220,
+      "title": "fix(junit): mask a session's secrets in the report whatever task writes it",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Pr1ncePS2002",
+      "pr": 1224,
+      "title": "fix(events): keep the event processor on the run's own loop and stop it on a failed queue",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Purv-Kabaria",
+      "pr": 1225,
+      "title": "fix(elements): read a filter_config string as a list of filter types",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "wuvoppai",
+      "pr": 1228,
+      "title": "fix: preserve empty CSV module parameters",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Tushar4059x",
+      "pr": 1229,
+      "title": "test: replay a live browser recording",
+      "status": "open",
+      "type": "test"
+    },
+    {
+      "user": "Susil-commits",
+      "pr": 1234,
+      "title": "fix(output): keep a non-breaking space visible in plain failure messages",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "prabal-goyal",
+      "pr": 1235,
+      "title": "fix(serve): refuse a source entry that does not name exactly one source",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "AnkitJhadev",
+      "pr": 1238,
+      "title": "fix(init): refuse --force on the folder optics init runs in",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "bobby-nandigam",
+      "pr": 1239,
+      "title": "fix(locators): classify web locator prefixes as CSS so OCR stops reading them literally",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Tushar4059x",
+      "pr": 1240,
+      "title": "fix(selenium): find elements inside open shadow roots",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "anveshamittal",
+      "pr": 1243,
+      "title": "fix(actions): refuse unknown scroll and swipe directions",
+      "status": "merged",
+      "type": "fix"
+    },
+    {
+      "user": "111vandit111",
+      "pr": 1244,
+      "title": "feat(gestures): add Long Press Element, Drag From Element and Pinch Element",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "nikkkhil2935",
+      "pr": 1245,
+      "title": "ci: generate coverage report and build dev Docker images",
+      "status": "open",
+      "type": "ci"
+    },
+    {
+      "user": "AnkitJhadev",
+      "pr": 1247,
+      "title": "fix(doctor): warn about a config.yaml key that Optics ignores",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "chaitanya938",
+      "pr": 1248,
+      "title": "fix: unescape literal variables in named parameters",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Gauravtiwari31",
+      "pr": 1249,
+      "title": "fix(logging): mask a secret where page sources, JSON and URLs escape it",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Nikkhil5",
+      "pr": 1253,
+      "title": "feat: add OpenTelemetry tracing for AgentSession (#857)",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "ketan-2905",
+      "pr": 1256,
+      "title": "fix(flow): read a variable whose name is written with spaces in Evaluate",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Mudabbirarafat",
+      "pr": 1257,
+      "title": "test: cover clearing a password field in a real browser",
+      "status": "open",
+      "type": "test"
+    },
+    {
+      "user": "ketan-2905",
+      "pr": 1259,
+      "title": "fix(appium): start an element swipe at the element's centre",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "ketan-2905",
+      "pr": 1261,
+      "title": "fix(text-match): resolve right-to-left levels by UAX #9",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "DrishyaShah",
+      "pr": 1263,
+      "title": "fix(runner): preserve named argument locator fallbacks",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Rudrasharma214",
+      "pr": 1264,
+      "title": "fix(serve): isolate request template_images per request via ContextVar",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "tarunagnihotri534",
+      "pr": 1265,
+      "title": "fix: fail non-zero on malformed YAML and NUL CSV; keep JUnit XML valid (#1252)",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "cherie-dips",
+      "pr": 1267,
+      "title": "fix(generate): keep one session for a Robot export and run its setup and teardown cases",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "valayash",
+      "pr": 1269,
+      "title": "Feat/serve caller ownership",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "22chiragmodh",
+      "pr": 1271,
+      "title": "feat(api): fail an API call that answers slower than its max_ms",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Abhinav-Rao24",
+      "pr": 1273,
+      "title": "ci: fuzz the CSV and YAML step readers with ClusterFuzzLite",
+      "status": "open",
+      "type": "ci"
+    },
+    {
+      "user": "SyedShahmeerAli12",
+      "pr": 1276,
+      "title": "ci: run the Android app-to-browser journey on an emulator",
+      "status": "open",
+      "type": "ci"
+    },
+    {
+      "user": "yashgoel1331",
+      "pr": 1277,
+      "title": "fix(report): add opt-in CI-compatible JUnit output",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Mayank21222",
+      "pr": 1282,
+      "title": "fix(runner): report a failed pytest run instead of raising E0701",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 1284,
+      "title": "fix(api): let a JSONPath condition name JSON's true, false and null",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "surajbhanjani",
+      "pr": 1287,
+      "title": "fix(runner): fail a test case step that names a keyword, not a module",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "deepthiduddupudi31",
+      "pr": 1288,
+      "title": "feat(serve): migrate idle Appium sessions",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "surajbhanjani",
+      "pr": 1289,
+      "title": "fix(selenium): stop matching plain text against HTML tag names",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Rudrasharma214",
+      "pr": 1293,
+      "title": "fix(flow): raise E0403 when negated condition fails to evaluate",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Mayank21222",
+      "pr": 1295,
+      "title": "test: add a journey for the pytest runner",
+      "status": "open",
+      "type": "test"
+    },
+    {
+      "user": "kartikeya1213",
+      "pr": 1296,
+      "title": "fix(playwright): record the event of every action that takes event_name",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Rudrasharma214",
+      "pr": 1299,
+      "title": "fix(flow): bind variables in Evaluate instead of interpolating values as code",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "axansoni",
+      "pr": 1300,
+      "title": "Improve element location speed with concurrent strategies",
+      "status": "open",
+      "type": "improve"
+    },
+    {
+      "user": "Tushar4059x",
+      "pr": 1305,
+      "title": "fix(selenium): type into the field a caption or label names",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Mayank21222",
+      "pr": 1310,
+      "title": "ci: run every device journey on a virtual device",
+      "status": "open",
+      "type": "ci"
+    },
+    {
+      "user": "Tushar4059x",
+      "pr": 1311,
+      "title": "fix: navigate an open Selenium session to the URL Launch App is given",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "pranshul30",
+      "pr": 1313,
+      "title": "test(mcp): isolate PATH when Claude is unavailable",
+      "status": "open",
+      "type": "test"
+    },
+    {
+      "user": "SyntaxSphinx",
+      "pr": 1314,
+      "title": "fix(environment): avoid misdetecting pip venvs as poetry environments",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "pranshul30",
+      "pr": 1315,
+      "title": "Fix/self heal",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Aditya-tec",
+      "pr": 1316,
+      "title": "fix(event-sdk): wire event_sdk onto ActionKeyword and AppManagement",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "mudasirhayat",
+      "pr": 1317,
+      "title": "fix(tests): give the no-claude install test a PATH with no claude",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "csy20",
+      "pr": 1318,
+      "title": "feat: let each driver register its platform locators",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "vaibhavdabas16",
+      "pr": 1320,
+      "title": "fix(execute): give each device of a pool its own json_path and log_path",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "vaibhavdabas16",
+      "pr": 1322,
+      "title": "fix(logging): create the folder of log_path before opening the log file",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "mudasirhayat",
+      "pr": 1324,
+      "title": "test(expression): refuse a huge condition by its part count, not the parser's recursion",
+      "status": "open",
+      "type": "test"
+    },
+    {
+      "user": "debuJan",
+      "pr": 1326,
+      "title": "fix(common): sanitise screenshot filenames and log failed writes",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Aditya-tec",
+      "pr": 1328,
+      "title": "fix(cli): show OpticsError from generate as Cannot start, not Unexpected",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Razepriv",
+      "pr": 1330,
+      "title": "feat(bench): score each OCR engine on a project's own screens",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "favzqn",
+      "pr": 1331,
+      "title": "fix(actions): refuse a Sleep duration that is not a whole number of seconds",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "AksharaJTW",
+      "pr": 1333,
+      "title": "fix(keywords): refuse an unusable Sleep duration with E0403",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "HoneyTyagii",
+      "pr": 1334,
+      "title": "fix(flow_control): keep stored values numeric inside conditions",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "athul-22",
+      "pr": 1335,
+      "title": "build(deps): bump opentelemetry-api to 1.45.3 (CVE-2026-126360)",
+      "status": "open",
+      "type": "build"
+    },
+    {
+      "user": "athul-22",
+      "pr": 1336,
+      "title": "ci(sonar): read-only token and non-persisted checkout credentials",
+      "status": "open",
+      "type": "ci"
+    },
+    {
+      "user": "AHILL-0121",
+      "pr": 1338,
+      "title": "fix(verifier): refuse a timeout that is not whole seconds instead of crashing or skipping the step",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "anuj-kumary",
+      "pr": 1339,
+      "title": "fix(flow): read a stored value inside a Condition as it reads on its own",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Abhinav-Rao24",
+      "pr": 1341,
+      "title": "fix: refuse a non-numeric or negative index instead of crashing or picking the wrong match",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "swami1302",
+      "pr": 1342,
+      "title": "fix(selenium): report a failed script as E0401",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Parthiban1805",
+      "pr": 1345,
+      "title": "fix(report): mask secrets in interactable_elements.json",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Abhinav-Rao24",
+      "pr": 1347,
+      "title": "fix: wrap a throwing Appium script as E0401 instead of a raw driver error",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "prachi7104",
+      "pr": 1348,
+      "title": "fix(templates): preserve source template resolution and generated-suite parity",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Keerthivarman316",
+      "pr": 1352,
+      "title": "fix(cli): keep each line of the Cannot start panel whole in a log",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 1353,
+      "title": "fix(report): fail the CLI when JUnit cannot be written",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "harshaljanjani",
+      "pr": 1355,
+      "title": "fix(runner): Keep a YAML suite's values as the text written",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "SudarshanProCoder",
+      "pr": 1356,
+      "title": "fix(runner): fail a test step that names a keyword instead of a module",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "umeshteja16",
+      "pr": 1357,
+      "title": "feat: benchmark element lookup latency and CPU cost",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Tejas-raghu",
+      "pr": 1359,
+      "title": "fix(read-data): read a JSON object with a list field as one row",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Ayush-2-singh",
+      "pr": 1361,
+      "title": "fix(api): let a status-only check pass without a body",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "shakeel-akthar",
+      "pr": 1362,
+      "title": "test: scroll a lazy-loading feed until a post appears in a real browser",
+      "status": "open",
+      "type": "test"
+    },
+    {
+      "user": "SarthakPatil18",
+      "pr": 1363,
+      "title": "fix(selenium): fail a throwing Execute Script as E0401, the WebDriver error as its cause",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "shakeel-akthar",
+      "pr": 1366,
+      "title": "fix(appium): honour index for XPath locators in both Appium element sources",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "SarthakPatil18",
+      "pr": 1367,
+      "title": "fix(selenium): warn when a locator matches several elements",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "SudarshanProCoder",
+      "pr": 1370,
+      "title": "fix(action-keyword): honour repeat count when pressing coordinates",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Pulkit7070",
+      "pr": 1372,
+      "title": "test(playwright): cover clearing and refilling a field",
+      "status": "open",
+      "type": "test"
+    },
+    {
+      "user": "Pulkit7070",
+      "pr": 1373,
+      "title": "test(playwright): verify checkbox toggling",
+      "status": "open",
+      "type": "test"
+    },
+    {
+      "user": "Brijesh206",
+      "pr": 1374,
+      "title": "fix(api): record each redirect exchange in HAR",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "yashgoel1331",
+      "pr": 1375,
+      "title": "fix(playwright): read the current selection of dropdown options",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "addu2612",
+      "pr": 1377,
+      "title": "fix(dry-run): report missing flow-control module targets",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "ramritheesh",
+      "pr": 1378,
+      "title": "test(sdk): cover error definitions and screen error detection",
+      "status": "open",
+      "type": "test"
+    },
+    {
+      "user": "Tushar4059x",
+      "pr": 1379,
+      "title": "fix(selenium): say when a stored script lacks a return",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "vaibahvverma",
+      "pr": 1380,
+      "title": "fix(selenium): navigate an open session to the URL Launch App is given",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "MEGH06",
+      "pr": 1381,
+      "title": "feat(serve): share sessions between servers through one store",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "sonambharti",
+      "pr": 1382,
+      "title": "perf(actions): press the locator Detect And Press's check saw, with no second look",
+      "status": "open",
+      "type": "perf"
+    },
+    {
+      "user": "Pranjulchaurasiya",
+      "pr": 1383,
+      "title": "feat(audio): add audio capture sources, local STT engines, and Assert Audio verification",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "tsj2003",
+      "pr": 1384,
+      "title": "feat(serve): move an idle session between independent servers",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "LycanAlan",
+      "pr": 1386,
+      "title": "fix(actions): scroll until an element is on the screen, not only in the page",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "LycanAlan",
+      "pr": 1388,
+      "title": "fix(web): read a select's text as the option the user sees",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Waqas01CP",
+      "pr": 1391,
+      "title": "feat(llm): cap the pixels of images sent to a model",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "chandanitech25-tech",
+      "pr": 1392,
+      "title": "feat(generate): support literal Execute Module calls in pytest and Robot exports",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "roshanshetty271",
+      "pr": 1394,
+      "title": "ci: run the Android journeys on an emulator on demand",
+      "status": "open",
+      "type": "ci"
+    },
+    {
+      "user": "roshanshetty271",
+      "pr": 1395,
+      "title": "fix(appium_web): uncover a target Android's late keyboard will cover",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "pranavkrishnadanda",
+      "pr": 1402,
+      "title": "test: make the session-end probe test deterministic",
+      "status": "open",
+      "type": "test"
+    },
+    {
+      "user": "devhimanshuhc",
+      "pr": 1404,
+      "title": "fix(read-data): compare a column with a number literal as numbers",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "anuj-kumary",
+      "pr": 1407,
+      "title": "fix(playwright): find nothing visible through a frame= step to a hidden iframe",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 1409,
+      "title": "fix(api): send an API file's body and header values as the file writes them",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "anuj-kumary",
+      "pr": 1410,
+      "title": "fix(session): free a finished session's engines when the session ends",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "debuJan",
+      "pr": 1411,
+      "title": "fix(cli): make stdout survive non-UTF-8 encodings",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "surendra902",
+      "pr": 1412,
+      "title": "fix(runner): record self-healed steps in pytest reports",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "sohammishra864-wq",
+      "pr": 1414,
+      "title": "docs: install the CI extras in the dev setup so pytest can collect",
+      "status": "open",
+      "type": "docs"
+    },
+    {
+      "user": "anuj-kumary",
+      "pr": 1417,
+      "title": "fix(dry-run): fail the module when one of its steps fails",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "WARDHAN10",
+      "pr": 1418,
+      "title": "fix(report): mask secrets in interactable elements",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "LLawliet2028",
+      "pr": 1419,
+      "title": "fix(har): keep earlier entries when whitespace around the HAR trailer changes",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "hopstreax",
+      "pr": 1421,
+      "title": "fix(logging): isolate session handlers and clean up lifecycle",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "ShrutiNOVA",
+      "pr": 1424,
+      "title": "fix(ocr): require whole-word matches during web polling",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "maheshkatyayan",
+      "pr": 1426,
+      "title": "feat(serve): share sessions between workers through a session store",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "himanshuuyadav",
+      "pr": 1432,
+      "title": "feat(actions): add Set Clipboard Text and Get Clipboard Text keywords",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Shivanshu-Jha",
+      "pr": 1435,
+      "title": "test: guard sample template engine extras",
+      "status": "open",
+      "type": "test"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 1438,
+      "title": "fix(api): share the secret rules, mask every secret as logs escape it, and narrow a secret extract's object",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Paraass",
+      "pr": 1439,
+      "title": "fix(playwright): target plaintext-only editors",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Abhinav-Rao24",
+      "pr": 1441,
+      "title": "ci: show the slowest tests on pull requests",
+      "status": "open",
+      "type": "ci"
+    },
+    {
+      "user": "archiep867-sys",
+      "pr": 1442,
+      "title": "feat: add MCP session suite export",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "CharanKairoju",
+      "pr": 1443,
+      "title": "feat: platform-native locators — Android UIAutomator + iOS NSPredicate/ClassChain",
+      "status": "open",
+      "type": "feat"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 1444,
+      "title": "fix(verifier): look up a class locator in an assertion, and remove the branch no lookup reaches",
+      "status": "open",
+      "type": "fix"
+    },
+    {
+      "user": "Shivanshu-Jha",
+      "pr": 1446,
+      "title": "refactor(runner): derive facade keyword arities dynamically (#484)",
+      "status": "open",
+      "type": "refactor"
+    }
+  ]
+}

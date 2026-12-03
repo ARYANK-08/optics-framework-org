@@ -1,0 +1,22 @@
+{
+  "repo": "mozarkai/optics-framework",
+  "since": "2026-12-01T05:30:00Z",
+  "team": [
+    "chinmayajha",
+    "kun-codes"
+  ],
+  "points": {
+    "status": {
+      "merged": 100,
+      "open": 25
+    },
+    "type": {
+      "feat": 50,
+      "perf": 40,
+      "fix": 30,
+      "test": 20
+    },
+    "otherType": 10
+  },
+  "pageSize": 10
+}
