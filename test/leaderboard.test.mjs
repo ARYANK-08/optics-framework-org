@@ -34,11 +34,11 @@ test("contributors are ranked by their total score and equal scores share a rank
   }
 });
 
-test("the leaderboard page links each pull request in a new tab and loads only local avatars", () => {
+test("the leaderboard page links each pull request in a new tab and shows no images", () => {
   const html = read("leaderboard.html");
   const pullLinks = [...html.matchAll(/<a [^>]*href="https:\/\/github\.com\/[^"]+\/pull\/\d+"[^>]*>/g)].map(([tag]) => tag);
   assert.equal(pullLinks.length, data.pullRequests.length);
   for (const tag of pullLinks) assert.match(tag, /target="_blank" rel="noopener"/);
-  for (const [, src] of html.matchAll(/<img src="([^"]+)"/g)) assert.match(src, /^media\/avatars\//);
+  assert.doesNotMatch(html, /<img /);
   assert.match(html, new RegExp(`data-page-size="${settings.pageSize}"`));
 });

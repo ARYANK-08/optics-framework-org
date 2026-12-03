@@ -10,7 +10,6 @@
     "test": "node build.mjs && node --test --test-concurrency=1 test/*.test.mjs",
     "stats": "node scripts/stats.mjs",
     "proof": "node scripts/proof.mjs",
-    "avatars": "node scripts/avatars.mjs",
     "leaderboard": "node scripts/leaderboard.mjs"
   }
 }
