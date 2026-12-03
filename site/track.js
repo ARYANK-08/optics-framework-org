@@ -105,11 +105,22 @@
   on(searchInput, "input", function () { clearTimeout(searchTimer); searchTimer = setTimeout(searched, 1200); });
   on(search, "close", searched);
 
+  // ---- leaderboard search: the username or PR number once typing pauses, and how many rows matched ----
+  var board = document.querySelector(".lb-search"), boardTimer = null, lastBoardQuery = "";
+  function boardSearched() {
+    clearTimeout(boardTimer);
+    var q = board.value.trim().slice(0, 80);
+    var table = document.querySelector(".lb-table");
+    if (q && q !== lastBoardQuery) { lastBoardQuery = q; track("search", q, Number(table && table.dataset.matches) || 0); }
+  }
+  on(board, "input", function () { clearTimeout(boardTimer); boardTimer = setTimeout(boardSearched, 1200); });
+  on(board, "change", boardSearched);
+
   // ---- clicks ------------------------------------------------------------------------
   var REGIONS = [
     ["toc", ".toc"], ["pager", ".pager"], ["search", ".search-results"], ["sidebar", ".sidebar"], ["crumbs", ".crumbs"],
     ["page-actions", ".page-actions"], ["edit", ".doc-edit"], ["helpful", ".helpful"], ["header", "header"],
-    ["footer", "footer"], ["cards", ".cards"], ["blog", ".blog-feed"], ["content", "main"],
+    ["footer", "footer"], ["cards", ".cards"], ["blog", ".blog-feed"], ["leaderboard", ".lb"], ["content", "main"],
   ];
   var region = function (el) {
     for (var i = 0; i < REGIONS.length; i++) if (el.closest(REGIONS[i][1])) return REGIONS[i][0];

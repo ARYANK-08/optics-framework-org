@@ -42,3 +42,12 @@ test("the leaderboard page links each pull request in a new tab and shows no ima
   assert.doesNotMatch(html, /<img /);
   assert.match(html, new RegExp(`data-page-size="${settings.pageSize}"`));
 });
+
+test("each leaderboard row is searchable by username and pull request number, and track.js reports the search", () => {
+  const html = read("leaderboard.html");
+  assert.match(html, /<input class="lb-search" type="search"/);
+  const rows = [...html.matchAll(/<tr data-search="([^"]*)"/g)].map(([, text]) => text);
+  assert.equal(rows.length, new Set(data.pullRequests.map((pull) => pull.user)).size);
+  for (const pull of data.pullRequests) assert.ok(rows.some((text) => text.split(" ").includes(String(pull.pr)) && text.startsWith(pull.user.toLowerCase())), `#${pull.pr} is not searchable`);
+  assert.match(readFileSync("site/track.js", "utf8"), /querySelector\(".lb-search"\)[\s\S]*track\("search"/);
+});

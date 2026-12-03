@@ -52,6 +52,7 @@ async function collect() {
 // that ran the site's script, so headless scrapers and crawlers are already left out.
 const people = `FROM events WHERE day >= '${since}' AND client = 'browser'`;
 const hits = `FROM hits WHERE day >= '${since}'`;
+const leaderboard = `path LIKE '%/leaderboard'`;
 const TABLES = [
   ["Overview", `SELECT COUNT(DISTINCT visit) AS visits, SUM(name = 'view') AS page_views, ROUND(1.0 * SUM(name = 'view') / MAX(COUNT(DISTINCT visit), 1), 1) AS pages_per_visit, COUNT(DISTINCT CASE WHEN name = 'copy' AND ${INSTALL_COPY} THEN visit END) AS visits_copying_install, COUNT(DISTINCT CASE WHEN path LIKE '%/docs/%' AND name = 'view' THEN visit END) AS visits_reading_docs ${people}`],
   ["By day", `SELECT day, COUNT(DISTINCT visit) AS visits, SUM(name = 'view') AS views, SUM(name = 'copy' AND ${INSTALL_COPY}) AS install_copies, SUM(name = 'search') AS searches ${people} GROUP BY day ORDER BY day`],
@@ -73,8 +74,11 @@ const TABLES = [
   ["Homepage sections reached", `SELECT target AS section, COUNT(DISTINCT visit) AS visits ${people} AND name = 'section' AND path = '/' GROUP BY target ORDER BY visits DESC`],
   ["Copied", `SELECT target, COUNT(*) AS copies, COUNT(DISTINCT visit) AS visits ${people} AND name = 'copy' GROUP BY target ORDER BY copies DESC LIMIT 30`],
   ["Tabs picked", `SELECT target AS tab, COUNT(*) AS picks ${people} AND name = 'tab' GROUP BY target ORDER BY picks DESC`],
-  ["Docs searches", `SELECT target AS query, COUNT(*) AS searches, MIN(value) AS results ${people} AND name = 'search' GROUP BY target ORDER BY searches DESC LIMIT 40`],
-  ["Searches with no results", `SELECT target AS query, COUNT(*) AS searches ${people} AND name = 'search' AND value = 0 GROUP BY target ORDER BY searches DESC`],
+  ["Docs searches", `SELECT target AS query, COUNT(*) AS searches, MIN(value) AS results ${people} AND name = 'search' AND NOT ${leaderboard} GROUP BY target ORDER BY searches DESC LIMIT 40`],
+  ["Searches with no results", `SELECT target AS query, COUNT(*) AS searches ${people} AND name = 'search' AND NOT ${leaderboard} AND value = 0 GROUP BY target ORDER BY searches DESC`],
+  ["Leaderboard searches", `SELECT COUNT(DISTINCT CASE WHEN name = 'view' THEN visit END) AS visits, COUNT(DISTINCT CASE WHEN name = 'search' THEN visit END) AS visits_searching, COUNT(DISTINCT CASE WHEN name = 'search' AND value > 0 THEN visit END) AS visits_finding_someone, SUM(name = 'search') AS searches, SUM(name = 'search' AND value = 0) AS searches_with_no_match ${people} AND ${leaderboard}`],
+  ["Leaderboard: who people searched for", `SELECT target AS query, COUNT(*) AS searches, COUNT(DISTINCT visit) AS visits, MIN(value) AS matches ${people} AND ${leaderboard} AND name = 'search' GROUP BY target ORDER BY searches DESC LIMIT 40`],
+  ["Leaderboard: links opened", `SELECT target, COUNT(*) AS clicks ${people} AND ${leaderboard} AND name = 'out' GROUP BY target ORDER BY clicks DESC LIMIT 20`],
   ["Search results opened", `SELECT target AS page, ROUND(AVG(value), 1) AS avg_rank, COUNT(*) AS opens ${people} AND name = 'result' GROUP BY target ORDER BY opens DESC LIMIT 20`],
   ["Was this page helpful?", `SELECT path, SUM(target = 'yes') AS yes, SUM(target = 'no') AS no ${people} AND name = 'helpful' GROUP BY path ORDER BY no DESC, yes DESC`],
   ["Links followed to other sites", `SELECT target, COUNT(*) AS clicks ${people} AND name = 'out' GROUP BY target ORDER BY clicks DESC LIMIT 25`],
