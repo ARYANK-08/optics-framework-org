@@ -40,12 +40,12 @@ The "Built in the open" band (`#proof`) shows PyPI downloads, GitHub stars and t
 
 ## Leaderboard (`content/leaderboard/`)
 
-`/leaderboard` ranks outside contributors by the total score of their pull requests to optics-framework. `lib/leaderboard.mjs` builds the page and its Markdown twin, `site/leaderboard.css` styles it and `site/leaderboard.js` pages the table and rolls the live numbers in once.
+`/leaderboard` ranks outside contributors by the user impact and craft of their merged pull requests to optics-framework. `lib/leaderboard.mjs` builds the page and its Markdown twin, `site/leaderboard.css` styles it and `site/leaderboard.js` pages the table and rolls the live numbers in once.
 
-- `content/leaderboard/pull-requests.json` is the data: one row per open or merged pull request (`user`, `pr`, `title`, `status`, `type`), plus `developers` and `raised`, the people and pull requests counted in the live line, closed ones included. Scores are not stored.
-- `content/leaderboard/settings.json` holds the repo, the start date (`since`), the `team` left off the board, the `points` per status and type (`otherType` for any other type) and the `pageSize`. Change points here and rebuild; nothing needs fetching again.
-- `npm run leaderboard` refreshes `pull-requests.json` through your own `gh` login. Commit the JSON.
-- The search box filters rows by GitHub username or pull request number (`?q=` in the URL). `track.js` sends it as a `search` event on `/leaderboard` with the number of matching rows; `npm run stats` reports how many visits searched, how many found someone and what they typed.
+- `content/leaderboard/pull-requests.json` holds audited merged community PRs (`user`, `pr`, `title`, `tier`, `multiplier`, plus optional `branch`/`stagedIn`), unscored `openCounts` per merged contributor, `spotlights`, `craftLeaders`, `approvedQueue`, `maintainers`, and the live snapshot (`developers`, `raised`, `openTotal`). Scores are computed at build time from `settings.json`, not stored.
+- `content/leaderboard/settings.json` holds the repo, the start date (`since`), the `team` kept in the separate maintainers section, tier weights (`T0`–`T3` with `t0Cap`), craft `multipliers` and `pageSize`.
+- `npm run leaderboard` refreshes live counts, open/approved queues and flags newly merged community PRs needing rubric review. Commit the JSON.
+- The search box filters community rows by GitHub username or merged pull request number (`?q=` in the URL). `track.js` sends it as a `search` event on `/leaderboard` with the number of matching rows; `npm run stats` reports how many visits searched, how many found someone and what they typed.
 - Contributors show as initials, never GitHub photos: the privacy page promises nothing loads from other servers, and a test checks the page has no images.
 
 ## Documentation (`docs/`)

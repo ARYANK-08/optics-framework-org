@@ -237,12 +237,12 @@ const RELEASES_PAGE = {
 };
 writeFileSync("out/releases.html", render(RELEASES_PAGE, { root: "", home: "./", canonical: `${ORIGIN}/releases` }));
 writeFileSync("out/releases.md", releasesMarkdown(proof, headlines));
-// Contributors ranked by the score of their pull requests, from content/leaderboard.json.
+// Contributors ranked by the impact and craft of their merged pull requests.
 const leaderboard = loadLeaderboard();
 const LEADERBOARD_PAGE = {
   path: "leaderboard",
   title: "Optics leaderboard: top contributors",
-  description: "Contributors to Optics ranked by the score of their pull requests, with each GitHub profile and pull request.",
+  description: "Outside contributors to Optics ranked by the user impact and craft of their merged pull requests.",
   body: leaderboardBody(leaderboard),
   head: `<link rel="alternate" type="text/markdown" href="leaderboard.md" title="Optics leaderboard, as Markdown">\n  <link rel="stylesheet" href="leaderboard.css">\n  <script src="leaderboard.js" defer></script>`,
 };
