@@ -1,10 +1,11 @@
 /* /leaderboard, built by lib/leaderboard.mjs */
-.page .wrap > :is(.lb, .lb-live) { max-width: 64rem; }
-.lb { margin-top: 20px; }
-.lb-stats { margin-top: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line-2); background: var(--panel); }
-.lb-stat { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; }
+.page .wrap > .lb { max-width: 64rem; }
+.lb { margin-top: clamp(28px, 3vw, 40px); }
+.lb-card { border: 1px solid var(--line-2); background: var(--panel); }
+.lb-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.lb-stat { display: flex; flex-direction: column; gap: 8px; padding: 18px 22px 20px; }
 .lb-stat + .lb-stat { border-left: 1px solid var(--line); }
-.lb-stat b { font: 860 clamp(2rem, 1.4rem + 1.6vw, 2.75rem)/.9 var(--sans); font-stretch: 75%; letter-spacing: -.01em; }
+.lb-stat b { font: 860 clamp(1.75rem, 1.3rem + 1.2vw, 2.25rem)/.9 var(--sans); font-stretch: 75%; letter-spacing: -.01em; }
 .lb-stat .label { color: var(--ink-3); }
 
 .lb-legend { display: flex; align-items: center; gap: 8px; margin-top: clamp(32px, 4vw, 48px); padding-bottom: 14px; color: var(--ink-3); }
@@ -32,7 +33,7 @@
 .lb-user:hover .lb-crown { transform: translateX(-50%) rotate(0deg) translateY(-2px); }
 .lb-podium td { padding-block: 26px 20px; }
 
-.lb-live { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 28px; padding: 16px 20px; border: 1px solid var(--line-2); background: var(--panel); max-width: 64rem; }
+.lb-live { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 18px 22px; }
 .lb-live .label { color: #E5484D; font-weight: 700; }
 .lb-live-text { font-size: clamp(1.0625rem, .9rem + .5vw, 1.3125rem); font-weight: 560; letter-spacing: -.005em; }
 .lb-count { display: inline-flex; align-items: flex-end; height: 1.15em; padding: 0 .18em; overflow: hidden; vertical-align: -.1em; font: 800 1.15em/1.15 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; background: linear-gradient(to top, color-mix(in srgb, var(--sun) 38%, transparent) 34%, transparent 34%); }
