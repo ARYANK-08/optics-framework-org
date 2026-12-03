@@ -19,6 +19,7 @@
 .lb-search:hover { border-color: var(--ink-3); }
 .lb-search:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sun) 35%, transparent); }
 .lb-search[hidden] { display: none; }
+.lb-scoring { margin: 16px 0 0; color: var(--ink-3); font-size: .875rem; }
 .lb-empty { padding: 32px 16px; border-bottom: 1px solid var(--line); color: var(--ink-3); text-align: center; }
 .lb-key { width: 10px; height: 10px; border: 1px solid var(--line-2); }
 .lb-legend .lb-key:not(:first-child) { margin-left: 14px; }
