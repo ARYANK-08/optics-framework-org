@@ -69,11 +69,10 @@ test("the leaderboard page shows the merged-only note, links PRs in new tabs, re
   }
 });
 
-test("the leaderboard page shows the rankings first, then craft standouts, with no spotlights or maintainers section", () => {
+test("the leaderboard page shows only the rankings and approved queue, with the removed sections gone", () => {
   const html = read("leaderboard.html");
-  const order = ["lb-rank-heading", "Craft standouts"].map((text) => html.indexOf(text));
-  assert.ok(order.every((at, index) => at > 0 && (index === 0 || at > order[index - 1])), `sections out of order: ${order}`);
-  assert.doesNotMatch(html, /Core maintainers|lb-stats|Merged work only|Most impactful contributions/i);
+  assert.ok(html.indexOf("lb-rank-heading") < html.indexOf("landing-soon"), "rankings must come before the approved queue");
+  assert.doesNotMatch(html, /Core maintainers|lb-stats|Merged work only|Most impactful contributions|Craft standouts/i);
   assert.match(html, /staged in #811/i);
 });
 
@@ -96,7 +95,7 @@ test("leaderboard.md stays in sync with the merged-only rankings and sections", 
   assert.match(md, /^# Leaderboard/);
   assert.match(md, /merged pull requests/i);
   assert.doesNotMatch(md, /## Most impactful contributions/i);
-  assert.match(md, /## Craft standouts/i);
+  assert.doesNotMatch(md, /## Craft standouts/i);
   assert.doesNotMatch(md, /## Core maintainers/i);
   for (const person of loadLeaderboard().people) {
     assert.ok(md.includes(`[@${person.user}]`), `leaderboard.md missing @${person.user}`);
