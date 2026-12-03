@@ -14,6 +14,7 @@
 
 /* Shared section headers */
 .lb-section { margin-top: clamp(36px, 4.5vw, 56px); }
+.lb-card + .lb-section { margin-top: 20px; }
 .lb-sec-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
 .lb-sec-head .label { color: var(--ink-3); }
 
