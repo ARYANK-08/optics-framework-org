@@ -500,7 +500,7 @@ kbd { font-size: .8em; padding: .1em .45em; border: 1px solid var(--line-2); bor
 @media (max-width: 520px) {
   body { font-size: 17px; }
   .nav-row { gap: 12px; }
-  .nav-links a[href$="blog"] { display: none; }
+  .nav-links a:is([href$="blog"], [href$="leaderboard"]) { display: none; }
   .cmd code { white-space: pre-wrap; overflow-wrap: anywhere; }
   .selector { padding: 24px 16px; }
   .ways { grid-template-columns: minmax(0, 1fr); }

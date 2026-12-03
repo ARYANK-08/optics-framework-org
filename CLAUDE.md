@@ -38,6 +38,14 @@ The "Built in the open" band (`#proof`) shows PyPI downloads, GitHub stars and t
 - Save thumbnails to `site/media/blog/` as WebP, about 1280 px wide (`cwebp -q 82`), and never hot-link them: the privacy page promises the site loads nothing from other servers, and a test enforces it. For a YouTube video, download `https://i.ytimg.com/vi/<id>/maxresdefault.jpg` once and convert it. Videos link out to YouTube; there are no embedded players for the same reason. Posts on LinkedIn, X or Instagram need no image; their summary is shown as a quote.
 - The newest item is the wide lead card. Type filters appear on `/blog` once there is more than one type, and `/blog?type=video` opens on a filter. Discovery beyond the feed is via RSS (`/feed.xml`).
 
+## Leaderboard (`content/leaderboard/`)
+
+`/leaderboard` ranks outside contributors by the total score of their pull requests to optics-framework. `lib/leaderboard.mjs` builds the page and its Markdown twin, `site/leaderboard.css` styles it and `site/leaderboard.js` pages the table and rolls the live numbers in once.
+
+- `content/leaderboard/pull-requests.json` is the data: one row per open or merged pull request (`user`, `pr`, `title`, `status`, `type`), plus `developers` and `raised`, the people and pull requests counted in the live line, closed ones included. Scores are not stored.
+- `content/leaderboard/settings.json` holds the repo, the start date (`since`), the `team` left off the board, the `points` per status and type (`otherType` for any other type) and the `pageSize`. Change points here and rebuild; nothing needs fetching again.
+- `npm run leaderboard` refreshes `pull-requests.json` through your own `gh` login and then runs `npm run avatars`, which saves each new contributor's GitHub avatar to `site/media/avatars/<user>.png`. The page never loads GitHub images; a contributor without a saved avatar shows initials. Commit the JSON and the new avatars.
+
 ## Documentation (`docs/`)
 
 The docs live at `/docs/` and are built from Markdown by `lib/docs.mjs` and `lib/markdown.mjs`, a small renderer written for this site.
