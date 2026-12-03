@@ -34,12 +34,18 @@ test("contributors are ranked by their total score and equal scores share a rank
   }
 });
 
-test("the leaderboard page links each pull request in a new tab and shows no images", () => {
+test("the leaderboard page links each pull request in a new tab and loads avatars only from github.com, without a referrer", () => {
   const html = read("leaderboard.html");
   const pullLinks = [...html.matchAll(/<a [^>]*href="https:\/\/github\.com\/[^"]+\/pull\/\d+"[^>]*>/g)].map(([tag]) => tag);
   assert.equal(pullLinks.length, data.pullRequests.length);
   for (const tag of pullLinks) assert.match(tag, /target="_blank" rel="noopener"/);
-  assert.doesNotMatch(html, /<img /);
+  const images = [...html.matchAll(/<img [^>]*>/g)].map(([tag]) => tag);
+  assert.equal(images.length, new Set(data.pullRequests.map((pull) => pull.user)).size);
+  for (const tag of images) {
+    assert.match(tag, /src="https:\/\/github\.com\/[^"/]+\.png\?size=\d+"/);
+    assert.match(tag, /referrerpolicy="no-referrer"/);
+    assert.match(tag, /onerror="this\.remove\(\)"/);
+  }
   assert.match(html, new RegExp(`data-page-size="${settings.pageSize}"`));
 });
 

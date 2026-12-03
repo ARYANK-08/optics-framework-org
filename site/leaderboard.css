@@ -57,6 +57,7 @@
 .lb-user { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; white-space: nowrap; }
 .lb-user:hover span:last-child, .lb-pr a:hover .lb-title { text-decoration: underline; text-underline-offset: 4px; }
 .lb-avatar { position: relative; overflow: hidden; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #17150F; font: 700 .75rem/1 var(--mono); letter-spacing: .02em; }
+.lb-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .lb-avatar[data-hue="0"] { background: var(--write); color: #fff; }
 .lb-avatar[data-hue="1"] { background: var(--record); }
 .lb-avatar[data-hue="2"] { background: var(--say); }

@@ -46,7 +46,7 @@ The "Built in the open" band (`#proof`) shows PyPI downloads, GitHub stars and t
 - `content/leaderboard/settings.json` holds the repo, the start date (`since`), the `team` left off the board, the `points` per status and type (`otherType` for any other type) and the `pageSize`. Change points here and rebuild; nothing needs fetching again.
 - `npm run leaderboard` refreshes `pull-requests.json` through your own `gh` login. Commit the JSON.
 - The search box filters rows by GitHub username or pull request number (`?q=` in the URL). `track.js` sends it as a `search` event on `/leaderboard` with the number of matching rows; `npm run stats` reports how many visits searched, how many found someone and what they typed.
-- Contributors show as initials, never GitHub photos: the privacy page promises nothing loads from other servers, and a test checks the page has no images.
+- Each contributor shows their GitHub profile picture (`https://github.com/<user>.png`, `referrerpolicy="no-referrer"`, lazy) over coloured initials, which stay when the picture fails. This is the one place the site loads from another server; the privacy page says so, and a test checks every image comes from github.com without a referrer.
 
 ## Documentation (`docs/`)
 
