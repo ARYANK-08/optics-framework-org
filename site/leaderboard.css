@@ -2,13 +2,6 @@
 .page .wrap > .lb { max-width: 64rem; }
 .lb { margin-top: clamp(24px, 3vw, 36px); }
 
-/* Merged-only notice + scoring explainer */
-.lb-note { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; padding: 14px 18px; border: 1px solid var(--line-2); border-left: 3px solid var(--sun); background: var(--panel); font-size: .9375rem; color: var(--ink-2); }
-.lb-note strong { color: var(--ink); }
-.lb-method summary { cursor: pointer; color: var(--ink-3); user-select: none; }
-.lb-method summary:hover { color: var(--ink); }
-.lb-method p { margin-top: 8px; font-size: .875rem; line-height: 1.55; color: var(--ink-2); }
-
 /* Live card */
 .lb-card { border: 1px solid var(--line-2); background: var(--panel); }
 
