@@ -44,7 +44,8 @@ The "Built in the open" band (`#proof`) shows PyPI downloads, GitHub stars and t
 
 - `content/leaderboard/pull-requests.json` is the data: one row per open or merged pull request (`user`, `pr`, `title`, `status`, `type`), plus `developers` and `raised`, the people and pull requests counted in the live line, closed ones included. Scores are not stored.
 - `content/leaderboard/settings.json` holds the repo, the start date (`since`), the `team` left off the board, the `points` per status and type (`otherType` for any other type) and the `pageSize`. Change points here and rebuild; nothing needs fetching again.
-- `npm run leaderboard` refreshes `pull-requests.json` through your own `gh` login and then runs `npm run avatars`, which saves each new contributor's GitHub avatar to `site/media/avatars/<user>.png`. The page never loads GitHub images; a contributor without a saved avatar shows initials. Commit the JSON and the new avatars.
+- `npm run leaderboard` refreshes `pull-requests.json` through your own `gh` login. Commit the JSON.
+- Contributors show as initials, never GitHub photos: the privacy page promises nothing loads from other servers, and a test checks the page has no images.
 
 ## Documentation (`docs/`)
 

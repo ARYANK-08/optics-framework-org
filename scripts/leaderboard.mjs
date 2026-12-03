@@ -1,5 +1,5 @@
-// Refreshes content/leaderboard/pull-requests.json from GitHub through your own `gh` login,
-// then fetches any new avatars. Which repo, since when and who is on the team come from
+// Refreshes content/leaderboard/pull-requests.json from GitHub through your own `gh` login.
+// Which repo, since when and who is on the team come from
 // content/leaderboard/settings.json; scores are worked out at build time, not stored.
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -40,4 +40,3 @@ const data = {
 };
 writeFileSync(DATA_FILE, `${JSON.stringify(data, null, 2)}\n`);
 console.log(`${data.developers} developers, ${data.raised} pull requests raised, ${pullRequests.length} open or merged`);
-await import("./avatars.mjs");
