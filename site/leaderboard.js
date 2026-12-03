@@ -43,23 +43,36 @@
 (function () {
   const table = document.querySelector(".lb-table");
   const pager = document.querySelector(".lb-pager");
+  const search = document.querySelector(".lb-search");
+  const empty = document.querySelector(".lb-empty");
   if (!table || !pager) return;
 
   const rows = [...table.tBodies[0].rows];
   const pageSize = Number(table.dataset.pageSize) || 10;
-  const pageCount = Math.ceil(rows.length / pageSize);
-  if (pageCount < 2) return;
   const EDGE_PAGES = 1;
   const NEAR_PAGES = 1;
+  const params = () => new URLSearchParams(location.search);
+  const normalize = (text) => text.trim().toLowerCase().replace(/^[@#]/, "");
 
-  const clamp = (page) => Math.min(Math.max(page, 1), pageCount);
-  const pageFromUrl = () => clamp(Math.trunc(Number(new URLSearchParams(location.search).get("page"))) || 1);
+  let shown = rows;
+  const pageCount = () => Math.max(Math.ceil(shown.length / pageSize), 1);
+  const clamp = (page) => Math.min(Math.max(page, 1), pageCount());
+  const pageFromUrl = () => clamp(Math.trunc(Number(params().get("page"))) || 1);
+
+  // A row matches on its username or any of its pull request numbers.
+  function filter(query) {
+    const needle = normalize(query);
+    shown = needle ? rows.filter((row) => row.dataset.search.includes(needle)) : rows;
+    for (const row of rows) row.hidden = true;
+    if (empty) empty.hidden = shown.length > 0;
+    table.dataset.matches = shown.length;
+  }
 
   // 1 … 4 5 6 … 31: the first and last pages, and the pages around the current one.
   function visiblePages(current) {
     const pages = [];
-    for (let page = 1; page <= pageCount; page++) {
-      const nearEdge = page <= EDGE_PAGES || page > pageCount - EDGE_PAGES;
+    for (let page = 1; page <= pageCount(); page++) {
+      const nearEdge = page <= EDGE_PAGES || page > pageCount() - EDGE_PAGES;
       const nearCurrent = Math.abs(page - current) <= NEAR_PAGES;
       if (nearEdge || nearCurrent) pages.push(page);
       else if (pages[pages.length - 1] !== null) pages.push(null);
@@ -80,11 +93,13 @@
 
   function render(current, { scroll = false } = {}) {
     const start = (current - 1) * pageSize;
-    rows.forEach((row, index) => { row.hidden = index < start || index >= start + pageSize; });
+    shown.forEach((row, index) => { row.hidden = index < start || index >= start + pageSize; });
+    pager.hidden = shown.length <= pageSize;
+    if (pager.hidden) return;
 
     const range = document.createElement("span");
     range.className = "lb-range label";
-    range.textContent = `${start + 1}–${Math.min(start + pageSize, rows.length)} of ${rows.length}`;
+    range.textContent = `${start + 1}–${Math.min(start + pageSize, shown.length)} of ${shown.length}`;
 
     const pages = document.createElement("div");
     pages.className = "lb-pages";
@@ -99,24 +114,43 @@
         pages.append(button(String(page), page, { current: page === current, name: `Page ${page}` }));
       }
     }
-    pages.append(button("→", current + 1, { disabled: current === pageCount, name: "Next page" }));
-
+    pages.append(button("→", current + 1, { disabled: current === pageCount(), name: "Next page" }));
     pager.replaceChildren(range, pages);
-    pager.hidden = false;
     if (scroll) table.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+
+  function setUrl(changes, push) {
+    const url = new URL(location.href);
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    history[push ? "pushState" : "replaceState"](null, "", url);
   }
 
   pager.addEventListener("click", (event) => {
     const target = event.target.closest("button[data-page]");
     if (!target || target.disabled) return;
     const page = clamp(Number(target.dataset.page));
-    const url = new URL(location.href);
-    if (page === 1) url.searchParams.delete("page");
-    else url.searchParams.set("page", page);
-    history.pushState(null, "", url);
+    setUrl({ page: page === 1 ? "" : page }, true);
     render(page, { scroll: true });
   });
-  addEventListener("popstate", () => render(pageFromUrl()));
 
-  render(pageFromUrl());
+  if (search) {
+    search.hidden = false;
+    search.addEventListener("input", () => {
+      filter(search.value);
+      setUrl({ q: search.value.trim(), page: "" }, false);
+      render(1);
+    });
+  }
+
+  function fromUrl() {
+    const query = params().get("q") ?? "";
+    if (search) search.value = query;
+    filter(query);
+    render(pageFromUrl());
+  }
+  addEventListener("popstate", fromUrl);
+  fromUrl();
 })();
