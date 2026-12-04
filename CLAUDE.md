@@ -42,9 +42,10 @@ The "Built in the open" band (`#proof`) shows PyPI downloads, GitHub stars and t
 
 `/leaderboard` ranks outside contributors by the user impact and craft of their merged pull requests to optics-framework. `lib/leaderboard.mjs` builds the page and its Markdown twin, `site/leaderboard.css` styles it and `site/leaderboard.js` pages the table and rolls the live numbers in once.
 
-- `content/leaderboard/pull-requests.json` holds audited merged community PRs (`user`, `pr`, `title`, `tier`, `multiplier`, plus optional `branch`/`stagedIn`), unscored `openCounts` per merged contributor, `spotlights`, `craftLeaders`, `approvedQueue`, `maintainers`, and the live snapshot (`developers`, `raised`, `openTotal`). Scores are computed at build time from `settings.json`, not stored.
-- `content/leaderboard/settings.json` holds the repo, the start date (`since`), the `team` kept in the separate maintainers section, tier weights (`T0`–`T3` with `t0Cap`), craft `multipliers` and `pageSize`.
-- `npm run leaderboard` refreshes live counts, open/approved queues and flags newly merged community PRs needing rubric review. Commit the JSON.
+- `content/leaderboard/pull-requests.json` holds objective GitHub PR data refreshed by `npm run leaderboard`: merged community PRs (`user`, `pr`, `title`, `baseRefName`, `mergedAt`, `headSha`, plus optional `stagedIn`), unscored `openCounts` per merged contributor, `maintainers`, and the live snapshot (`developers`, `raised`, `openTotal`).
+- `content/leaderboard/reviews.json` holds separate rubric judgments (`number`, `headSha`, `mergedAt`, `baseRefName`, `verifiedSolved`, `duplicateOf`, `surfaces`, `impact`, `craft`, `score`, `judgedAt`) plus editorial `spotlights` and `craftLeaders`. Scores are computed at build time from `settings.json` + `reviews.json` so re-running `npm run leaderboard` preserves audited judgments and flags only newly merged or head-changed PRs.
+- `content/leaderboard/settings.json` holds the repo, the start date (`since`), the `team` kept in the separate Core team section, tier weights (`T0`–`T3` with `t0Cap`), craft `multipliers` and `pageSize`.
+- `npm run leaderboard` refreshes `pull-requests.json` (including `baseRefName` and staged parent PR links) and flags newly merged or changed community PRs needing rubric review. Commit the JSON.
 - The search box filters community rows by GitHub username or merged pull request number (`?q=` in the URL). `track.js` sends it as a `search` event on `/leaderboard` with the number of matching rows; `npm run stats` reports how many visits searched, how many found someone and what they typed.
 - Contributors show as initials, never GitHub photos: the privacy page promises nothing loads from other servers, and a test checks the page has no images.
 

@@ -1,519 +1,420 @@
 {
-  "updated": "2026-12-03",
-  "window": "1\u20133 Dec 2026",
-  "developers": 232,
-  "raised": 401,
-  "openTotal": 300,
+  "updated": "2026-12-04",
+  "window": "1–4 Dec 2026",
+  "developers": 261,
+  "raised": 488,
+  "openTotal": 295,
   "pullRequests": [
     {
       "user": "anuj-kumary",
       "pr": 831,
       "title": "feat(serve): require a bearer token when OPTICS_API_TOKEN is set",
-      "tier": "T2",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-01"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-01",
+      "headSha": "5ebf48e1716448f67faa9f3f265139c5c780e4d8"
     },
     {
       "user": "anuj-kumary",
       "pr": 834,
       "title": "feat(mcp): require the OPTICS_API_TOKEN bearer token on the http transport",
-      "tier": "T2",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-03"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-03",
+      "headSha": "04d370c98ef5e0c7317c971205f7068ac68ea1ec"
     },
     {
       "user": "anuj-kumary",
       "pr": 853,
       "title": "feat(playwright): find, list and read elements inside iframes",
-      "tier": "T3",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-03"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-03",
+      "headSha": "8169b5e74517c6c33849a1ac9b4a522ee57b25d8"
     },
     {
       "user": "0xV0YD",
       "pr": 871,
       "title": "Fixed live command queue",
-      "tier": "T2",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-03"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-03",
+      "headSha": "538b46d9866248cdc2819b5581cf525fcc6b329a"
     },
     {
       "user": "vkkumars1",
       "pr": 882,
       "title": "feat(output): show how long each step looked with each locate strategy",
-      "tier": "T2",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-03"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-03",
+      "headSha": "74b89577e1403d18a60c58690188238e8e48d915"
     },
     {
       "user": "haybraham360",
       "pr": 903,
       "title": "fix(verifier): try every locator of an element when fail is off",
-      "tier": "T2",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-01"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-01",
+      "headSha": "65d0a3f156905f66cf7512d93dbc1d798983275a"
     },
     {
       "user": "WachasWps",
       "pr": 907,
       "title": "feat(serve): give each caller its own token, sessions and limit",
-      "tier": "T3",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-03"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-03",
+      "headSha": "ede41abe2a1fd6729ed73e83930414eae53599c8"
     },
     {
       "user": "Harshit2569",
       "pr": 911,
       "title": "fix(tests): skip selenium journey when chromedriver path is empty",
-      "tier": "T0",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-01"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-01",
+      "headSha": "b7f84e0c366f6bf156db62c2ddcce7fc7e025d6f"
+    },
+    {
+      "user": "shivam9089",
+      "pr": 916,
+      "title": "fix(playwright): hide HeadlessChrome from the user agent and client h…",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "6a489787ae034c92478f7f261419a2a0c07a1f4f"
     },
     {
       "user": "SaudSatopay",
       "pr": 921,
       "title": "ci: smoke-test the built wheel on bare Linux images",
-      "tier": "T1",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-01"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-01",
+      "headSha": "b6fcf9f53a457eee3a6a168995c1d908a592bce2"
     },
     {
       "user": "SaudSatopay",
       "pr": 923,
       "title": "fix(mcp): require fastmcp 4 so the screenshot resource keeps image/png",
-      "tier": "T1",
-      "multiplier": "solid",
-      "mergedAt": "2026-12-01"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-01",
+      "headSha": "66d6a9b3c7bd48b34a89fb7d14279b968522d345"
     },
     {
       "user": "SaudSatopay",
       "pr": 924,
       "title": "feat(setup): name the engines and packages an install added",
-      "tier": "T1",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-01"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-01",
+      "headSha": "8be7cb28cc3b06291f501a285add28c48f6d4005"
     },
     {
       "user": "agnij-dutta",
       "pr": 929,
       "title": "fix(read-data): return a cell as the text its source holds",
-      "tier": "T2",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-01"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-01",
+      "headSha": "d3f69e6a4e5c870fa041a75f0ccb5469b0a748f3"
     },
     {
       "user": "sartha555k",
       "pr": 943,
       "title": "fix(playwright): handle taps on zoomed WebKit pages",
-      "tier": "T2",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-01"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-01",
+      "headSha": "54f6578444468eadc8c519a7c33a4adabba57bd6"
+    },
+    {
+      "user": "Nisarg7823",
+      "pr": 953,
+      "title": "feat(list): show each keyword's columns in optics list",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "1e0dd9928cf88ce22714c128586ec7214e1641b7"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 957,
+      "title": "fix(session): flush buffered events at teardown",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "06e96e6b55393dba382dc428820ece9bd4bcf57f"
     },
     {
       "user": "xiskg",
       "pr": 978,
       "title": "fix(web): stop native dropdown selection when an option is missing",
-      "tier": "T2",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-03"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-03",
+      "headSha": "46553e268e6c05d8550c8847e7e246fc684a06ff"
+    },
+    {
+      "user": "kunalgoesbyken",
+      "pr": 1009,
+      "title": "fix(serve): pass an omitted optional param as None, not the string \"None\"",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "7732723b3e2870a4708bd60c0dc5c47b9e7ce3f9"
     },
     {
       "user": "darved2305",
       "pr": 1016,
       "title": "feat(execute): run one suite on several devices at once",
-      "tier": "T3",
-      "multiplier": "exemplary",
+      "baseRefName": "feat/multi-device",
       "mergedAt": "2026-12-01",
-      "branch": "feat/multi-device",
+      "headSha": "386aad6ff4d09d51dd70ed2507097318b0790d66",
       "stagedIn": 811
     },
     {
       "user": "vinay7376",
       "pr": 1020,
       "title": "fix(verifier): check every locator in Validate Screen and Is Element",
-      "tier": "T2",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-03"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-03",
+      "headSha": "4884d458632c7ec9ae6b80fad847c1e9ac6720f6"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 1024,
+      "title": "fix(api): honor request settings and report assertion errors",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "089f71231c163d5795e5217e694f40074b5b9c95"
+    },
+    {
+      "user": "vinay7376",
+      "pr": 1050,
+      "title": "fix(drivers): raise E0105 and report unsupported for unimplemented web driver actions",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "4bb78c0b4e57f8d7347606e8b88f46e99bc1a6bc"
+    },
+    {
+      "user": "moah0911",
+      "pr": 1053,
+      "title": "fix(verifier): assert a native class locator instead of dropping it",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "e5f87273ab68b182c39a47c659c797adf9a9dc12"
     },
     {
       "user": "grvd5678",
       "pr": 1057,
       "title": "perf(templatematch): cache decoded templates and derived features",
-      "tier": "T2",
-      "multiplier": "solid",
-      "mergedAt": "2026-12-03"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-03",
+      "headSha": "38075c8662f6e6e893cb7e6e96dd94bde168ee4e"
     },
     {
       "user": "rajofearth",
       "pr": 1072,
       "title": "fix(cli): discover project CSV files with quoted headers",
-      "tier": "T1",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-03"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-03",
+      "headSha": "73a88bf34484aab14d42557dd1a3d17b3cf85cbf"
     },
     {
       "user": "rajofearth",
       "pr": 1077,
       "title": "fix(sdk): resolve values when loading configuration files",
-      "tier": "T1",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-03"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-03",
+      "headSha": "68c63617257f33d9a7c5c9590df6ad1331ba88c5"
     },
     {
       "user": "darved2305",
       "pr": 1091,
       "title": "fix(execute): stop each device of a pool over a pipe of its own, and run --on on Windows",
-      "tier": "T2",
-      "multiplier": "exemplary",
+      "baseRefName": "feat/multi-device",
       "mergedAt": "2026-12-02",
-      "branch": "feat/multi-device",
+      "headSha": "414da776aebc56e1c17f0d7e09eb2c3b82c63f43",
       "stagedIn": 811
     },
     {
       "user": "Prem790",
       "pr": 1095,
       "title": "fix(serve): keep templates whose names sanitize alike in separate files",
-      "tier": "T1",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-03"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-03",
+      "headSha": "58fec957e5925e67cab58e793c6428869979f28e"
+    },
+    {
+      "user": "httpsyash",
+      "pr": 1102,
+      "title": "fix(appium): match Android hint attribute for text locators and compact labels",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "8c6e4bd203309dbdb028fd87970720ca7ba49cf0"
     },
     {
       "user": "sarcasticpanda",
       "pr": 1111,
       "title": "test(playwright): cover window switching across browser engines",
-      "tier": "T0",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-03"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-03",
+      "headSha": "e03f144768ab82514dc194939044f082a9f09367"
+    },
+    {
+      "user": "pranavkrishnadanda",
+      "pr": 1119,
+      "title": "test: pin the act-once rules of a located step",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "b286a35e2613dd249470fc82ac5939f502ce9ee2"
     },
     {
       "user": "pranavkrishnadanda",
       "pr": 1120,
       "title": "perf(locate): read text by OCR while a web lookup polls for it",
-      "tier": "T3",
-      "multiplier": "solid",
-      "mergedAt": "2026-12-03"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-03",
+      "headSha": "ce55cb168a209d1aacb33a5b4e0847e2f8bee32f"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1124,
+      "title": "fix(cli): complete project directories in Bash and Zsh",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "539e4cf12e9cf51ff3b94bd5732a68434b3dcf93"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1130,
+      "title": "fix(runner): isolate native pytest collection from parent projects",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "b4123abd35ff63b4e08e92bb8f11e64c0f1dfea6"
     },
     {
       "user": "Margesh06",
       "pr": 1137,
       "title": "fix(api): mask the secrets Invoke API learns in every log and report",
-      "tier": "T3",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-03"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-03",
+      "headSha": "1d3fbe06408444394e8abe02306246198725a661"
+    },
+    {
+      "user": "Shalini-190",
+      "pr": 1156,
+      "title": "fix(serve): return masked page source string in workspace stream",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "734ffed69a586d9bc7b7c21dc57fb70b26fdc6d9"
+    },
+    {
+      "user": "Vedant817",
+      "pr": 1159,
+      "title": "fix(sources): roll back partially initialized element sources",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "9d3ddf3ea1d7b4426ddee8cf4a786844fdbe7ea0"
     },
     {
       "user": "Mayank21222",
       "pr": 1177,
       "title": "test: add a journey for strict element matching",
-      "tier": "T0",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-03"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-03",
+      "headSha": "09463231a035d155680a77142c326ee982065d3c"
+    },
+    {
+      "user": "AnkitJhadev",
+      "pr": 1238,
+      "title": "fix(init): refuse --force on the folder optics init runs in",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "0d3c3d0f32124eb8855e927b863a5d878ee4c734"
     },
     {
       "user": "anveshamittal",
       "pr": 1243,
       "title": "fix(actions): refuse unknown scroll and swipe directions",
-      "tier": "T2",
-      "multiplier": "exemplary",
-      "mergedAt": "2026-12-03"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-03",
+      "headSha": "61a7e4d8283435ef372ea54913711ee902778b4e"
+    },
+    {
+      "user": "athul-22",
+      "pr": 1335,
+      "title": "build(deps): bump opentelemetry-api to 1.45.3 (CVE-2026-126360)",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "9094abe5b83bf84912a669d3962ceeb64579dae7"
     },
     {
       "user": "Parthiban1805",
       "pr": 1345,
       "title": "fix(report): mask secrets in interactable_elements.json",
-      "tier": "T2",
-      "multiplier": "solid",
-      "mergedAt": "2026-12-03"
+      "baseRefName": "main",
+      "mergedAt": "2026-12-03",
+      "headSha": "2f4574dce5c95a3549269a760b70e307cc33d762"
+    },
+    {
+      "user": "surendra902",
+      "pr": 1412,
+      "title": "fix(runner): record self-healed steps in pytest reports",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "3387397a00140d3ff314995195c70da67a876cb0"
     }
   ],
   "openCounts": {
-    "Margesh06": {
-      "open": 7,
-      "approved": 1
-    },
-    "Mayank21222": {
-      "open": 4
-    },
-    "Parthiban1805": {
-      "open": 1
-    },
-    "Prem790": {
-      "open": 1
-    },
-    "SaudSatopay": {
-      "open": 3
-    },
-    "anuj-kumary": {
-      "open": 5
-    },
-    "darved2305": {
-      "open": 1
-    },
-    "haybraham360": {
-      "open": 4,
-      "approved": 1
-    },
-    "pranavkrishnadanda": {
-      "open": 2,
-      "approved": 1
-    },
-    "rajofearth": {
-      "open": 13,
-      "approved": 4
-    },
-    "sarcasticpanda": {
-      "open": 3
-    },
-    "vinay7376": {
-      "open": 3,
-      "approved": 1
-    }
+    "AnkitJhadev": 1,
+    "anuj-kumary": 5,
+    "athul-22": 1,
+    "darved2305": 4,
+    "haybraham360": 4,
+    "httpsyash": 2,
+    "kunalgoesbyken": 1,
+    "labishbardiya": 8,
+    "Margesh06": 10,
+    "Mayank21222": 2,
+    "moah0911": 1,
+    "Nisarg7823": 1,
+    "Parthiban1805": 1,
+    "pranavkrishnadanda": 1,
+    "Prem790": 1,
+    "rajofearth": 10,
+    "sarcasticpanda": 3,
+    "SaudSatopay": 3,
+    "Shalini-190": 4,
+    "Vedant817": 2,
+    "vinay7376": 2
   },
-  "spotlights": [
-    {
-      "pr": 853,
-      "user": "anuj-kumary",
-      "headline": "Playwright iframe locating & element listing",
-      "solved": "Playwright sessions can now find, click, read and list elements inside nested and cross-origin iframes automatically \u2014 or target a frame explicitly with frame=A >> frame=B >> target.",
-      "where": "Merged to main",
-      "daily": "Existing web suites work inside payment, auth and checkout iframes with zero suite changes, and visibility checks clip accurately through every enclosing iframe."
-    },
-    {
-      "pr": 1016,
-      "user": "darved2305",
-      "headline": "Parallel & sharded multi-device execution",
-      "solved": "Adds optics execute --on and --split to run one suite across a pool of devices simultaneously or shard cases over a queue, with fault-tolerant re-queueing and cross-platform pipe shutdown (#1091).",
-      "where": "Staged in #811 (feat/multi-device)",
-      "stagedIn": 811,
-      "daily": "Cuts multi-device lab and CI runtimes proportionally to pool size, runs cleanly on Windows too, and never leaves orphaned sessions or cut reports."
-    },
-    {
-      "pr": 907,
-      "user": "WachasWps",
-      "headline": "Multi-tenant tokens, session isolation & caps",
-      "solved": "Adds OPTICS_API_TOKENS so each caller on a shared optics serve or MCP server gets its own bearer token, private session ownership (404 across callers) and per-caller session caps (429).",
-      "where": "Merged to main",
-      "daily": "Teams can safely share one Optics server across CI pipelines and developers without session interference or runaway usage."
-    },
-    {
-      "pr": 1137,
-      "user": "Margesh06",
-      "headline": "Mask Invoke API secrets across every log & report",
-      "solved": "Registers every token, password, credential header, form secret and cookie learned by Invoke API as a session secret, redacting both raw and escaped forms before logs or events are written.",
-      "where": "Merged to main",
-      "daily": "Stops accidental token and password leaks in CI artifacts (27 raw leaks in the DummyJSON docs suite dropped to zero)."
-    },
-    {
-      "pr": 1120,
-      "user": "pranavkrishnadanda",
-      "headline": "Read screen text by OCR while web lookups poll",
-      "solved": "Runs local OCR in the background during web element polling waits (enabled by default) and verifies hits against a fresh frame before acting.",
-      "where": "Merged to main",
-      "daily": "Steps targeting canvas or image-rendered web text stop burning the full 10-second DOM timeout before OCR even starts."
-    }
-  ],
-  "craftLeaders": [
-    {
-      "user": "darved2305",
-      "note": "Landed 2,400+ lines of process-pool orchestration and cross-platform IPC across 2 PRs with 31 zero-mock integration tests and measured millisecond stop-latency proofs."
-    },
-    {
-      "user": "anuj-kumary",
-      "note": "Shipped 3 PRs with zero-mock Starlette and Playwright journeys, unified HTTP guards cleanly across serve and MCP, and resolved 37 iframe review threads autonomously."
-    },
-    {
-      "user": "rajofearth",
-      "note": "Two single-commit surgical fixes with zero review comments, each backed by a real reproduction test that failed on main and passed on the PR."
-    },
-    {
-      "user": "0xV0YD",
-      "note": "Built the optics live command queue with 16 real prompt_toolkit event-loop tests (73 assertions), clean state-machine transitions and full documentation."
-    },
-    {
-      "user": "agnij-dutta",
-      "note": "Fixed silent CSV and JSON type coercion in 5 lines at parse time, verified by a clean 4-source parametrized spec table with zero mocks."
-    },
-    {
-      "user": "xiskg",
-      "note": "Eliminated false passes on missing native dropdown options across both Playwright and Selenium, proved by real browser journeys for both engines."
-    }
-  ],
-  "approvedQueue": [
-    {
-      "pr": 1238,
-      "user": "AnkitJhadev",
-      "title": "fix(init): refuse --force on the folder optics init runs in"
-    },
-    {
-      "pr": 1225,
-      "user": "Purv-Kabaria",
-      "title": "fix(elements): read a filter_config string as a list of filter types"
-    },
-    {
-      "pr": 1184,
-      "user": "surajbhanjani",
-      "title": "fix(runner): read a YAML section under every key that sorts the file there"
-    },
-    {
-      "pr": 1160,
-      "user": "HimanshuMahto",
-      "title": "fix(execute): warn when a config.yaml is skipped for missing sources"
-    },
-    {
-      "pr": 1159,
-      "user": "Vedant817",
-      "title": "fix(sources): roll back partially initialized element sources"
-    },
-    {
-      "pr": 1156,
-      "user": "Shalini-190",
-      "title": "fix(serve): return masked page source string in workspace stream"
-    },
-    {
-      "pr": 1138,
-      "user": "Margesh06",
-      "title": "fix(api): fail an extract that matches nothing, and drop a failed call's values"
-    },
-    {
-      "pr": 1130,
-      "user": "rajofearth",
-      "title": "fix(runner): isolate native pytest collection from parent projects"
-    },
-    {
-      "pr": 1128,
-      "user": "rajofearth",
-      "title": "fix(project): read uppercase project file extensions consistently"
-    },
-    {
-      "pr": 1124,
-      "user": "rajofearth",
-      "title": "fix(cli): complete project directories in Bash and Zsh"
-    },
-    {
-      "pr": 1119,
-      "user": "pranavkrishnadanda",
-      "title": "test: pin the act-once rules of a located step"
-    },
-    {
-      "pr": 1102,
-      "user": "httpsyash",
-      "title": "fix(appium): match Android hint attribute for text locators and compact labels"
-    },
-    {
-      "pr": 1089,
-      "user": "rajofearth",
-      "title": "fix(execute): allow available backup drivers at startup"
-    },
-    {
-      "pr": 1062,
-      "user": "SAIF879",
-      "title": "feat(keywords): add Rotate Device and Send App To Background"
-    },
-    {
-      "pr": 1053,
-      "user": "moah0911",
-      "title": "fix(verifier): assert a native class locator instead of dropping it"
-    },
-    {
-      "pr": 1050,
-      "user": "vinay7376",
-      "title": "fix(drivers): raise E0105 and report unsupported for unimplemented web driver actions"
-    },
-    {
-      "pr": 1032,
-      "user": "labishbardiya",
-      "title": "fix(generate): resolve runtime variables in generated suites"
-    },
-    {
-      "pr": 1024,
-      "user": "labishbardiya",
-      "title": "fix(api): honor request settings and report assertion errors"
-    },
-    {
-      "pr": 1023,
-      "user": "haybraham360",
-      "title": "fix(junit): write the report when a step's text holds characters XML cannot"
-    },
-    {
-      "pr": 1019,
-      "user": "Ayush277",
-      "title": "fix(web): clip a positioned element only by the ancestors that contain it"
-    },
-    {
-      "pr": 1013,
-      "user": "Vedant817",
-      "title": "feat(ble): handle popup rules from OCR rows"
-    },
-    {
-      "pr": 1009,
-      "user": "kunalgoesbyken",
-      "title": "fix(serve): pass an omitted optional param as None, not the string \"None\""
-    },
-    {
-      "pr": 1001,
-      "user": "Ayush277",
-      "title": "fix(selenium): press an SVG node at a point"
-    },
-    {
-      "pr": 972,
-      "user": "Chitranshushekhawat",
-      "title": "fix(serve): report self-heal engine startup failures"
-    },
-    {
-      "pr": 957,
-      "user": "labishbardiya",
-      "title": "fix(session): flush buffered events at teardown"
-    },
-    {
-      "pr": 953,
-      "user": "Nisarg7823",
-      "title": "feat(list): show each keyword's columns in optics list"
-    },
-    {
-      "pr": 948,
-      "user": "RajkumarDake",
-      "title": "perf(appium): read the page source once per look"
-    },
-    {
-      "pr": 916,
-      "user": "shivam9089",
-      "title": "fix(playwright): hide HeadlessChrome from the user agent and client h\u2026"
-    },
-    {
-      "pr": 884,
-      "user": "Purv-Kabaria",
-      "title": "fix(web): list the elements inside open shadow roots"
-    }
-  ],
   "maintainers": [
     {
       "user": "chinmayajha",
       "pulls": [
         {
           "pr": 1423,
-          "title": "refactor(errors): keep the docs page of an error code on its ErrorSpec"
+          "title": "refactor(errors): keep the docs page of an error code on its ErrorSpec",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-03"
         },
         {
           "pr": 1396,
-          "title": "ci: faster pull request checks"
+          "title": "ci: faster pull request checks",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-03"
         },
         {
           "pr": 1097,
-          "title": "ci: run the test and CodeQL jobs on merge queue runs"
+          "title": "ci: run the test and CodeQL jobs on merge queue runs",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-01"
         },
         {
           "pr": 1031,
-          "title": "ci: report the required checks on merge queue runs"
+          "title": "ci: report the required checks on merge queue runs",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-01"
         },
         {
           "pr": 851,
           "title": "fix: review fixes for the devices block",
-          "branch": "feat/multi-device",
+          "baseRefName": "feat/multi-device",
+          "mergedAt": "2026-12-01",
           "stagedIn": 811
         },
         {
           "pr": 828,
-          "title": "fix: desktop text, step values and caption fields"
+          "title": "fix: desktop text, step values and caption fields",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-01"
         }
       ]
     },
@@ -522,11 +423,15 @@
       "pulls": [
         {
           "pr": 970,
-          "title": "chore: bump version to 1.11.7"
+          "title": "chore: bump version to 1.11.7",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-01"
         },
         {
           "pr": 966,
-          "title": "revert: keep a keyword's value through its own store_as param"
+          "title": "revert: keep a keyword's value through its own store_as param",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-01"
         }
       ]
     },
@@ -535,7 +440,9 @@
       "pulls": [
         {
           "pr": 822,
-          "title": "fix(appium): read a TV's page source as its DOM made XML"
+          "title": "fix(appium): read a TV's page source as its DOM made XML",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-01"
         }
       ]
     }
