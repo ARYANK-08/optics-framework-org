@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-04",
-  "window": "1–4 Dec 2026",
-  "developers": 261,
-  "raised": 488,
-  "openTotal": 295,
+  "updated": "2026-12-05",
+  "window": "1–5 Dec 2026",
+  "developers": 262,
+  "raised": 494,
+  "openTotal": 274,
   "pullRequests": [
     {
       "user": "anuj-kumary",
@@ -44,6 +44,14 @@
       "baseRefName": "main",
       "mergedAt": "2026-12-03",
       "headSha": "74b89577e1403d18a60c58690188238e8e48d915"
+    },
+    {
+      "user": "haybraham360",
+      "pr": 892,
+      "title": "fix(sdk): give every runner keyword an Optics wrapper that takes its params",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "9645f2249b747fb06e85928a412a1d9cff2a90bc"
     },
     {
       "user": "haybraham360",
@@ -110,12 +118,28 @@
       "headSha": "d3f69e6a4e5c870fa041a75f0ccb5469b0a748f3"
     },
     {
+      "user": "SohanKsheersagar",
+      "pr": 932,
+      "title": "feat(playwright): apply popup rules to DOM dialogs",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "0bda2cc28b86d9629d5b20886c129286f701b8cd"
+    },
+    {
       "user": "sartha555k",
       "pr": 943,
       "title": "fix(playwright): handle taps on zoomed WebKit pages",
       "baseRefName": "main",
       "mergedAt": "2026-12-01",
       "headSha": "54f6578444468eadc8c519a7c33a4adabba57bd6"
+    },
+    {
+      "user": "yuvrajtiwary-bitmesraece",
+      "pr": 950,
+      "title": "feat(keywords): add Long Press Element and Drag Element",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "7291ae896d60e3cfbbce60905426ade3e7830a9f"
     },
     {
       "user": "Nisarg7823",
@@ -132,6 +156,14 @@
       "baseRefName": "main",
       "mergedAt": "2026-12-04",
       "headSha": "06e96e6b55393dba382dc428820ece9bd4bcf57f"
+    },
+    {
+      "user": "Chitranshushekhawat",
+      "pr": 972,
+      "title": "fix(serve): report self-heal engine startup failures",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "03c305f279f86819ceb0268e1b37d395579bc556"
     },
     {
       "user": "xiskg",
@@ -167,6 +199,14 @@
       "headSha": "4884d458632c7ec9ae6b80fad847c1e9ac6720f6"
     },
     {
+      "user": "haybraham360",
+      "pr": 1023,
+      "title": "fix(junit): write the report when a step's text holds characters XML cannot",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "bd2268bb88e91b0c1a2a15e962cfc54f9a432232"
+    },
+    {
       "user": "labishbardiya",
       "pr": 1024,
       "title": "fix(api): honor request settings and report assertion errors",
@@ -199,6 +239,14 @@
       "headSha": "38075c8662f6e6e893cb7e6e96dd94bde168ee4e"
     },
     {
+      "user": "SAIF879",
+      "pr": 1062,
+      "title": "feat(keywords): add Rotate Device and Send App To Background",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-05",
+      "headSha": "9cd838c8745bf99c2893a301d4b2cb2cf995998b"
+    },
+    {
       "user": "rajofearth",
       "pr": 1072,
       "title": "fix(cli): discover project CSV files with quoted headers",
@@ -213,6 +261,14 @@
       "baseRefName": "main",
       "mergedAt": "2026-12-03",
       "headSha": "68c63617257f33d9a7c5c9590df6ad1331ba88c5"
+    },
+    {
+      "user": "rajofearth",
+      "pr": 1089,
+      "title": "fix(execute): allow available backup drivers at startup",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "3da5d85be6441f0b9e92ad6fc32f062cb483280f"
     },
     {
       "user": "darved2305",
@@ -273,6 +329,14 @@
     },
     {
       "user": "rajofearth",
+      "pr": 1128,
+      "title": "fix(project): read uppercase project file extensions consistently",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "78b375ddfd9d162a5c6b7d7f130882a912bdc05c"
+    },
+    {
+      "user": "rajofearth",
       "pr": 1130,
       "title": "fix(runner): isolate native pytest collection from parent projects",
       "baseRefName": "main",
@@ -286,6 +350,14 @@
       "baseRefName": "main",
       "mergedAt": "2026-12-03",
       "headSha": "1d3fbe06408444394e8abe02306246198725a661"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 1138,
+      "title": "fix(api): fail an extract that matches nothing, and drop a failed call's values",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "39d848b0bb11c7776b3fdc0de34b6aa44966b108"
     },
     {
       "user": "Shalini-190",
@@ -304,12 +376,52 @@
       "headSha": "9d3ddf3ea1d7b4426ddee8cf4a786844fdbe7ea0"
     },
     {
+      "user": "HimanshuMahto",
+      "pr": 1160,
+      "title": "fix(execute): warn when a config.yaml is skipped for missing sources",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-05",
+      "headSha": "b1fdabf73a3afcc1ebe1696a8a1db3707be949b1"
+    },
+    {
       "user": "Mayank21222",
       "pr": 1177,
       "title": "test: add a journey for strict element matching",
       "baseRefName": "main",
       "mergedAt": "2026-12-03",
       "headSha": "09463231a035d155680a77142c326ee982065d3c"
+    },
+    {
+      "user": "surajbhanjani",
+      "pr": 1184,
+      "title": "fix(runner): read a YAML section under every key that sorts the file there",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "c5959145eb01dbe58540b1c2f265644aec4a87db"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 1190,
+      "title": "feat(dry-run): refuse an Invoke API id that names no defined API",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "a27f7bd548e591bf9b4e257ed69ce8736056dfa6"
+    },
+    {
+      "user": "Pr1ncePS2002",
+      "pr": 1206,
+      "title": "feat(serve): readiness probe, session limit and graceful drain",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-05",
+      "headSha": "9910988f91eb2ac2558673d645cabf64d514ce8b"
+    },
+    {
+      "user": "Pr1ncePS2002",
+      "pr": 1207,
+      "title": "feat(serve): Prometheus metrics at /metrics",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "7f982ba59d64738f25d64b050b3cec75a15e915f"
     },
     {
       "user": "AnkitJhadev",
@@ -350,30 +462,58 @@
       "baseRefName": "main",
       "mergedAt": "2026-12-04",
       "headSha": "3387397a00140d3ff314995195c70da67a876cb0"
+    },
+    {
+      "user": "MJdevs2710",
+      "pr": 1493,
+      "title": "feat(keywords): read browser logs with Get Logs",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "4d491bc70894feb040b316b1b2a9fa42e8414c6c"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 1529,
+      "title": "test(appium): stabilize the Android Messages-to-Chrome journey",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "71532cb16bee7485b120f48f0833f070834f5cc0"
+    },
+    {
+      "user": "MJdevs2710",
+      "pr": 1591,
+      "title": "feat(appium): read logcat, syslog and crash logs through Get Logs",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-04",
+      "headSha": "ae66d064771a095f9bb8eb9d530cd580eb7ad435"
     }
   ],
   "openCounts": {
     "AnkitJhadev": 1,
-    "anuj-kumary": 5,
+    "anuj-kumary": 4,
     "athul-22": 1,
     "darved2305": 4,
-    "haybraham360": 4,
+    "haybraham360": 2,
     "httpsyash": 2,
     "kunalgoesbyken": 1,
-    "labishbardiya": 8,
-    "Margesh06": 10,
+    "labishbardiya": 7,
+    "Margesh06": 9,
     "Mayank21222": 2,
+    "MJdevs2710": 9,
     "moah0911": 1,
     "Nisarg7823": 1,
     "Parthiban1805": 1,
+    "Pr1ncePS2002": 1,
     "pranavkrishnadanda": 1,
     "Prem790": 1,
-    "rajofearth": 10,
+    "rajofearth": 8,
     "sarcasticpanda": 3,
     "SaudSatopay": 3,
     "Shalini-190": 4,
+    "surajbhanjani": 2,
     "Vedant817": 2,
-    "vinay7376": 2
+    "vinay7376": 1,
+    "yuvrajtiwary-bitmesraece": 3
   },
   "maintainers": [
     {

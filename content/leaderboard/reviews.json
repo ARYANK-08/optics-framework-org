@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "reviews": [
     {
       "number": 831,
@@ -210,6 +210,47 @@
       },
       "score": 7.5,
       "judgedAt": "2026-12-04T05:05:00Z"
+    },
+    {
+      "number": 892,
+      "headSha": "9645f2249b747fb06e85928a412a1d9cff2a90bc",
+      "mergedAt": "2026-12-04T23:58:13Z",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Parity test fails on main for 15 keywords and passes here; disabling shifted-slot naming fails 10 generated pytest/Robot rows; complete slice of #484 with explicit Follow-ups."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "CLI / live / SDK"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 2,
+        "q4": 2,
+        "sum": 8,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 1,
+        "c4_proof": 1,
+        "c5_autonomy": 2,
+        "c6_design_fit": 2,
+        "sum": 10,
+        "multiplier": "solid",
+        "evidence": {
+          "c1_cause": "Adds missing wrappers/params at origin in optics_framework/optics.py (press_checkbox, press_radio_button, swipe_seekbar_to_right_android, fail on assert_presence/assert_visibility, keyword-only * on 5 locate wrappers) and fixes positional-to-named translation in optics_framework/helper/generate.py (_positions_to_names, lines 64-77).",
+          "c2_core": "Strictly 4 files (optics.py, generate.py, test_sdk_keyword_parity.py, CLAUDE.md); every hunk serves runner-to-SDK parity and generated call binding.",
+          "c5_autonomy": "Single commit 9645f224 in 892.patch authored 100% by haybraham360.",
+          "c6_design_fit": "Extends Optics with @keyword/@fallback_params, reflects over KEYWORD_SOURCES in generate.py::_positional_names so PytestGenerator and RobotGenerator share one _arguments pipeline, and preserves positional backward compatibility."
+        }
+      },
+      "score": 6.0,
+      "judgedAt": "2026-12-05T00:45:00Z"
     },
     {
       "number": 903,
@@ -552,6 +593,47 @@
       "judgedAt": "2026-12-04T05:05:00Z"
     },
     {
+      "number": 932,
+      "headSha": "0bda2cc28b86d9629d5b20886c129286f701b8cd",
+      "mergedAt": "2026-12-04T21:40:51Z",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "PR validation table shows 4/4 Chromium checkout-popup journeys failing on upstream main and passing on PR; real Chromium/Firefox/WebKit E2E journeys pass; Selenium and BLE cleanly scoped to #753."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "Web (Playwright/Selenium)"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 2,
+        "q4": 2,
+        "sum": 8,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 1,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 2,
+        "c6_design_fit": 2,
+        "sum": 10,
+        "multiplier": "solid",
+        "evidence": {
+          "c2_core": "All 6 changed files (playwright.py, playwright_popup.py, test_playwright_journey.py, checkout-popup.html, test_playwright_settings_and_text.py, CLAUDE.md) directly implement and verify Playwright DOM popup detection.",
+          "c3_tests": "Real browser journeys via run_project across JOURNEY_ENGINES in tests/integration/test_playwright_journey.py (test_checkout_resumes_after_dismissing_a_popup with 15 detect/CSS visibility variants and test_an_unrecognised_checkout_popup_reports_its_title) plus popover and multi-dialog tests.",
+          "c5_autonomy": "Single commit 0bda2cc2 in 932.patch authored 100% by SohanKsheersagar.",
+          "c6_design_fit": "Overrides DriverInterface.popup_screen in playwright.py:1276 and subclasses BlankScreen via PlaywrightPopupScreen (playwright_popup.py:210), reusing shared PopupGuard and standard locator path with zero config changes."
+        }
+      },
+      "score": 6.0,
+      "judgedAt": "2026-12-05T00:45:00Z"
+    },
+    {
       "number": 943,
       "headSha": "54f6578444468eadc8c519a7c33a4adabba57bd6",
       "mergedAt": "2026-12-01T16:57:56Z",
@@ -589,6 +671,55 @@
       },
       "score": 6.0,
       "judgedAt": "2026-12-04T05:05:00Z"
+    },
+    {
+      "number": 950,
+      "headSha": "7291ae896d60e3cfbbce60905426ade3e7830a9f",
+      "mergedAt": "2026-12-04T17:38:54Z",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Proven by real headless Chrome E2E suite on both Playwright and Selenium (test_web_gestures.py, fails with E0105 without driver gestures and fails without hold), fake Appium W3C server, FakeDongle, and fake-phone/MCP tests; real hardware limitation disclosed and Pinch/docs in ## Follow-ups."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "Android/iOS (Appium)",
+        "Web (Playwright/Selenium)",
+        "Smart TV",
+        "BLE / locked devices",
+        "Desktop / Electron",
+        "optics serve / mcp / AI agents",
+        "CLI / live / SDK"
+      ],
+      "impact": {
+        "q1": 3,
+        "q2": 3,
+        "q3": 3,
+        "q4": 3,
+        "sum": 12,
+        "tier": "T3",
+        "weight": 10
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 2,
+        "c5_autonomy": 2,
+        "c6_design_fit": 2,
+        "sum": 12,
+        "multiplier": "exemplary",
+        "evidence": {
+          "c1_cause": "Root-level gesture primitives in DriverInterface (long_press/drag) and all 4 drivers with midway-failure cleanup (try/finally mouse.up() in playwright.py:797-799,819-821; clear_actions() in appium.py:682-683 and selenium.py:940-941), scroll/frame invalidation via holding_view()/_MOVED, and multi-driver ownership guard.",
+          "c2_core": "All 31 changed files strictly serve Phase 1 long press and drag (shared server_url extraction enables running one gesture suite across Playwright and Selenium); Pinch and docs cleanly deferred.",
+          "c3_tests": "Real browser E2E suite tests/integration/test_web_gestures.py::test_a_suite_long_presses_and_drags_by_locator_and_by_image via run_project over Playwright and Selenium, test_a_drag_that_fails_after_the_press_lets_go_of_the_button, fake Appium W3C suite, FakeDongle, and fake-phone/popup/self-heal/MCP tests.",
+          "c4_proof": "PR body includes complete driver behavior matrix, non-obvious choices, validation summary, honest hardware limitations, ## Follow-ups, accurate CLAUDE.md/README.md updates, and Proof paragraphs on every commit.",
+          "c5_autonomy": "All 18 commits in 950.patch authored 100% by yuvrajtiwary-bitmesraece.",
+          "c6_design_fit": "Extends DriverInterface optional capabilities (_unsupported/supports), _locate_and_act/_popup_step/one_capture_per_source, agent_core.element_params (SECOND_ELEMENTS), and Optics @fallback_params across every driver and entry point."
+        }
+      },
+      "score": 12.5,
+      "judgedAt": "2026-12-05T00:45:00Z"
     },
     {
       "number": 953,
@@ -674,6 +805,47 @@
       },
       "score": 3.75,
       "judgedAt": "2026-12-04T17:10:00Z"
+    },
+    {
+      "number": 972,
+      "headSha": "03c305f279f86819ceb0268e1b37d395579bc556",
+      "mergedAt": "2026-12-04T22:07:56Z",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Real Starlette TestClient test against /v1/sessions/start verified to fail on main's expose_api.py and pass here; OPTICS_AI_SELF_HEAL=1 startup check kept open on #914."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "optics serve / mcp / AI agents"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 1,
+        "q3": 1,
+        "q4": 2,
+        "sum": 6,
+        "tier": "T1",
+        "weight": 3
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 2,
+        "c6_design_fit": 1,
+        "sum": 10,
+        "multiplier": "solid",
+        "evidence": {
+          "c1_cause": "optics_framework/common/expose_api.py:672-694,778-782 validates session.optics.get_llm() off the event loop via asyncio.to_thread(_prepare_self_heal_engine, session) before launching the app, normalizing startup errors to masked Code.E0603 and terminating the driver on cleanup.",
+          "c2_core": "Strictly 2 files (expose_api.py +34, test_expose_api.py +45) with zero unrelated edits.",
+          "c3_tests": "tests/units/common/test_expose_api.py::test_a_session_with_an_unavailable_self_heal_model_fails_during_startup drives real /v1/sessions/start via TestClient with real OpenAILLM missing-model and missing-key failures verifying session removal and Appium.terminate cleanup.",
+          "c5_autonomy": "Single commit 03c305f2 in 972.patch authored 100% by Chitranshushekhawat."
+        }
+      },
+      "score": 3.0,
+      "judgedAt": "2026-12-05T00:45:00Z"
     },
     {
       "number": 978,
@@ -858,6 +1030,48 @@
       "judgedAt": "2026-12-04T05:05:00Z"
     },
     {
+      "number": 1023,
+      "headSha": "bd2268bb88e91b0c1a2a15e962cfc54f9a432232",
+      "mergedAt": "2026-12-04T22:07:48Z",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "PR reports 4 bad-character table rows fail on main with no report written and pass here; optics dry_run with ANSI codes in a test name writes no report on main and valid XML on PR; failed-write visibility tracked in #1185/#1022."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "CI runs & reports"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 2,
+        "q4": 3,
+        "sum": 9,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 2,
+        "c6_design_fit": 2,
+        "sum": 11,
+        "multiplier": "exemplary",
+        "evidence": {
+          "c1_cause": "optics_framework/common/Junit_eventhandler.py:403-414 sanitizes every text/tail/attribute at flush() (_readable for ANSI/surrogates, _xml_chars for XML 1.0 illegal chars, ET.indent + &#13; replacing minidom) with _mask_tree before and after each transform.",
+          "c2_core": "Strictly 3 files (Junit_eventhandler.py +46/-9, test_junit_eventhandler.py +58, 1-line CLAUDE.md anchor); zero drive-by edits.",
+          "c3_tests": "tests/units/common/test_junit_eventhandler.py::TestCharactersXmlCannotHold runs 12 parametrized domain cases through real JUnitHandlerRegistry flush and ET.parse round-trip with zero mocks.",
+          "c5_autonomy": "Single commit bd2268bb in 1023.patch authored 100% by haybraham360.",
+          "c6_design_fit": "Centralizes sanitization and masking inside JUnitEventHandler.flush() so every runner, driver, and event path automatically writes valid, secret-safe JUnit XML."
+        }
+      },
+      "score": 7.5,
+      "judgedAt": "2026-12-05T00:45:00Z"
+    },
+    {
       "number": 1024,
       "headSha": "089f71231c163d5795e5217e694f40074b5b9c95",
       "mergedAt": "2026-12-04T08:33:38Z",
@@ -1031,6 +1245,50 @@
       "judgedAt": "2026-12-04T05:05:00Z"
     },
     {
+      "number": 1062,
+      "headSha": "9cd838c8745bf99c2893a301d4b2cb2cf995998b",
+      "mergedAt": "2026-12-05T00:38:12Z",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Part of #1054 (process death tracked in Follow-ups). Optics facade journey on fake Appium server covers Android and iOS rotation/background, E0403 refusal table, desktop E0105, and Playwright MCP exclusion; mutation-checked against broken variants and honestly discloses no physical device/emulator."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "Android/iOS (Appium)",
+        "optics serve / mcp / AI agents",
+        "CLI / live / SDK"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 2,
+        "q4": 3,
+        "sum": 9,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 2,
+        "c6_design_fit": 2,
+        "sum": 11,
+        "multiplier": "exemplary",
+        "evidence": {
+          "c1_cause": "optics_framework/api/action_keyword.py:1535-1563 validates orientation against ('portrait','landscape') and seconds via _bounded(seconds, 'seconds', 0, 60, float) before touching the device, delegating to DriverInterface.rotate and background_app (driver_interface.py:318-324).",
+          "c2_core": "All 10 files (+142/-10) strictly serve Rotate Device and Send App To Background, including README.md, CLAUDE.md anchor updates, and MCP catalogue coverage, leaving Kill And Restart to Follow-ups.",
+          "c3_tests": "tests/units/test_optics.py:274-300 runs an Optics facade journey on fake AppiumServer for both Android and iOS plus an E0403 refusal table; test_appium_app_lifecycle.py:204-214 verifies desktop E0105 and supports()==False; test_playwright_journey.py:666 verifies browser MCP catalogue exclusion.",
+          "c5_autonomy": "Single commit 9cd838c8 in 1062.patch authored 100% by SAIF879.",
+          "c6_design_fit": "Extends DriverInterface optional capabilities (_unsupported/supports), @supported_on(*MOBILE) in appium.py:1876-1888, ActionKeyword._bounded, and Optics @keyword wrappers so execute, SDK, Robot, generate, serve, live, list, and MCP all get both keywords automatically."
+        }
+      },
+      "score": 7.5,
+      "judgedAt": "2026-12-05T00:50:00Z"
+    },
+    {
       "number": 1072,
       "headSha": "73a88bf34484aab14d42557dd1a3d17b3cf85cbf",
       "mergedAt": "2026-12-03T01:37:33Z",
@@ -1117,6 +1375,48 @@
       },
       "score": 6.0,
       "judgedAt": "2026-12-04T05:05:00Z"
+    },
+    {
+      "number": 1089,
+      "headSha": "3da5d85be6441f0b9e92ad6fc32f062cb483280f",
+      "mergedAt": "2026-12-04T22:07:29Z",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Closes #1088; PR validation and commit message report reproducing E0102 on main and running a real Chromium backup suite without bypassing preflight after the fix."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "CLI / live / SDK",
+        "CI runs & reports"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 1,
+        "q3": 1,
+        "q4": 2,
+        "sum": 6,
+        "tier": "T1",
+        "weight": 3
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 0,
+        "c4_proof": 1,
+        "c5_autonomy": 2,
+        "c6_design_fit": 2,
+        "sum": 9,
+        "multiplier": "solid",
+        "evidence": {
+          "c1_cause": "optics_framework/helper/execute.py:635-645 replaces next(...) over only the first enabled driver with a loop over all enabled drivers, returning None on the first ready driver and first_problem only when every enabled driver fails.",
+          "c2_core": "Single-file fix (optics_framework/helper/execute.py, +18/-20, net -2 lines) strictly scoped to _preflight.",
+          "c5_autonomy": "Single commit 3da5d85b in 1089.patch authored 100% by rajofearth.",
+          "c6_design_fit": "Updates existing _preflight dispatch table so preflight aligns with InstanceFallback driver order while keeping single-driver diagnostics unchanged."
+        }
+      },
+      "score": 3.0,
+      "judgedAt": "2026-12-05T00:45:00Z"
     },
     {
       "number": 1091,
@@ -1409,6 +1709,47 @@
       "judgedAt": "2026-12-04T17:10:00Z"
     },
     {
+      "number": 1128,
+      "headSha": "78b375ddfd9d162a5c6b7d7f130882a912bdc05c",
+      "mergedAt": "2026-12-04T22:07:38Z",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Closes #1127; real CLI integration test test_project_files_can_have_an_uppercase_extension runs dry_run and optics generate on uppercase .CSV and .YAML project files, failing on main and passing on PR."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "CLI / live / SDK"
+      ],
+      "impact": {
+        "q1": 1,
+        "q2": 1,
+        "q3": 1,
+        "q4": 2,
+        "sum": 5,
+        "tier": "T1",
+        "weight": 3
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 2,
+        "c6_design_fit": 1,
+        "sum": 10,
+        "multiplier": "solid",
+        "evidence": {
+          "c1_cause": "Updates all 5 case-sensitive .endswith('.csv') checks in optics_framework/helper/execute.py (lines 74, 77, 301, 787, 806) and both checks in optics_framework/helper/generate.py (lines 535, 618) to compare lowercased extensions/basenames.",
+          "c2_core": "Strictly 3 files (execute.py, generate.py, test_project_files.py, +27/-7) with zero unrelated edits.",
+          "c3_tests": "tests/integration/test_project_files.py::test_project_files_can_have_an_uppercase_extension renames test_cases.csv, modules.csv, elements.csv, and config.yaml to uppercase extensions and drives real dry_run and optics generate CLI commands.",
+          "c5_autonomy": "Single commit 78b375dd in 1128.patch authored 100% by rajofearth."
+        }
+      },
+      "score": 3.0,
+      "judgedAt": "2026-12-05T00:45:00Z"
+    },
+    {
       "number": 1130,
       "headSha": "b4123abd35ff63b4e08e92bb8f11e64c0f1dfea6",
       "mergedAt": "2026-12-04T10:16:38Z",
@@ -1494,6 +1835,51 @@
       },
       "score": 12.5,
       "judgedAt": "2026-12-04T05:05:00Z"
+    },
+    {
+      "number": 1138,
+      "headSha": "39d848b0bb11c7776b3fdc0de34b6aa44966b108",
+      "mergedAt": "2026-12-04T22:18:18Z",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "PR body includes a live DummyJSON before/after table showing silent false passes with Bearer placeholder on main vs E0410 failure on PR, and test_invoke_api_extract.py via run_project has 12/13 cases failing on main and all passing on PR."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "CLI / live / SDK",
+        "CI runs & reports",
+        "optics serve / mcp / AI agents"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 2,
+        "q4": 3,
+        "sum": 9,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 2,
+        "c5_autonomy": 2,
+        "c6_design_fit": 2,
+        "sum": 12,
+        "multiplier": "exemplary",
+        "evidence": {
+          "c1_cause": "optics_framework/api/flow_control.py:1495-1509 replaces warning-and-return-None in _extract_from_json with explicit OpticsError raises (E0503 invalid JSONPath, E0410 no match or null), and invoke_api (:1073-1097) clears declared extracts in finally after request prep and in except on failure.",
+          "c2_core": "Strictly 3 files (flow_control.py +26/-19, test_invoke_api_extract.py +142, CLAUDE.md +4/-3), cleanly sliced away from sibling API PRs.",
+          "c3_tests": "tests/integration/test_invoke_api_extract.py drives real run_project against ThreadingHTTPServer across 14 parametrized cases (sign-in + refresh token, 4 extract failure codes, and 8 failed-call modes asserting no Authorization header) with zero mocks.",
+          "c4_proof": "PR body provides live DummyJSON before/after table, clear Non-obvious choices, full-suite + cross-PR merge-tree validation counts, ## Follow-ups, and accurate CLAUDE.md updates.",
+          "c5_autonomy": "Single commit 39d848b0 in 1138.patch authored 100% by Margesh06.",
+          "c6_design_fit": "Implemented once in shared FlowControl.invoke_api/_extract_from_json using standard OpticsError (E0410, E0503) and ElementData.remove_element so runner, live, SDK, optics serve, and MCP all inherit the fix."
+        }
+      },
+      "score": 7.5,
+      "judgedAt": "2026-12-05T00:45:00Z"
     },
     {
       "number": 1156,
@@ -1583,6 +1969,48 @@
       "judgedAt": "2026-12-04T17:10:00Z"
     },
     {
+      "number": 1160,
+      "headSha": "b1fdabf73a3afcc1ebe1696a8a1db3707be949b1",
+      "mergedAt": "2026-12-05T00:23:12Z",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Linked #1157; new parametrized run_project test fails on main for all three partial-config shapes and passes on PR, plus manual verification on the API-only docs project."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "CLI / live / SDK",
+        "CI runs & reports"
+      ],
+      "impact": {
+        "q1": 1,
+        "q2": 1,
+        "q3": 1,
+        "q4": 2,
+        "sum": 5,
+        "tier": "T1",
+        "weight": 3
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 2,
+        "c6_design_fit": 1,
+        "sum": 10,
+        "multiplier": "solid",
+        "evidence": {
+          "c1_cause": "optics_framework/helper/execute.py:193-195 adds the missing-sources warning directly inside _try_load_config_from_yaml where config discovery decides whether a YAML file is a config.",
+          "c2_core": "Diff is 3 files (+30/-1): 3 lines in execute.py, one parametrized test class in test_execute.py, and 1 anchor line in CLAUDE.md.",
+          "c3_tests": "tests/units/helpers/test_execute.py:96-119 TestPartialConfigIsNamed drives execute_module.run_project across 4 parametrized cases (driver_sources only, elements_sources only, element_sources only, full config + api.yaml) with zero mocks.",
+          "c5_autonomy": "1160.patch contains 1 commit (b1fdabf7) authored solely by HimanshuMahto."
+        }
+      },
+      "score": 3.0,
+      "judgedAt": "2026-12-05T00:45:00Z"
+    },
+    {
       "number": 1177,
       "headSha": "09463231a035d155680a77142c326ee982065d3c",
       "mergedAt": "2026-12-03T01:37:33Z",
@@ -1620,6 +2048,173 @@
       },
       "score": 1.0,
       "judgedAt": "2026-12-04T05:05:00Z"
+    },
+    {
+      "number": 1184,
+      "headSha": "c5959145eb01dbe58540b1c2f265644aec4a87db",
+      "mergedAt": "2026-12-04T23:03:14Z",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Fixes #1183; new run_project journeys fail on main for snake_case, uppercase-dash, and list-form YAML sections and pass on PR, confirmed by manual optics dry_run before/after across four project shapes."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "CLI / live / SDK",
+        "CI runs & reports"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 2,
+        "q4": 2,
+        "sum": 8,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 2,
+        "c6_design_fit": 2,
+        "sum": 11,
+        "multiplier": "exemplary",
+        "evidence": {
+          "c1_cause": "optics_framework/common/runner/data_reader.py:352-377 introduces yaml_section_name and yaml_section so file discovery (execute.py:270) and all four YAMLDataReader methods (:533, 571, 587, 602) cannot drift apart.",
+          "c2_core": "4 files (+89/-25); every hunk directly unifies YAML section matching and explicitly scopes out api/apis (#1090) and optics generate (#1033).",
+          "c3_tests": "tests/units/helpers/test_execute.py:52-93 TestYamlSectionKeys drives execute_module.run_project end-to-end across title case, snake_case, TEST-CASES, list form, and duplicate section keys asserting on real junit_output.xml with zero mocks.",
+          "c5_autonomy": "1184.patch has 1 commit (c5959145) authored entirely by surajbhanjani.",
+          "c6_design_fit": "Reuses existing named_entries in data_reader.py (fixing list-form Elements too) and shares yaml_section_name across helper/execute.py and YAMLDataReader for every driver and platform."
+        }
+      },
+      "score": 7.5,
+      "judgedAt": "2026-12-05T00:45:00Z"
+    },
+    {
+      "number": 1190,
+      "headSha": "a27f7bd548e591bf9b4e257ed69ce8736056dfa6",
+      "mergedAt": "2026-12-04T18:46:07Z",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Fixes #1189; 22 black-box optics dry_run CLI tests (14 accepted, 8 refused) verify each new check fails before the change and passes after (1,270 tests, 0 failures), with clear ## Follow-ups (#1510, #1044, #1376)."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "CLI / live / SDK",
+        "CI runs & reports"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 2,
+        "q4": 2,
+        "sum": 8,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 1,
+        "c6_design_fit": 2,
+        "sum": 10,
+        "multiplier": "solid",
+        "evidence": {
+          "c1_cause": "optics_framework/api/flow_control.py:1046-1061 shares _api_named between runtime invoke_api and @checked_in_dry_run('api_identifier', _api_extracts), so dry-run and runtime raise identical E0403/E0601 errors with utils.did_you_mean.",
+          "c2_core": "7 files (+322/-43) cleanly scoped to declarative dry-run checks, variable-definition tracking, and CLI tests, with adjacent gaps filed under ## Follow-ups (#1510, #1044, #1376).",
+          "c3_tests": "tests/integration/test_project_files.py:137-207 runs black-box optics dry_run CLI subprocesses over 22 cases and asserts JUnit XML failures with ElementTree.",
+          "c6_design_fit": "Extends common/runner/step_params.py:246-337 with reusable @checked_in_dry_run and @defines_variables decorators plus common/utils.py:1565 (did_you_mean), driver-agnostic and backward compatible."
+        }
+      },
+      "score": 6.0,
+      "judgedAt": "2026-12-05T00:45:00Z"
+    },
+    {
+      "number": 1206,
+      "headSha": "9910988f91eb2ac2558673d645cabf64d514ce8b",
+      "mergedAt": "2026-12-05T00:33:15Z",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Fixes #1203; FastAPI TestClient + fake Appium tests and DrainingServer lifecycle tests verify /livez, /readyz, OPTICS_MAX_SESSIONS, late-launch shutdown cleanup, and SIGTERM drain (830 unit tests passed)."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "optics serve / mcp / AI agents"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 2,
+        "q4": 2,
+        "sum": 8,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 1,
+        "c6_design_fit": 2,
+        "sum": 10,
+        "multiplier": "solid",
+        "evidence": {
+          "c1_cause": "optics_framework/common/session_manager.py:201-225 reserves slots under _count_lock during opening and uses an _ended counter to terminate late-opening sessions; common/server_ops.py:121-152 keeps handle_exit lock/log-free and drains in on_tick.",
+          "c2_core": "9 files (+489/-24) tightly focused on server_ops, SessionManager slot accounting, expose_api probes/lifespan, serve.py DrainingServer wiring, check_layers, CLAUDE.md, and tests.",
+          "c3_tests": "tests/units/common/test_expose_api.py:338-440 drives real FastAPI TestClient + fake AppiumServer for 503 backpressure, opening-slot accounting, late-launch driver quit on shutdown, and lifespan env enforcement; test_server_ops.py tests DrainingServer signal/tick behavior.",
+          "c6_design_fit": "Extends SessionManager, http_guard.OPEN_PATHS, expose_api lifespan, scripts/check_layers.py, and uvicorn.Server cleanly with backward-compatible defaults (limit=0, drain=0)."
+        }
+      },
+      "score": 6.0,
+      "judgedAt": "2026-12-05T00:45:00Z"
+    },
+    {
+      "number": 1207,
+      "headSha": "7f982ba59d64738f25d64b050b3cec75a15e915f",
+      "mergedAt": "2026-12-04T22:08:03Z",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Fixes #1204; end-to-end TestClient + fake Appium journey verifies Prometheus exposition, session gauge, pass/fail histograms, XPath strategy counter, bounded labels, token auth, and 501 fallback (822 unit tests passed)."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "optics serve / mcp / AI agents"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 1,
+        "q3": 1,
+        "q4": 3,
+        "sum": 7,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 1,
+        "c6_design_fit": 2,
+        "sum": 10,
+        "multiplier": "solid",
+        "evidence": {
+          "c1_cause": "optics_framework/common/expose_api.py:1090 wraps keyword execution in observe_keyword reusing keyword_outcome.current() (common/keyword_outcome.py:78-80) so MCP captures stay intact, and _RequestTimer (common/server_metrics.py:95-128) is pure ASGI so SSE streams pass untouched.",
+          "c2_core": "10 files (+301/-11) covering server_metrics, keyword_outcome.current, expose_api hook, optional metrics extra in pyproject.toml/poetry.lock/setup.py/tests.yml, check_layers, CLAUDE.md, and tests.",
+          "c3_tests": "tests/units/common/test_server_metrics.py:51-121 runs FastAPI TestClient against fake AppiumServer covering session gauge, pass/fail/silent-error histograms, XPath locate counter, route templates, bounded verbs, token auth, and 501 without extra.",
+          "c6_design_fit": "Integrates cleanly as an optional metrics extra wired into optics setup --install metrics, TokenGuard, keyword_outcome, and scripts/check_layers.py with full backward compatibility."
+        }
+      },
+      "score": 6.0,
+      "judgedAt": "2026-12-05T00:45:00Z"
     },
     {
       "number": 1238,
@@ -1835,6 +2430,134 @@
       },
       "score": 7.5,
       "judgedAt": "2026-12-04T17:10:00Z"
+    },
+    {
+      "number": 1493,
+      "headSha": "4d491bc70894feb040b316b1b2a9fa42e8414c6c",
+      "mergedAt": "2026-12-04T22:38:20Z",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Fixes #1474 (part of #1470); shows real MCP agent output with password masking, confirms all 3 new Playwright/MCP/Selenium journeys fail on main and pass here (1045 unit, 57 Playwright, 10 Selenium), with clear ## Follow-ups."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "Web (Playwright/Selenium)",
+        "optics serve / mcp / AI agents",
+        "CLI / live / SDK"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 3,
+        "q3": 2,
+        "q4": 3,
+        "sum": 10,
+        "tier": "T3",
+        "weight": 10
+      },
+      "craft": {
+        "c1_cause": 1,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 2,
+        "c5_autonomy": 2,
+        "c6_design_fit": 2,
+        "sum": 11,
+        "multiplier": "exemplary",
+        "evidence": {
+          "c2_core": "17 files (+581/-13) cleanly delivering DriverInterface.read_logs, SessionLog, mask_log_secrets, Playwright/Selenium drivers, AppManagement/Optics/MCP wiring, docs, and tests while slicing Appium (#1591) and #1495 into follow-ups.",
+          "c3_tests": "Real browser & MCP journeys in tests/integration/test_playwright_journey.py:1102-1211 (console/iframe/popup/cursor, cut-line secret masking, browser reset, refused options, FastMCP client) and test_selenium_journey.py:207-226, plus pure spec tests in test_session_log_secrets.py and test_selenium_logs.py.",
+          "c4_proof": "PR body captures real MCP agent session output with masked password, Non-obvious choices, confirms all 3 journeys fail on main and pass here (1045 unit / 57 Playwright / 10 Selenium), lists ## Follow-ups, and updates CLAUDE.md and README.md accurately.",
+          "c5_autonomy": "1493.patch contains 1 commit (4d491bc7) authored solely by MJdevs2710.",
+          "c6_design_fit": "Extends DriverInterface.read_logs optional capability (driver_interface.py:395-397) and adds shared common/session_logs.py in the drivers layer (check_layers.py:31), letting Appium plug in directly with zero keyword or tool proliferation."
+        }
+      },
+      "score": 12.5,
+      "judgedAt": "2026-12-05T00:45:00Z"
+    },
+    {
+      "number": 1529,
+      "headSha": "71532cb16bee7485b120f48f0833f070834f5cc0",
+      "mergedAt": "2026-12-04T20:32:30Z",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Describes the hidden-element failure mode on main (linked to #365/#1394) and reports all four tests passing twice on an Android API 35 emulator with Chrome 124."
+      },
+      "duplicateOf": null,
+      "surfaces": [],
+      "impact": {
+        "q1": 0,
+        "q2": 0,
+        "q3": 0,
+        "q4": 1,
+        "sum": 1,
+        "tier": "T0",
+        "weight": 1
+      },
+      "craft": {
+        "c1_cause": 1,
+        "c2_core": 2,
+        "c3_tests": 1,
+        "c4_proof": 1,
+        "c5_autonomy": 2,
+        "c6_design_fit": 2,
+        "sum": 9,
+        "multiplier": "solid",
+        "evidence": {
+          "c2_core": "Single file touched (tests/integration/test_appium_app_to_browser.py, +12/-6) with every hunk aimed at stabilizing the Android Messages-to-Chrome journey.",
+          "c5_autonomy": "1529.patch has 1 commit (71532cb1) authored solely by labishbardiya.",
+          "c6_design_fit": "Fits cleanly within the existing emulator integration test harness using standard Optics keywords and secrets.randbelow for per-run SMS isolation."
+        }
+      },
+      "score": 1.0,
+      "judgedAt": "2026-12-05T00:45:00Z"
+    },
+    {
+      "number": 1591,
+      "headSha": "ae66d064771a095f9bb8eb9d530cd580eb7ad435",
+      "mergedAt": "2026-12-04T23:33:15Z",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Verified on a real Android 14 emulator (new journey passes in 4.8s, fails on #1493 with E0105 and without AppLogcat), real MCP agent video demo + output, 12 fake-Appium tests (11 fail on #1493), and MCP rows test, with clear ## Follow-ups."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "Android/iOS (Appium)",
+        "Smart TV",
+        "optics serve / mcp / AI agents",
+        "CLI / live / SDK"
+      ],
+      "impact": {
+        "q1": 3,
+        "q2": 3,
+        "q3": 2,
+        "q4": 3,
+        "sum": 11,
+        "tier": "T3",
+        "weight": 10
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 2,
+        "c5_autonomy": 2,
+        "c6_design_fit": 2,
+        "sum": 12,
+        "multiplier": "exemplary",
+        "evidence": {
+          "c1_cause": "optics_framework/engines/drivers/appium_logs.py:52-86 (AppLogcat) scopes logcat to the session app's PIDs learned from Start proc and crash lines while excluding UiAutomator2's appium tag; mcp_server.py:778-799 (_log_rows) keeps newest rows within 4,000 chars; session_logs.py:25 raises crashlog retention to 20,000 chars.",
+          "c2_core": "10 files (+474/-33) delivering Appium.read_logs, appium_logs.py, crashlog length, MCP row rendering, CLAUDE.md, and tests with follow-ups cleanly tracked (#1470, #1049/#1394).",
+          "c3_tests": "Real Android 14 emulator journey (tests/integration/test_appium_get_logs.py:47-73), real FastMCP client journey (test_playwright_journey.py:699-718), and 12 Optics-facade fake-Appium tests (test_appium_logs.py:51-172) covering Android, iOS syslog/simulator/crashlog, 3,000-line noise floods, refusals, and E0106 dead sessions.",
+          "c4_proof": "PR body includes real Android 14 emulator video demo, verbatim MCP run_keyword get_logs crash reply, exact emulator timing (4.8s) and failure on #1493 (E0105), 1110 passing unit tests, explicit iOS disclaimer, ## Follow-ups, and accurate CLAUDE.md updates.",
+          "c5_autonomy": "1591.patch contains 1 commit (ae66d064) authored solely by MJdevs2710.",
+          "c6_design_fit": "Plugs directly into DriverInterface.read_logs, @supported_on(*MOBILE), and SessionLog (appium.py:2354-2392), keeping device_log_level Appium-agnostic and preserving all other MCP keyword formatting."
+        }
+      },
+      "score": 12.5,
+      "judgedAt": "2026-12-05T00:45:00Z"
     }
   ],
   "spotlights": [
@@ -1847,6 +2570,24 @@
       "where": "Staged in #811 (feat/multi-device)",
       "stagedIn": 811,
       "daily": "Cuts multi-device lab and CI runtimes proportionally to pool size, unblocks Windows multi-device runs, and releases sessions in milliseconds on cancel."
+    },
+    {
+      "pr": 950,
+      "user": "yuvrajtiwary-bitmesraece",
+      "headline": "Long Press Element & Drag Element across all four drivers",
+      "solved": "Adds Long Press Element and Drag Element across Appium (mobile and desktop), Playwright, Selenium, and BLE, wired through the full locator ladder, popup guard, SDK, and MCP agent refs.",
+      "surfaces": "Android/iOS, Web, Smart TV, BLE, Desktop, serve / MCP / AI agents, CLI/SDK",
+      "where": "Merged to main",
+      "daily": "Unlocks context menus, selection modes, and locator- or image-based drag-and-drop without brittle coordinate swipes."
+    },
+    {
+      "pr": 1591,
+      "user": "MJdevs2710",
+      "headline": "Get Logs across Appium mobile/TV & web browsers",
+      "solved": "Reads app-scoped Android/Android TV logcat and iOS syslog/crash reports (20 KB backtraces) via Appium alongside browser console and page errors on Playwright and Selenium (#1493), with secret masking and newest-first MCP replies.",
+      "surfaces": "Android/iOS, Smart TV, Web, serve / MCP / AI agents, CLI/SDK",
+      "where": "Merged to main",
+      "daily": "Lets QA engineers and AI agents diagnose silent browser errors and remote-device crashes directly inside Optics without adb."
     },
     {
       "pr": 1137,
@@ -1865,24 +2606,6 @@
       "surfaces": "Web (Playwright), serve / MCP / AI agents",
       "where": "Merged to main",
       "daily": "Existing web suites work inside payment, auth, and checkout iframes with zero locator rewrites, and visibility checks clip accurately through every enclosing frame."
-    },
-    {
-      "pr": 907,
-      "user": "WachasWps",
-      "headline": "Multi-tenant tokens, session isolation & caps",
-      "solved": "Adds OPTICS_API_TOKENS and OPTICS_MAX_SESSIONS_PER_CALLER so each caller on a shared optics serve instance gets its own bearer token, private session ownership (404 parity), and race-safe session caps (429).",
-      "surfaces": "optics serve / MCP / AI agents",
-      "where": "Merged to main",
-      "daily": "Teams can safely share one Optics server across CI pipelines and developers without session interference, leaked cancels, or runaway usage."
-    },
-    {
-      "pr": 1120,
-      "user": "pranavkrishnadanda",
-      "headline": "Read screen text by OCR while web lookups poll",
-      "solved": "Runs local OCR in the background during Playwright and Selenium element-lookup idle waits (enabled by default) and verifies hits against a fresh frame before acting, skipping cloud OCR.",
-      "surfaces": "Web (Playwright/Selenium), serve / MCP / AI agents, CLI/SDK",
-      "where": "Merged to main",
-      "daily": "Cuts canvas and image-rendered web text steps from ~10.4 s to ~1.4 s with zero extra OCR cost on fast DOM matches."
     }
   ],
   "craftLeaders": [
@@ -1929,6 +2652,26 @@
     {
       "user": "labishbardiya",
       "note": "Centralized EventSDK teardown flushing across all four drivers into SessionManager (#957) with real Playwright integration coverage alongside API timeout and error fixes (#1024)."
+    },
+    {
+      "user": "yuvrajtiwary-bitmesraece",
+      "note": "Delivered Long Press Element and Drag Element across all four drivers (#950) with 18 autonomous commits, dual-engine real Chrome E2E tests, fake Appium W3C and BLE dongle suites, and full documentation."
+    },
+    {
+      "user": "MJdevs2710",
+      "note": "Built Get Logs end-to-end across Playwright, Selenium (#1493), and Appium Android/iOS (#1591) on one shared DriverInterface.read_logs capability with span-merged secret masking and real emulator/MCP verification."
+    },
+    {
+      "user": "haybraham360",
+      "note": "Hardened JUnit XML flushing against ANSI codes and illegal XML characters with secret-safe round-trips (#1023) alongside verifier fallback (#903) and SDK/generator parity (#892)."
+    },
+    {
+      "user": "surajbhanjani",
+      "note": "Unified YAML discovery and YAMLDataReader on a single yaml_section_name source of truth (#1184) backed by zero-mock run_project and JUnit XML journeys."
+    },
+    {
+      "user": "SAIF879",
+      "note": "Added Rotate Device and Send App To Background (#1062) on the DriverInterface optional-capability seam with @supported_on(*MOBILE), Optics facade journeys for Android and iOS, and MCP catalogue filtering."
     }
   ]
 }
