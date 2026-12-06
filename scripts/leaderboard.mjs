@@ -24,8 +24,21 @@ export function formatWindow(sinceIso, updatedIso) {
   return `${start.getUTCDate()} ${month(start)} ${start.getUTCFullYear()}\u2013${end.getUTCDate()} ${month(end)} ${end.getUTCFullYear()}`;
 }
 
-export function toMergedRecord(pull, openByHead) {
-  const stagedIn = pull.baseRefName !== "main" ? openByHead.get(pull.baseRefName) : undefined;
+function indexLandedBranches(mergedPulls) {
+  const landed = new Map();
+  for (const pull of mergedPulls) {
+    if (pull.baseRefName !== "main" || !pull.headRefName) continue;
+    const prev = landed.get(pull.headRefName);
+    if (!prev || pull.mergedAt > prev.mergedAt) landed.set(pull.headRefName, { number: pull.number, mergedAt: pull.mergedAt });
+  }
+  return landed;
+}
+
+export function toMergedRecord(pull, openByHead, landedByHead = new Map()) {
+  const onBranch = pull.baseRefName !== "main";
+  const parent = onBranch ? landedByHead.get(pull.baseRefName) : undefined;
+  const landedIn = parent && parent.mergedAt >= pull.mergedAt ? parent.number : undefined;
+  const stagedIn = onBranch && !landedIn ? openByHead.get(pull.baseRefName) : undefined;
   const record = {
     user: pull.author.login,
     pr: pull.number,
@@ -34,16 +47,17 @@ export function toMergedRecord(pull, openByHead) {
     mergedAt: pull.mergedAt.slice(0, 10),
     headSha: pull.headRefOid,
   };
+  if (landedIn) record.landedIn = landedIn;
   if (stagedIn) record.stagedIn = stagedIn;
   return record;
 }
 
-export function groupMaintainers(pulls, teamOrder, openByHead) {
+export function groupMaintainers(pulls, teamOrder, openByHead, landedByHead = new Map()) {
   const byUser = new Map(teamOrder.map((user) => [user, []]));
   for (const pull of pulls) {
     const bucket = byUser.get(pull.author.login);
     if (!bucket) continue;
-    const { user: _u, headSha: _h, ...rest } = toMergedRecord(pull, openByHead);
+    const { user: _u, headSha: _h, ...rest } = toMergedRecord(pull, openByHead, landedByHead);
     bucket.push(rest);
   }
   return teamOrder
@@ -73,9 +87,10 @@ export function buildRefreshData({ sincePulls, mergedPulls, openPulls, settings,
   const team = new Set(settings.team);
   const isCommunity = (pull) => isPerson(pull.author) && !team.has(pull.author.login);
   const openByHead = new Map(openPulls.map((pull) => [pull.headRefName, pull.number]));
+  const landedByHead = indexLandedBranches(mergedPulls);
   const communitySince = sincePulls.filter(isCommunity);
   const communityOpen = openPulls.filter(isCommunity);
-  const pullRequests = mergedPulls.filter(isCommunity).map((pull) => toMergedRecord(pull, openByHead)).sort((a, b) => a.pr - b.pr);
+  const pullRequests = mergedPulls.filter(isCommunity).map((pull) => toMergedRecord(pull, openByHead, landedByHead)).sort((a, b) => a.pr - b.pr);
   const mergedUsers = new Set(pullRequests.map((pull) => pull.user));
   return {
     updated,
@@ -85,7 +100,7 @@ export function buildRefreshData({ sincePulls, mergedPulls, openPulls, settings,
     openTotal: communityOpen.length,
     pullRequests,
     openCounts: countOpenByUser(communityOpen, mergedUsers),
-    maintainers: groupMaintainers(mergedPulls, settings.team, openByHead),
+    maintainers: groupMaintainers(mergedPulls, settings.team, openByHead, landedByHead),
   };
 }
 
@@ -102,7 +117,7 @@ function main() {
   const settings = JSON.parse(readFileSync(SETTINGS_FILE, "utf8"));
   const sincePulls = ghJson(["pr", "list", "-R", settings.repo, "--state", "all", "--search", `created:>=${settings.since}`, "--limit", String(SEARCH_CAP), "--json", "number,author"]);
   if (sincePulls.length >= SEARCH_CAP) throw new Error(`GitHub search stopped at ${SEARCH_CAP} pull requests; move "since" in ${SETTINGS_FILE} later`);
-  const mergedPulls = ghJson(["pr", "list", "-R", settings.repo, "--state", "merged", "--search", `merged:>=${settings.since}`, "--limit", "500", "--json", "number,title,author,baseRefName,mergedAt,headRefOid"]);
+  const mergedPulls = ghJson(["pr", "list", "-R", settings.repo, "--state", "merged", "--search", `merged:>=${settings.since}`, "--limit", "500", "--json", "number,title,author,baseRefName,headRefName,mergedAt,headRefOid"]);
   const openPulls = ghJson(["pr", "list", "-R", settings.repo, "--state", "open", "--limit", "500", "--json", "number,author,headRefName,reviewDecision"]);
   const updated = new Date().toISOString().slice(0, 10);
   const data = buildRefreshData({ sincePulls, mergedPulls, openPulls, settings, updated });

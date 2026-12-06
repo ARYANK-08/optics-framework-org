@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { contributorScore, loadLeaderboard, pullScore } from "../lib/leaderboard.mjs";
+import { contributorScore, leaderboardBody, loadLeaderboard, pullScore } from "../lib/leaderboard.mjs";
 import { buildRefreshData, findUnjudged, formatWindow, isPerson } from "../scripts/leaderboard.mjs";
 
 const read = (f) => readFileSync(`out/${f}`, "utf8");
@@ -110,7 +110,9 @@ test("the leaderboard leads with Community rankings, followed by Most impactful 
   assert.doesNotMatch(html, /lb-stats|Merged work only|Craft standouts|Core maintainers/i);
   assert.match(html, /Surfaces:/i);
   assert.match(html, /<strong>Core team<\/strong>/);
-  assert.match(html, /staged in #811/i);
+  for (const pull of data.pullRequests) {
+    if (pull.stagedIn) assert.match(html, new RegExp(`staged in #${pull.stagedIn}`, "i"));
+  }
 });
 
 test("each community row is searchable by username and merged PR number, and track.js reports the search", () => {
@@ -155,9 +157,11 @@ test("refresh script records baseRefName and stagedIn, excludes bots/team, and d
       { number: 3, author: { login: "dependabot", is_bot: true } },
     ],
     mergedPulls: [
-      { number: 10, title: "feat: staged work", author: { login: "alice", is_bot: false }, baseRefName: "feat/pool", mergedAt: "2026-12-02T10:00:00Z", headRefOid: "aaa" },
-      { number: 11, title: "fix: main work", author: { login: "bob", is_bot: false }, baseRefName: "main", mergedAt: "2026-12-03T10:00:00Z", headRefOid: "bbb" },
-      { number: 12, title: "ci: core work", author: { login: "lead", is_bot: false }, baseRefName: "main", mergedAt: "2026-12-03T12:00:00Z", headRefOid: "ccc" },
+      { number: 10, title: "feat: staged work", author: { login: "alice", is_bot: false }, baseRefName: "feat/pool", headRefName: "feat/child", mergedAt: "2026-12-02T10:00:00Z", headRefOid: "aaa" },
+      { number: 11, title: "fix: main work", author: { login: "bob", is_bot: false }, baseRefName: "main", headRefName: "fix/main", mergedAt: "2026-12-03T10:00:00Z", headRefOid: "bbb" },
+      { number: 12, title: "ci: core work", author: { login: "lead", is_bot: false }, baseRefName: "main", headRefName: "ci/core", mergedAt: "2026-12-03T12:00:00Z", headRefOid: "ccc" },
+      { number: 13, title: "feat: landed child", author: { login: "alice", is_bot: false }, baseRefName: "feat/landed", headRefName: "feat/l1", mergedAt: "2026-12-02T12:00:00Z", headRefOid: "ddd" },
+      { number: 90, title: "feat: land branch", author: { login: "lead", is_bot: false }, baseRefName: "main", headRefName: "feat/landed", mergedAt: "2026-12-03T15:00:00Z", headRefOid: "eee" },
     ],
     openPulls: [
       { number: 811, author: { login: "lead", is_bot: false }, headRefName: "feat/pool" },
@@ -167,16 +171,41 @@ test("refresh script records baseRefName and stagedIn, excludes bots/team, and d
   });
 
   assert.equal(built.developers, 1);
-  assert.equal(built.pullRequests.length, 2);
+  assert.equal(built.pullRequests.length, 3);
   assert.deepEqual(built.pullRequests[0], {
     user: "alice", pr: 10, title: "feat: staged work", baseRefName: "feat/pool", mergedAt: "2026-12-02", headSha: "aaa", stagedIn: 811,
   });
   assert.equal(built.pullRequests[1].baseRefName, "main");
   assert.equal(built.pullRequests[1].stagedIn, undefined);
+  assert.deepEqual(built.pullRequests[2], {
+    user: "alice", pr: 13, title: "feat: landed child", baseRefName: "feat/landed", mergedAt: "2026-12-02", headSha: "ddd", landedIn: 90,
+  });
+  const html = leaderboardBody({
+    repo: "org/repo",
+    pageSize: 10,
+    developers: 1,
+    raised: 2,
+    topScore: 10,
+    spotlights: [],
+    maintainers: [],
+    people: [{
+      rank: 1,
+      user: "alice",
+      score: 10,
+      openCount: 0,
+      craftStandout: false,
+      pulls: [
+        { ...built.pullRequests[0], url: "https://github.com/org/repo/pull/10", stagedUrl: "https://github.com/org/repo/pull/811" },
+        { ...built.pullRequests[2], url: "https://github.com/org/repo/pull/13", stagedUrl: null },
+      ],
+    }],
+  });
+  assert.match(html, /#10 <span class="lb-chip-tag">staged in #811<\/span>/);
+  assert.match(html, /pull\/13" title="feat: landed child \(merged to main via #90\)"[^>]*data-merged>#13<\/a>/);
   assert.deepEqual(built.openCounts, { alice: 1 });
   assert.equal(built.maintainers.length, 1);
   assert.equal(built.maintainers[0].user, "lead");
 
   const unjudged = findUnjudged(built.pullRequests, [{ number: 10, headSha: "old-sha" }]);
-  assert.deepEqual(unjudged.map((p) => p.pr), [10, 11]);
+  assert.deepEqual(unjudged.map((p) => p.pr), [10, 11, 13]);
 });

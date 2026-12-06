@@ -169,6 +169,49 @@
       "judgedAt": "2026-12-04T05:05:00Z"
     },
     {
+      "number": 875,
+      "headSha": "c8612108e251ded1d6882c6f1884d2d42d5b7510",
+      "mergedAt": "2026-12-06",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Fixes #845. Documents 4 broken rows on main (e.g. Press Element,Card,,,,2 silently running repeat=2) plus real headless Chromium optics execute & dry_run repro failing on main and passing on PR, backed by runner tests on fake Phone and optics generate tests for pytest and Robot."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "CLI / live / SDK",
+        "CI runs & reports",
+        "optics serve / mcp / AI agents"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 2,
+        "q4": 2,
+        "sum": 8,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 1,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 2,
+        "c5_autonomy": 1,
+        "c6_design_fit": 2,
+        "sum": 10,
+        "multiplier": "solid",
+        "evidence": {
+          "c2_core": "5 files (+107/-13): data_reader.py (_params_of_cells/_place_cells), 1-line generate.py _resolve_argument fix, CLAUDE.md anchor update, and tests in test_data_reader.py and test_generate.py; zero drive-by edits.",
+          "c3_tests": "tests/units/common/test_data_reader.py::TestAnEmptyParamCell writes real modules.csv, parses via CSVDataReader().read_modules, and runs real TestRunner + phone_keywords across 9 parametrized rows; test_generate.py::test_a_named_param_reads_its_element verifies pytest & Robot generation with zero mocks.",
+          "c4_proof": "PR body includes 4-row main failure table, exact headless Chromium optics execute + dry_run before/after repro, generated pytest/Robot output, Non-obvious choices, Follow-ups, and updated CLAUDE.md anchors.",
+          "c6_design_fit": "Fixes the single shared CSV reader modules_from_rows in optics_framework/common/runner/data_reader.py using existing split_params_by_signature and name=value syntax so execute, dry_run, optics serve, and optics generate all inherit the fix."
+        }
+      },
+      "score": 6,
+      "judgedAt": "2026-12-07"
+    },
+    {
       "number": 882,
       "headSha": "74b89577e1403d18a60c58690188238e8e48d915",
       "mergedAt": "2026-12-03T11:37:11Z",
@@ -210,6 +253,95 @@
       },
       "score": 7.5,
       "judgedAt": "2026-12-04T05:05:00Z"
+    },
+    {
+      "number": 883,
+      "headSha": "73b51aece3de0ab0b5927f02f6eec742853760de",
+      "mergedAt": "2026-12-05",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Fixes #686. Adds Wait For Response (absent on main) and proves every requirement E2E on real headless Chromium, Electron, and ThreadingHTTPServer (_Shop) across 14 journey tests covering action cut-off, completion ordering, globs, JSONPath/conditions, gzip/br/chunked decoding, SSE stream timeout, and secret/cookie/query redaction; SSE/Selenium/Appium web contexts tracked in ## Follow-ups."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "Web (Playwright/Selenium)",
+        "Desktop / Electron",
+        "CLI / live / SDK",
+        "optics serve / mcp / AI agents"
+      ],
+      "impact": {
+        "q1": 3,
+        "q2": 2,
+        "q3": 2,
+        "q4": 3,
+        "sum": 10,
+        "tier": "T3",
+        "weight": 10
+      },
+      "craft": {
+        "c1_cause": 1,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 2,
+        "c6_design_fit": 2,
+        "sum": 10,
+        "multiplier": "solid",
+        "evidence": {
+          "c2_core": "All 13 files (+1005/-16) directly serve Wait For Response: common/network_capture.py, playwright.py, action_keyword.py, driver_interface.py, optics.py, expression.py/flow_control.py (jsonpath_first), logging_config.py (JSON-escaped secret masking), check_layers.py, CLAUDE.md, and Playwright/Electron E2E journeys.",
+          "c3_tests": "tests/integration/test_playwright_journey.py (+416 lines, 13 journeys against live _Shop ThreadingHTTPServer via run_project and Optics SDK) plus tests/integration/test_electron_journey.py::test_electron_main_script_advances_response_freshness verify end-to-end with zero mocks.",
+          "c5_autonomy": "883.patch has 1 squashed commit (73b51aece) authored solely by Syed Moinuddin; contributor implemented the full multi-round NetworkCapture redesign, decoding, redaction, and Electron migration.",
+          "c6_design_fit": "optics_framework/common/network_capture.py::NetworkCapture isolates driver-agnostic capture policy so Selenium/Appium/TV plug in without changing the keyword; DriverInterface.wait_for_response defaults to _unsupported (E0105) and expression.jsonpath_first is shared with FlowControl."
+        }
+      },
+      "score": 10,
+      "judgedAt": "2026-12-07"
+    },
+    {
+      "number": 884,
+      "headSha": "b61d5670998bdba4a17a28ae301488c45246a83e",
+      "mergedAt": "2026-12-05",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Fixes #687. PR body includes before/after screenshot, live action GIF, real-site Shoelace validation (464 -> 561 rows, all 561 uniquely resolving on a fresh Playwright page), and E2E FastMCP + Chromium journeys on shadow.html failing on main and passing on PR."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "Web (Playwright/Selenium)",
+        "Desktop / Electron",
+        "optics serve / mcp / AI agents",
+        "CLI / live / SDK"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 2,
+        "q4": 3,
+        "sum": 9,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 2,
+        "c6_design_fit": 2,
+        "sum": 11,
+        "multiplier": "exemplary",
+        "evidence": {
+          "c1_cause": "optics_framework/engines/elementsources/playwright_page_source.py serializes open shadow roots via native html.getHTML({ shadowRoots: roots }) in one round trip, walks shadow paths in NODE_AT_JS, walks assignedSlot in BOUNDS_JS, checks deep uniqueness in SUGGEST_LOCATORS_JS, and isolates labels/folding via _light_text/_tree_of/_in_tree.",
+          "c2_core": "7 files (+331/-38): playwright_page_source.py, playwright_find_element.py (2 lines), xpath_index.py (skip param), CLAUDE.md, shadow.html, test_playwright_journey.py, and 3-line unit fake update; every hunk serves shadow-DOM inspection.",
+          "c3_tests": "tests/integration/test_playwright_journey.py::test_mcp_lists_and_acts_on_elements_inside_shadow_roots and test_filtered_list_reads_a_shadow_buttons_text_from_its_own_tree drive real FastMCP build_server() + headless Chromium on shadow.html across nested roots, duplicate IDs, clipped slots, collisions, and live press/type/assert with zero mocks.",
+          "c5_autonomy": "884.patch has 1 squashed commit (b61d5670) authored by Purv Kabaria; contributor wrote all substantive code, review fixes, and tests.",
+          "c6_design_fit": "Extends shared WebDomInspector, BOUNDS_JS, SUGGEST_LOCATORS_JS, XPathIndex(skip=...), and both Playwright element sources with zero parallel paths and full backward compatibility; AppiumWeb clearly left as follow-up."
+        }
+      },
+      "score": 7.5,
+      "judgedAt": "2026-12-07"
     },
     {
       "number": 892,
@@ -673,6 +805,51 @@
       "judgedAt": "2026-12-04T05:05:00Z"
     },
     {
+      "number": 948,
+      "headSha": "2e5d4ac431dd5aa70ccd8c6b6b8edd88e1a27f7d",
+      "mergedAt": "2026-12-05",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Fixes #947. Shows exact before/after read counts (Press Element by text: 3 -> 1; Assert Presence by XPath: 2 -> 1) verified by new fake-Appium tests through the Optics facade that fail on main and pass on PR, plus a 3-screen polling test confirming 1 read per poll."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "Android/iOS (Appium)",
+        "Smart TV",
+        "CI runs & reports"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 3,
+        "q3": 1,
+        "q4": 2,
+        "sum": 8,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 2,
+        "c5_autonomy": 2,
+        "c6_design_fit": 2,
+        "sum": 12,
+        "multiplier": "exemplary",
+        "evidence": {
+          "c1_cause": "optics_framework/engines/drivers/appium_UI_helper.py::UIHelper.one_read() and UIHelper.read() hold an atomic (page_source, time_stamp, tree) triple per thread in threading.local() across nested blocks, clearing in finally at depth == 0 and never caching failed reads.",
+          "c2_core": "5 files (+114/-13): appium_UI_helper.py (+36/-5), appium_page_source.py (+23/-7), test_appium_page_source_reads.py (+50), fake_appium.py (+4/-1), and 1-line CLAUDE.md bullet; zero drive-by changes.",
+          "c3_tests": "tests/units/engines/elementsources/test_appium_page_source_reads.py drives the real Optics facade (press_element, assert_presence by text and XPath, and 3-screen polling) through real Appium + AppiumPageSource against fake_appium.AppiumServer asserting exact command counts with zero internal mocks.",
+          "c4_proof": "PR body presents exact before/after read-count table (3->1 text press, 2->1 XPath assert), cites #879's 240 ms/call measurement (~0.5 s saved per press), explains threading.local vs ContextVar, reports full pytest run (925 passed), lists Follow-ups (#960), and updates CLAUDE.md.",
+          "c5_autonomy": "948.patch contains 2 substantive commits (f5aaaafa +106/-8, b3545ef1 +17/-14) authored solely by Dake Rajkumar; commit 3 (2e5d4ac4) is only a 1-line post-rebase CLAUDE.md line-number adjustment.",
+          "c6_design_fit": "Composable UIHelper.one_read() context manager preserves all UIHelper signatures, falls back to nullcontext() without ui_helper, and benefits every Appium platform (Android, iOS, Smart TV) with zero parallel paths."
+        }
+      },
+      "score": 7.5,
+      "judgedAt": "2026-12-07"
+    },
+    {
       "number": 950,
       "headSha": "7291ae896d60e3cfbbce60905426ade3e7830a9f",
       "mergedAt": "2026-12-04T17:38:54Z",
@@ -893,6 +1070,47 @@
       "judgedAt": "2026-12-04T05:05:00Z"
     },
     {
+      "number": 1001,
+      "headSha": "0ed8f7b2c3522ca57e75da7e60bb717c15211e84",
+      "mergedAt": "2026-12-05",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Fixes #1000. Adds real headless Chrome Selenium journey test_a_press_at_a_point_reaches_an_svg_icon running Press By Percentage,50,50 on icons.html (<svg><rect id=\"icon\"/></svg>), which fails on main (element.click is not a function) and passes on PR."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "Web (Playwright/Selenium)"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 1,
+        "q3": 1,
+        "q4": 2,
+        "sum": 6,
+        "tier": "T1",
+        "weight": 3
+      },
+      "craft": {
+        "c1_cause": 1,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 2,
+        "c6_design_fit": 2,
+        "sum": 10,
+        "multiplier": "solid",
+        "evidence": {
+          "c2_core": "3 files (+29/-1): 7-line edit in optics_framework/engines/drivers/selenium.py::press_coordinates, 9-line journey test in test_selenium_journey.py, and 13-line fixture icons.html; zero unrelated edits.",
+          "c3_tests": "tests/integration/test_selenium_journey.py::test_a_press_at_a_point_reaches_an_svg_icon drives real run_project in headless Chrome against icons.html via Press By Percentage,50,50 and Assert Presence,Saved,2 with zero mocks.",
+          "c5_autonomy": "1001.patch has 1 commit (0ed8f7b2) authored solely by Ayush K.",
+          "c6_design_fit": "Localized cleanly to SeleniumDriver.press_coordinates (the only driver using JS elementFromPoint(...).click()) with full backward compatibility for HTML elements."
+        }
+      },
+      "score": 3,
+      "judgedAt": "2026-12-07"
+    },
+    {
       "number": 1009,
       "headSha": "7732723b3e2870a4708bd60c0dc5c47b9e7ce3f9",
       "mergedAt": "2026-12-04T07:20:33Z",
@@ -932,6 +1150,52 @@
       },
       "score": 6.0,
       "judgedAt": "2026-12-04T17:10:00Z"
+    },
+    {
+      "number": 1012,
+      "headSha": "f6d6a049053293bb09c8f1959b886963fa8f22bd",
+      "mergedAt": "2026-12-05",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Demonstrates why Execute Script with navigator.clipboard fails on main (NotAllowedError without permission grant and no secret masking), proves copy/paste E2E via run_project on real Chromium/WebKit (file:// & http://) and real Chrome/chromedriver, verifies Appium mobile, MCP secret recording, and remote host-clipboard refusal, and tracks Firefox in #1226 under ## Follow-ups."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "Android/iOS (Appium)",
+        "Web (Playwright/Selenium)",
+        "optics serve / mcp / AI agents",
+        "CLI / live / SDK"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 3,
+        "q3": 2,
+        "q4": 3,
+        "sum": 10,
+        "tier": "T3",
+        "weight": 10
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 2,
+        "c5_autonomy": 2,
+        "c6_design_fit": 2,
+        "sum": 12,
+        "multiplier": "exemplary",
+        "evidence": {
+          "c1_cause": "Origin-level implementation across DriverInterface.get_clipboard_text/set_clipboard_text/uses_host_clipboard, caller_policy.refuse_host_clipboard (E0501 over full InstanceFallback), Playwright._grant_clipboard/_allow_page_copies/_clear_clipboard (synthetic https://clipboard.optics.invalid/ route, bounded clear in finally), SeleniumDriver W3C setPermissions & fail-closed uses_host_clipboard, and E0106 on dead sessions across all three drivers.",
+          "c2_core": "All 21 files (+1509/-49) directly serve #829 and #971 across DriverInterface, ActionKeyword, Optics facade, caller_policy, agent_core, logging_config.is_secret_value, Appium/Playwright/Selenium drivers, clipboard.html fixture, tests, and CLAUDE.md with zero drive-by refactors.",
+          "c3_tests": "Real browser E2E journeys via run_project in test_playwright_journey.py (Chromium/WebKit, file/http) and test_selenium_journey.py (Chrome/chromedriver), plus Optics-facade fake-phone tests (test_clipboard_keywords.py) and agent secret-recording/replay tests (test_agent_clipboard_recording.py) with zero mock-mirroring.",
+          "c4_proof": "PR body includes detailed ## What, ## Why (Fixes #829, Fixes #971), 8 ## Non-obvious choices (including macOS pbpaste check), ## Validation with exact test names, 11 mutation-break checks, local pytest counts (957 unit, 41 Playwright, 9 Selenium), ## Follow-ups (#1226), and 24 updated CLAUDE.md anchors.",
+          "c5_autonomy": "1012.patch has 100% contributor authorship (Himanshu Chauhan <devhimanshuhc@gmail.com>, co-authored with Sanjana Bonagiri); zero maintainer code commits.",
+          "c6_design_fit": "Extends DriverInterface optional capabilities (_unsupported -> E0105, supports() hiding unsupported drivers in MCP), integrates with ActionKeyword/Optics facade/@fallback_params, caller_policy, agent_core.VALUE_PARAMS, and logging_config.is_secret_value."
+        }
+      },
+      "score": 12.5,
+      "judgedAt": "2026-12-07"
     },
     {
       "number": 1016,
@@ -1115,6 +1379,82 @@
       "judgedAt": "2026-12-04T17:10:00Z"
     },
     {
+      "number": 1032,
+      "headSha": "4374b0c888df9cb8bc4eeb6b45469c1fbcff95f8",
+      "mergedAt": "2026-12-05",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Closes generation failures for projects using Evaluate, Date Evaluate, and Read Data across modules (including inline refs and fallback-preserving locators), proven by generated pytest and Robot suites executed in real subprocesses (including real Chromium fallback click), leaving generic store_as out of scope (#1038)."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "CLI / live / SDK"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 1,
+        "q4": 2,
+        "sum": 7,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 1,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 2,
+        "c6_design_fit": 1,
+        "sum": 9,
+        "multiplier": "solid",
+        "evidence": {
+          "c2_core": "Tight 4-file diff (+329/-61 in generate.py, CLAUDE.md, test_generate.py, test_playwright_journey.py) where every hunk serves runtime variable resolution, inline rendering, SESSION_DATA seeding, Robot Optics.Evaluate qualification, and space escaping.",
+          "c3_tests": "Executes real generated pytest and Robot suites in subprocesses via test_playwright_journey.py::test_generated_suite_clicks_the_second_locator (real Chromium fallback click) and test_generate.py::test_generated_suite_uses_values_defined_during_execution, plus parametrized undefined-input spec table with zero mocks.",
+          "c5_autonomy": "1032.patch has 100% contributor authorship (Labish Bardiya <labishjain7@gmail.com>, 390/390 churn); zero maintainer code commits."
+        }
+      },
+      "score": 6,
+      "judgedAt": "2026-12-07"
+    },
+    {
+      "number": 1037,
+      "headSha": "12fc8dbf1735779130186b015598826380a9428b",
+      "mergedAt": "2026-12-05",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Redacts literal secrets, $from JSON secrets, and standard URL credentials in generated pytest/Robot config, preserves ${ENV_VAR} tokens, expands env vars at runtime via resolve_config_file(CONFIG), and adds --keep-secrets; _mask_url_secrets still leaks '#' passwords and ';' query suffixes."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "CLI / live / SDK"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 1,
+        "q4": 2,
+        "sum": 7,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 1,
+        "c2_core": 1,
+        "c3_tests": 1,
+        "c4_proof": 1,
+        "c5_autonomy": 1,
+        "c6_design_fit": 1,
+        "sum": 6,
+        "multiplier": "patchy",
+        "evidence": {}
+      },
+      "score": 3,
+      "judgedAt": "2026-12-07"
+    },
+    {
       "number": 1050,
       "headSha": "4bb78c0b4e57f8d7347606e8b88f46e99bc1a6bc",
       "mergedAt": "2026-12-04T07:20:33Z",
@@ -1243,6 +1583,49 @@
       },
       "score": 6.0,
       "judgedAt": "2026-12-04T05:05:00Z"
+    },
+    {
+      "number": 1060,
+      "headSha": "4bae906353362e355bcf995eb7dcb1a0c9583560",
+      "mergedAt": "2026-12-05",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Real Chromium E2E tests through run_project (both test_runner and pytest runners) verify traces are disabled by default, discarded on pass, and retained as valid ZIP archives with real goto/frame-snapshot events on failure (with or without Suite Teardown and across multi-context relaunches), with explicit ## Follow-ups (#1469, #1470)."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "Web (Playwright/Selenium)",
+        "CI runs & reports"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 2,
+        "q4": 3,
+        "sum": 9,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 2,
+        "c6_design_fit": 2,
+        "sum": 11,
+        "multiplier": "exemplary",
+        "evidence": {
+          "c1_cause": "Stages trace atomically (.partial -> .zip) in Playwright._stop_failure_trace under asyncio.timeout(TRACE_EXPORT_TIMEOUT_S) before _release_resources closes a context during teardown, adjusts launch_app/terminate budgets, validates non-bool trace_on_failure with E0501, and isolates per-driver finalizer errors in Session.finish_run_artifacts.",
+          "c2_core": "Focused 8-file diff (+314/-18 across driver_interface.py, session_manager.py, execution.py, playwright.py, config_usage.md, CLAUDE.md, and two test files) with zero drive-by edits.",
+          "c3_tests": "Real Chromium E2E tests in test_playwright_journey.py::test_browser_traces_are_retained_only_on_opted_in_failure (both runners, 4 states, inspecting trace.trace JSON inside ZIP), test_trace_export_timeout_still_closes_the_browser, and test_browser_relaunch_survives_trace_export_past_the_old_deadline, plus remote_caller/error-isolation unit tests.",
+          "c5_autonomy": "1060.patch has 100% contributor authorship (Labish Bardiya <labishjain7@gmail.com>, 332/332 churn); zero maintainer code commits.",
+          "c6_design_fit": "Extends DriverInterface with surface-agnostic start_run_artifacts(output_dir) and shared orchestration on Session so future surfaces (#1469) and drivers (#1470) reuse the same seam; defaults off and skips remote_caller sessions."
+        }
+      },
+      "score": 7.5,
+      "judgedAt": "2026-12-07"
     },
     {
       "number": 1062,
@@ -1882,6 +2265,48 @@
       "judgedAt": "2026-12-05T00:45:00Z"
     },
     {
+      "number": 1146,
+      "headSha": "2661d14bc5bce7e28d2c2375637f90e27ef36dd8",
+      "mergedAt": "2026-12-05",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Fixes #1131. Multi-engine Playwright SDK journey (test_element_scroll_uses_the_requested_axis + _point_scroll_journey) verifies horizontal & vertical scrolling/swiping across 13 container layouts plus coordinate and percentage swipes."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "Web (Playwright/Selenium)",
+        "Desktop / Electron"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 1,
+        "q4": 2,
+        "sum": 7,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 2,
+        "c6_design_fit": 1,
+        "sum": 10,
+        "multiplier": "solid",
+        "evidence": {
+          "c1_cause": "optics_framework/engines/drivers/playwright.py unifies swipe, swipe_percentage, swipe_element, and scroll on _scroll_delta, moves pointer to (x, y) before wheeling, scales percentage per axis, and scrolls candidates synchronously checking actual scrollLeft/scrollTop movement.",
+          "c2_core": "2 files (+132/-19): 33 production lines in playwright.py and 99 test lines in test_playwright_journey.py; zero drive-by edits.",
+          "c3_tests": "tests/integration/test_playwright_journey.py::test_element_scroll_uses_the_requested_axis (parametrized across JOURNEY_ENGINES) + _point_scroll_journey drive the real Optics SDK across 13 HTML layouts for all 4 keywords and directions with zero mocks.",
+          "c5_autonomy": "1146.patch has 1 commit (2661d14b) authored solely by Arpit Kumar Jaiswal (crediting #1144 for _scroll_delta)."
+        }
+      },
+      "score": 6,
+      "judgedAt": "2026-12-07"
+    },
+    {
       "number": 1156,
       "headSha": "734ffed69a586d9bc7b7c21dc57fb70b26fdc6d9",
       "mergedAt": "2026-12-04T07:51:45Z",
@@ -2432,6 +2857,46 @@
       "judgedAt": "2026-12-04T17:10:00Z"
     },
     {
+      "number": 1467,
+      "headSha": "4dc3944d1f4b9f5f98692ff0c97e5928344a78df",
+      "mergedAt": "2026-12-05",
+      "baseRefName": "feat/multi-device",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Before/after runs on real BrowserStack iPhone 15 Pro and Galaxy S25 + Pixel 9 plus 240+ black-box tests through run_project against a local HTTP hub (192/240 wrong on base, 0 wrong on branch) prove dropped JSON Wire sessions fail fast as E0106 instead of passing silently."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "Android/iOS (Appium)"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 1,
+        "q4": 2,
+        "sum": 7,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 1,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 2,
+        "c5_autonomy": 1,
+        "c6_design_fit": 1,
+        "sum": 9,
+        "multiplier": "solid",
+        "evidence": {
+          "c2_core": "Only 3 files changed (CLAUDE.md, optics_framework/engines/drivers/appium.py, tests/units/engines/drivers/test_appium_dropped_session.py); unused click_element catch reverted in commit 67ebebd6.",
+          "c3_tests": "tests/units/engines/drivers/test_appium_dropped_session.py (pytest.mark.black_box) drives run_project against a real ThreadingHTTPServer hub across 12 keywords x 8 drop shapes x per-command index plus launch/attach/404-DELETE terminate cases.",
+          "c4_proof": "PR body shows before/after BrowserStack iPhone 15 Pro and Galaxy S25 + Pixel 9 runs with hub logs/screenshots, 240-case table (192 wrong -> 0), explicit Merge Danger notes, and updated CLAUDE.md anchors for _HttpStatusErrorHandler."
+        }
+      },
+      "score": 6,
+      "judgedAt": "2026-12-07"
+    },
+    {
       "number": 1493,
       "headSha": "4d491bc70894feb040b316b1b2a9fa42e8414c6c",
       "mergedAt": "2026-12-04T22:38:20Z",
@@ -2514,6 +2979,177 @@
       "judgedAt": "2026-12-05T00:45:00Z"
     },
     {
+      "number": 1545,
+      "headSha": "b043ce303341a3f10fcc494d87fd8f6ad09da735",
+      "mergedAt": "2026-12-05",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": false,
+        "note": "Fails gate: claims Fixes #1543 and short-suite startup overhead reduction after pandas/pytest deferrals in flow_control.py, expression.py, and test_runnner.py were reverted with no ## Follow-ups filed; cites 1.48 s before-change import cost with no after-change measurement and never tests --version."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "CLI / live / SDK"
+      ],
+      "impact": {
+        "q1": 1,
+        "q2": 1,
+        "q3": 1,
+        "q4": 2,
+        "sum": 5,
+        "tier": "T1",
+        "weight": 3
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 1,
+        "c6_design_fit": 2,
+        "sum": 10,
+        "multiplier": "solid",
+        "evidence": {
+          "c1_cause": "Moves subcommand helper imports into each Command.execute() in optics_framework/helper/cli.py and handles dispatch-time ImportError via _abort_on_import_error(e, during_dispatch=True) in _run().",
+          "c2_core": "Minimal 3-file diff (+76/-19 across cli.py, test_cli.py, CLAUDE.md) with zero unrelated edits.",
+          "c3_tests": "tests/units/helpers/test_cli.py::test_help_works_without_loading_runner_dependencies spawns a fresh Python subprocess running cli.main with --help verifying exit 0 and absence of execute/pandas/pytest in sys.modules.",
+          "c6_design_fit": "Uses existing Command.execute dispatch seam and _abort_on_import_error/reinstall_guidance cleanly, preserving MissingExtraError handling and PEP 562 root lazy export."
+        }
+      },
+      "score": 3,
+      "judgedAt": "2026-12-07"
+    },
+    {
+      "number": 1559,
+      "headSha": "3180e1cc6a9c24c4283594dfa3dfa18b35ea394b",
+      "mergedAt": "2026-12-05",
+      "baseRefName": "feat/multi-device",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Before/after Chrome screenshots (/elements, /source), real React 19 controlled-form matrix across 8 endpoints/artifacts, Galaxy S23 mobile Chrome verification, multi-subscriber SSE frame counts, and real-browser integration tests prove both password masking and per-subscriber workspace streaming."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "Web (Playwright/Selenium)",
+        "Android/iOS (Appium)",
+        "optics serve / mcp / AI agents",
+        "CI runs & reports"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 1,
+        "q4": 3,
+        "sum": 8,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 1,
+        "c3_tests": 2,
+        "c4_proof": 2,
+        "c5_autonomy": 1,
+        "c6_design_fit": 2,
+        "sum": 10,
+        "multiplier": "solid",
+        "evidence": {
+          "c1_cause": "Both bugs fixed at origin: masked_page() in playwright_page_source.py masks filled password inputs (including >255-deep lxml-truncated trees) at the HTML parse boundary across all 5 web sources, and expose_api.py removes module-level workspace_hashes for subscriber-local last_hash.",
+          "c3_tests": "tests/integration/test_typed_password.py drives real Chrome via Playwright and Selenium through TestClient(expose_api.app) (including 300-level deep DOM); test_workspace_stream.py drives live uvicorn SSE with concurrent/reconnecting subscribers; test_appium_web_context.py covers AppiumWeb.",
+          "c4_proof": "PR body provides before/after Chrome screenshots, 8-row React 19.3.1 matrix, Galaxy S23 BrowserStack mobile Chrome table, 4-subscriber SSE frame-count table with mutation check, Merge Danger notes, and updated CLAUDE.md anchors.",
+          "c6_design_fit": "masked_page() sits in the shared web DOM module and wires uniformly into PlaywrightPageSource, PlaywrightFindElement, SeleniumPageSource, SeleniumFindElement, and AppiumWeb with zero parallel paths; workspace_generator drops global state."
+        }
+      },
+      "score": 6,
+      "judgedAt": "2026-12-07"
+    },
+    {
+      "number": 1566,
+      "headSha": "f38cbe4d7134daa5e1ab33e3664d75748ec72d60",
+      "mergedAt": "2026-12-05",
+      "baseRefName": "feat/multi-device",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Measured on real BrowserStack App Automate (Galaxy S23, Pixel 8, iPhone 15): wall time fell 50.2s -> 39.1s (-22.1%), unused queued sessions fell 1 -> 0, killed-worker sessions released within 40s, and lost-device failover reassigned cleanly; verified E2E via run_pool against stateful fake BrowserStack HTTP server."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "Android/iOS (Appium)",
+        "CI runs & reports",
+        "CLI / live / SDK"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 2,
+        "q4": 2,
+        "sum": 8,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 1,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 2,
+        "c5_autonomy": 1,
+        "c6_design_fit": 1,
+        "sum": 9,
+        "multiplier": "solid",
+        "evidence": {
+          "c2_core": "All 15 changed files directly serve BrowserStack device leasing: LeaseConfig, E0107/E0108, Broker (helper/lease_broker.py), Provider/WebDriverProvider/BrowserStack (helper/leases/), pool/worker session tracking, CLAUDE.md, and test_device_lease.py.",
+          "c3_tests": "tests/units/helpers/test_device_lease.py (pytest.mark.black_box) runs real multi-process run_pool against a stateful local ThreadingHTTPServer emulating BrowserStack plan.json, devices.json, sessions/*.json, and WebDriver /session lifecycle.",
+          "c4_proof": "PR body includes real BrowserStack App Automate screenshots (Galaxy S23, Pixel 8, iPhone 15), before/after metrics table (50.2s -> 39.1s, 1 -> 0 queued, killed-worker cleanup, lost-device failover), Merge Danger calls, and updated CLAUDE.md anchors."
+        }
+      },
+      "score": 6,
+      "judgedAt": "2026-12-07"
+    },
+    {
+      "number": 1578,
+      "headSha": "dc34d9c48b622e4bec1920f702ffc7fea3b0549a",
+      "mergedAt": "2026-12-05",
+      "baseRefName": "feat/multi-device",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Demonstrated unrecognized --repeat on base; proven on branch across 4 unseeded randomized-race projects x 3 runs each (naming timing, network, screen state, and device with exact Holm-adjusted p <= 0.05), real Android 14 emulator Appium run, and 45 real-Chrome integration tests covering single, pytest, pool, and SIGTERM flows."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "CLI / live / SDK",
+        "CI runs & reports",
+        "Web (Playwright/Selenium)",
+        "Android/iOS (Appium)"
+      ],
+      "impact": {
+        "q1": 3,
+        "q2": 3,
+        "q3": 2,
+        "q4": 3,
+        "sum": 11,
+        "tier": "T3",
+        "weight": 10
+      },
+      "craft": {
+        "c1_cause": 1,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 2,
+        "c5_autonomy": 1,
+        "c6_design_fit": 2,
+        "sum": 10,
+        "multiplier": "solid",
+        "evidence": {
+          "c2_core": "All 24 files directly support --repeat execution, step observation (repeat_trace.py, driver hooks), split/cause analysis (flaky_runs.py, flaky_causes.py), report/CLI output, layer rules, CLAUDE.md, and tests; --repeat 1 leaves existing path untouched.",
+          "c3_tests": "tests/integration/test_repeat_runs.py (649 lines, 45 passing real-Chrome tests) drives run_project (single & pytest), run_pool, and real CLI subprocesses with SIGTERM, verifying split detection, secret-free state capture, and infrastructure-failure handling.",
+          "c4_proof": "PR body shows exact base vs branch CLI output, 4 unseeded randomized-race projects x 3 runs each with exact Holm-adjusted p-values and split steps, real Android 14 emulator Appium run, architecture diagram, and updated CLAUDE.md anchors.",
+          "c6_design_fit": "Extends DriverInterface with enable_repeat_observation() and observe_repeat_step() across Playwright, Selenium, and Appium; works across TestRunner, PytestRunner, and run_pool; reuses helper/pool_report.py with --repeat 1 backward compatibility."
+        }
+      },
+      "score": 10,
+      "judgedAt": "2026-12-07"
+    },
+    {
       "number": 1591,
       "headSha": "ae66d064771a095f9bb8eb9d530cd580eb7ad435",
       "mergedAt": "2026-12-04T23:33:15Z",
@@ -2558,54 +3194,184 @@
       },
       "score": 12.5,
       "judgedAt": "2026-12-05T00:45:00Z"
+    },
+    {
+      "number": 1648,
+      "headSha": "21e3e555c78757bc45b9148fe6006064ca675bbe",
+      "mergedAt": "2026-12-05",
+      "baseRefName": "main",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Proves stalled browser.close() fails on main with E0102 and passes here via real-Chromium run_project regression test (and SIGSTOP check on Chromium/WebKit), reduces frames.html flake 1/15 -> 0/80 locally, and bounds hung Selenium test pageLoad 300s -> 30s."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "Web (Playwright/Selenium)"
+      ],
+      "impact": {
+        "q1": 1,
+        "q2": 1,
+        "q3": 1,
+        "q4": 2,
+        "sum": 5,
+        "tier": "T1",
+        "weight": 3
+      },
+      "craft": {
+        "c1_cause": 2,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 0,
+        "c6_design_fit": 2,
+        "sum": 9,
+        "multiplier": "solid",
+        "evidence": {
+          "c1_cause": "Playwright._close_browser bounds browser.close() to half action_timeout_ms and Playwright.terminate passes timeout_s=self._call_budget_s(self.DRIVER_EXIT_S) so pw.stop() keeps its 30s shutdown window; frames.html removes double iframe navigation at origin.",
+          "c2_core": "Compact 5-file diff (+54/-9 across playwright.py, test_playwright_journey.py, test_selenium_journey.py, frames.html, CLAUDE.md) strictly scoped to the three #1630 flaky journeys.",
+          "c3_tests": "tests/integration/test_playwright_journey.py::test_a_browser_that_never_answers_close_still_ends_the_run runs real Chromium through run_project, stalls clipboard cleanup and Browser.close via asyncio.Event().wait(), fails with E0102 on main, and passes on PR.",
+          "c6_design_fit": "Extends Playwright._call_budget_s and _cleanup_resources/_close_browser cleanly without changing Selenium user defaults and explains why the teardown bound is Playwright-specific."
+        }
+      },
+      "score": 3,
+      "judgedAt": "2026-12-07"
+    },
+    {
+      "number": 1680,
+      "headSha": "fafff39c4d2a8386fe57dd80b9967af32c2675b9",
+      "mergedAt": "2026-12-05",
+      "baseRefName": "feat/multi-device",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Before/after screenshots on saucedemo, TodoMVC, and MCP show empirical candidate survival/uniqueness ranking versus unmeasured locators on base, backed by real-Chrome integration tests (test_locator_checks.py) and unit tests (test_locator_checks_unit.py)."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "optics serve / mcp / AI agents",
+        "Web (Playwright/Selenium)"
+      ],
+      "impact": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 1,
+        "q4": 2,
+        "sum": 7,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 1,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 1,
+        "c5_autonomy": 0,
+        "c6_design_fit": 1,
+        "sum": 7,
+        "multiplier": "solid",
+        "evidence": {
+          "c2_core": "Final merged diff (15 files) strictly covers DriverInterface.vary_screen (Playwright), locator_checks.py, locator_routes.py, expose_api.py route wiring, mcp_server.py locators resource, web page_source count(), screen_snapshot.py window_bounds, check_layers.py, CLAUDE.md, and locator tests.",
+          "c3_tests": "tests/integration/test_locator_checks.py drives real Chrome + TestClient(expose_api.app) + MCP resource against live HTTP fixtures verifying survival ranking, fallback lists, screen variation undo, and scroll restoration, paired with test_locator_checks_unit.py."
+        }
+      },
+      "score": 6,
+      "judgedAt": "2026-12-07"
+    },
+    {
+      "number": 1683,
+      "headSha": "20bf7a159228938e074b3e0ad3ca6ba0d72c1a29",
+      "mergedAt": "2026-12-05",
+      "baseRefName": "feat/multi-device",
+      "verifiedSolved": {
+        "pass": true,
+        "note": "Measured optics live /save rewriting existing BOM/CRLF/YAML files on base; proven on branch via real-Chrome /builder E2E test picking elements, measuring locators, saving byte-preserving edits via POST /v1/project/edits, and running optics execute on the saved project (exit 0, password masked), plus 27/27 mutation-tested guards."
+      },
+      "duplicateOf": null,
+      "surfaces": [
+        "optics serve / mcp / AI agents",
+        "CLI / live / SDK"
+      ],
+      "impact": {
+        "q1": 3,
+        "q2": 2,
+        "q3": 2,
+        "q4": 2,
+        "sum": 9,
+        "tier": "T2",
+        "weight": 6
+      },
+      "craft": {
+        "c1_cause": 1,
+        "c2_core": 2,
+        "c3_tests": 2,
+        "c4_proof": 2,
+        "c5_autonomy": 1,
+        "c6_design_fit": 1,
+        "sum": 9,
+        "multiplier": "solid",
+        "evidence": {
+          "c2_core": "All 12 changed files directly support the visual builder and stateless project_edit pipeline (builder.py, builder_page/*, project_edit.py, expose_api.py route registration, shared execute.py loaders + compose_yaml, CLAUDE.md, and tests).",
+          "c3_tests": "tests/integration/test_builder_page.py drives real /builder in Chrome against live uvicorn optics serve (running saved suite via optics execute, testing Web Locks & external-edit refusal, and stale-preview invalidation), paired with 27/27 mutation-tested round-trip specs in test_project_edits.py.",
+          "c4_proof": "PR body quantifies optics live /save file corruption on base (8/8 CSV lines rewritten, BOM dropped, YAML ignored), supplies saucedemo/React recordings, documents 27/27 mutation-test results, lists follow-ups, and updates CLAUDE.md anchors."
+        }
+      },
+      "score": 6,
+      "judgedAt": "2026-12-07"
     }
   ],
   "spotlights": [
     {
-      "pr": 1016,
-      "user": "darved2305",
-      "headline": "Parallel & sharded multi-device execution",
-      "solved": "Adds optics execute --on and --split to run one suite across a pool of devices simultaneously or shard cases over a queue, with lost-device recovery, Wait For Devices / Check Across Devices, and cross-platform pipe shutdown (#1091).",
-      "surfaces": "Android/iOS, Web, Smart TV, BLE, Desktop, CI reports, CLI/SDK",
-      "where": "Staged in #811 (feat/multi-device)",
-      "stagedIn": 811,
-      "daily": "Cuts multi-device lab and CI runtimes proportionally to pool size, unblocks Windows multi-device runs, and releases sessions in milliseconds on cancel."
-    },
-    {
       "pr": 950,
       "user": "yuvrajtiwary-bitmesraece",
       "headline": "Long Press Element & Drag Element across all four drivers",
-      "solved": "Adds Long Press Element and Drag Element across Appium (mobile and desktop), Playwright, Selenium, and BLE, wired through the full locator ladder, popup guard, SDK, and MCP agent refs.",
-      "surfaces": "Android/iOS, Web, Smart TV, BLE, Desktop, serve / MCP / AI agents, CLI/SDK",
-      "where": "Merged to main",
-      "daily": "Unlocks context menus, selection modes, and locator- or image-based drag-and-drop without brittle coordinate swipes."
+      "solved": "Adds native long-press and drag-to-element/offset gestures through one shared DriverInterface contract across Appium, Playwright, Selenium, and BLE HID.",
+      "surfaces": "Android/iOS, Web, Smart TV, BLE, Desktop/Electron, CLI & MCP",
+      "daily": "Unlocks context menus, sliders, and drag-and-drop workflows on every device without driver-specific workarounds.",
+      "where": "Merged to main"
+    },
+    {
+      "pr": 1016,
+      "user": "darved2305",
+      "headline": "Parallel & sharded multi-device execution (now on main)",
+      "solved": "Lets optics execute --on run one suite across a pool of Android, iOS, web, TV, and BLE devices with sharding, cross-device coordination, and merged JUnit/HTML reports \u2014 now landed on main via #811 alongside --repeat flake forensics (#1578).",
+      "surfaces": "Android/iOS, Web, Smart TV, BLE, Desktop/Electron, CI reports & CLI",
+      "daily": "Cuts multi-device suite runtimes proportionally to pool size and removes hand-rolled shell fan-out scripts.",
+      "where": "Merged to main via #811"
     },
     {
       "pr": 1591,
       "user": "MJdevs2710",
       "headline": "Get Logs across Appium mobile/TV & web browsers",
-      "solved": "Reads app-scoped Android/Android TV logcat and iOS syslog/crash reports (20 KB backtraces) via Appium alongside browser console and page errors on Playwright and Selenium (#1493), with secret masking and newest-first MCP replies.",
-      "surfaces": "Android/iOS, Smart TV, Web, serve / MCP / AI agents, CLI/SDK",
-      "where": "Merged to main",
-      "daily": "Lets QA engineers and AI agents diagnose silent browser errors and remote-device crashes directly inside Optics without adb."
+      "solved": "Ships app-scoped Android/TV logcat, iOS syslog/crash logs (#1591), and Playwright/Selenium console & network logs (#1493) with secret masking across CLI, SDK, and MCP.",
+      "surfaces": "Android/iOS, Web, Smart TV, CLI & optics serve/MCP",
+      "daily": "Gives QA engineers and AI agents live device and browser logs on failure without leaving the suite or leaking secrets.",
+      "where": "Merged to main"
     },
     {
       "pr": 1137,
       "user": "Margesh06",
       "headline": "Mask Invoke API secrets across every log & report",
-      "solved": "Automatically registers tokens, passwords, credential headers, form tokens, and cookies learned by Invoke API as session secrets and removes the raw session-elements debug dump.",
-      "surfaces": "CI reports, serve / MCP / AI agents, CLI/SDK",
-      "where": "Merged to main",
-      "daily": "Stops accidental token and password leaks in CI artifacts (27 raw leaks in the DummyJSON docs suite dropped to zero) while keeping ordinary log fields readable."
+      "solved": "Stops auth tokens, API keys, and credentials extracted by Invoke API from leaking into console logs, JUnit XML, HTML reports, execution_output, and MCP responses.",
+      "surfaces": "CLI, CI reports & optics serve/MCP",
+      "daily": "Makes authenticated API-backed test suites safe to run in shared CI pipelines and review in public build artifacts.",
+      "where": "Merged to main"
     },
     {
       "pr": 853,
       "user": "anuj-kumary",
       "headline": "Playwright iframe locating, listing & page source",
-      "solved": "Lets Playwright sessions and MCP tools find, click, read, and list elements inside nested and cross-origin iframes automatically \u2014 or target frames explicitly with frame=A >> frame=B >> target.",
-      "surfaces": "Web (Playwright), serve / MCP / AI agents",
-      "where": "Merged to main",
-      "daily": "Existing web suites work inside payment, auth, and checkout iframes with zero locator rewrites, and visibility checks clip accurately through every enclosing frame."
+      "solved": "Pierces nested and cross-origin iframes transparently during element locating, MCP screen inspection, and page source capture.",
+      "surfaces": "Web (Playwright) & optics serve/MCP",
+      "daily": "Unblocks embedded payment widgets, auth modals, and third-party web frames without brittle manual frame switching.",
+      "where": "Merged to main"
+    },
+    {
+      "pr": 1012,
+      "user": "devhimanshuhc",
+      "headline": "Clipboard read & write across mobile, web & MCP",
+      "solved": "Adds Get Clipboard Text and Set Clipboard Text across Appium, Playwright (Chromium/WebKit), and Selenium (Chrome), with secret masking and a fail-closed boundary that blocks remote callers from touching a host clipboard.",
+      "surfaces": "Android/iOS, Web (Playwright & Selenium), CLI & optics serve/MCP",
+      "daily": "Unblocks copy-link, OTP, and share-code test flows natively while preventing remote serve/MCP sessions from reading server host clipboards.",
+      "where": "Merged to main"
     }
   ],
   "craftLeaders": [
@@ -2672,6 +3438,18 @@
     {
       "user": "SAIF879",
       "note": "Added Rotate Device and Send App To Background (#1062) on the DriverInterface optional-capability seam with @supported_on(*MOBILE), Optics facade journeys for Android and iOS, and MCP catalogue filtering."
+    },
+    {
+      "user": "devhimanshuhc",
+      "note": "12/12 craft on #1012 \u2014 mobile, web & MCP clipboard with fail-closed remote host-clipboard boundary and real-browser E2E journeys."
+    },
+    {
+      "user": "Purv-Kabaria",
+      "note": "11/12 craft on #884 \u2014 single-round-trip open shadow DOM listing and acting across Playwright, Electron, and FastMCP."
+    },
+    {
+      "user": "RajkumarDake",
+      "note": "12/12 craft on #948 \u2014 thread-local atomic UIHelper.one_read() cutting Appium page-source calls 3->1 in 59 lines with zero internal mocks."
     }
   ]
 }

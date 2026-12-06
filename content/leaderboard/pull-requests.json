@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-05",
-  "window": "1–5 Dec 2026",
-  "developers": 262,
-  "raised": 494,
-  "openTotal": 274,
+  "updated": "2026-12-06",
+  "window": "1–6 Dec 2026",
+  "developers": 274,
+  "raised": 560,
+  "openTotal": 316,
   "pullRequests": [
     {
       "user": "anuj-kumary",
@@ -38,12 +38,36 @@
       "headSha": "538b46d9866248cdc2819b5581cf525fcc6b329a"
     },
     {
+      "user": "parthchilwerwar",
+      "pr": 875,
+      "title": "fix(csv): keep a param on its own column when a cell before it is empty",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-06",
+      "headSha": "c8612108e251ded1d6882c6f1884d2d42d5b7510"
+    },
+    {
       "user": "vkkumars1",
       "pr": 882,
       "title": "feat(output): show how long each step looked with each locate strategy",
       "baseRefName": "main",
       "mergedAt": "2026-12-03",
       "headSha": "74b89577e1403d18a60c58690188238e8e48d915"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 883,
+      "title": "feat(playwright): wait for a page's network response and check its body",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-05",
+      "headSha": "73b51aece3de0ab0b5927f02f6eec742853760de"
+    },
+    {
+      "user": "Purv-Kabaria",
+      "pr": 884,
+      "title": "fix(web): list the elements inside open shadow roots",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-05",
+      "headSha": "b61d5670998bdba4a17a28ae301488c45246a83e"
     },
     {
       "user": "haybraham360",
@@ -134,6 +158,14 @@
       "headSha": "54f6578444468eadc8c519a7c33a4adabba57bd6"
     },
     {
+      "user": "RajkumarDake",
+      "pr": 948,
+      "title": "perf(appium): read the page source once per look",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-05",
+      "headSha": "2e5d4ac431dd5aa70ccd8c6b6b8edd88e1a27f7d"
+    },
+    {
       "user": "yuvrajtiwary-bitmesraece",
       "pr": 950,
       "title": "feat(keywords): add Long Press Element and Drag Element",
@@ -174,6 +206,14 @@
       "headSha": "46553e268e6c05d8550c8847e7e246fc684a06ff"
     },
     {
+      "user": "Ayush277",
+      "pr": 1001,
+      "title": "fix(selenium): press an SVG node at a point",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-05",
+      "headSha": "0ed8f7b2c3522ca57e75da7e60bb717c15211e84"
+    },
+    {
       "user": "kunalgoesbyken",
       "pr": 1009,
       "title": "fix(serve): pass an omitted optional param as None, not the string \"None\"",
@@ -182,13 +222,21 @@
       "headSha": "7732723b3e2870a4708bd60c0dc5c47b9e7ce3f9"
     },
     {
+      "user": "devhimanshuhc",
+      "pr": 1012,
+      "title": "feat: read and set the clipboard in web sessions (Playwright and Selenium)",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-05",
+      "headSha": "f6d6a049053293bb09c8f1959b886963fa8f22bd"
+    },
+    {
       "user": "darved2305",
       "pr": 1016,
       "title": "feat(execute): run one suite on several devices at once",
       "baseRefName": "feat/multi-device",
       "mergedAt": "2026-12-01",
       "headSha": "386aad6ff4d09d51dd70ed2507097318b0790d66",
-      "stagedIn": 811
+      "landedIn": 811
     },
     {
       "user": "vinay7376",
@@ -215,6 +263,22 @@
       "headSha": "089f71231c163d5795e5217e694f40074b5b9c95"
     },
     {
+      "user": "labishbardiya",
+      "pr": 1032,
+      "title": "fix(generate): resolve runtime variables in generated suites",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-05",
+      "headSha": "4374b0c888df9cb8bc4eeb6b45469c1fbcff95f8"
+    },
+    {
+      "user": "vinay7376",
+      "pr": 1037,
+      "title": "fix(generate): redact secret capabilities and expand env vars at runtime",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-05",
+      "headSha": "12fc8dbf1735779130186b015598826380a9428b"
+    },
+    {
       "user": "vinay7376",
       "pr": 1050,
       "title": "fix(drivers): raise E0105 and report unsupported for unimplemented web driver actions",
@@ -237,6 +301,14 @@
       "baseRefName": "main",
       "mergedAt": "2026-12-03",
       "headSha": "38075c8662f6e6e893cb7e6e96dd94bde168ee4e"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 1060,
+      "title": "feat(playwright): retain traces for failed browser runs",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-05",
+      "headSha": "4bae906353362e355bcf995eb7dcb1a0c9583560"
     },
     {
       "user": "SAIF879",
@@ -277,7 +349,7 @@
       "baseRefName": "feat/multi-device",
       "mergedAt": "2026-12-02",
       "headSha": "414da776aebc56e1c17f0d7e09eb2c3b82c63f43",
-      "stagedIn": 811
+      "landedIn": 811
     },
     {
       "user": "Prem790",
@@ -358,6 +430,14 @@
       "baseRefName": "main",
       "mergedAt": "2026-12-04",
       "headSha": "39d848b0bb11c7776b3fdc0de34b6aa44966b108"
+    },
+    {
+      "user": "arpitkjaiswal",
+      "pr": 1146,
+      "title": "fix(playwright): scroll element containers on the requested axis",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-05",
+      "headSha": "2661d14bc5bce7e28d2c2375637f90e27ef36dd8"
     },
     {
       "user": "Shalini-190",
@@ -464,6 +544,15 @@
       "headSha": "3387397a00140d3ff314995195c70da67a876cb0"
     },
     {
+      "user": "darved2305",
+      "pr": 1467,
+      "title": "fix(appium): fail a step whose command the hub answered with an error that has no W3C error key",
+      "baseRefName": "feat/multi-device",
+      "mergedAt": "2026-12-05",
+      "headSha": "4dc3944d1f4b9f5f98692ff0c97e5928344a78df",
+      "landedIn": 811
+    },
+    {
       "user": "MJdevs2710",
       "pr": 1493,
       "title": "feat(keywords): read browser logs with Get Logs",
@@ -480,45 +569,223 @@
       "headSha": "71532cb16bee7485b120f48f0833f070834f5cc0"
     },
     {
+      "user": "addu2612",
+      "pr": 1545,
+      "title": "perf(cli): reduce startup overhead for short suites",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-05",
+      "headSha": "b043ce303341a3f10fcc494d87fd8f6ad09da735"
+    },
+    {
+      "user": "darved2305",
+      "pr": 1559,
+      "title": "fix(serve): mask typed passwords and send every stream subscriber the current screen",
+      "baseRefName": "feat/multi-device",
+      "mergedAt": "2026-12-05",
+      "headSha": "3180e1cc6a9c24c4283594dfa3dfa18b35ea394b",
+      "landedIn": 811
+    },
+    {
+      "user": "darved2305",
+      "pr": 1566,
+      "title": "feat(pool): lease BrowserStack App Automate devices",
+      "baseRefName": "feat/multi-device",
+      "mergedAt": "2026-12-05",
+      "headSha": "f38cbe4d7134daa5e1ab33e3664d75748ec72d60",
+      "landedIn": 811
+    },
+    {
+      "user": "darved2305",
+      "pr": 1578,
+      "title": "feat(execute): find why a test is flaky by running it N times across the pool (--repeat)",
+      "baseRefName": "feat/multi-device",
+      "mergedAt": "2026-12-05",
+      "headSha": "dc34d9c48b622e4bec1920f702ffc7fea3b0549a",
+      "landedIn": 811
+    },
+    {
       "user": "MJdevs2710",
       "pr": 1591,
       "title": "feat(appium): read logcat, syslog and crash logs through Get Logs",
       "baseRefName": "main",
       "mergedAt": "2026-12-04",
       "headSha": "ae66d064771a095f9bb8eb9d530cd580eb7ad435"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 1648,
+      "title": "fix(playwright): end the run when the browser never answers a close, and steady three flaky journeys",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-05",
+      "headSha": "21e3e555c78757bc45b9148fe6006064ca675bbe"
+    },
+    {
+      "user": "darved2305",
+      "pr": 1680,
+      "title": "feat(serve): measure which locators of one element keep finding it, in optics serve and MCP",
+      "baseRefName": "feat/multi-device",
+      "mergedAt": "2026-12-05",
+      "headSha": "fafff39c4d2a8386fe57dd80b9967af32c2675b9",
+      "landedIn": 811
+    },
+    {
+      "user": "darved2305",
+      "pr": 1683,
+      "title": "feat(serve): build a test by pointing at the live screen and save it into the project's own files",
+      "baseRefName": "feat/multi-device",
+      "mergedAt": "2026-12-05",
+      "headSha": "20bf7a159228938e074b3e0ad3ca6ba0d72c1a29",
+      "landedIn": 811
     }
   ],
   "openCounts": {
+    "addu2612": 1,
     "AnkitJhadev": 1,
     "anuj-kumary": 4,
     "athul-22": 1,
-    "darved2305": 4,
-    "haybraham360": 2,
+    "Ayush277": 5,
+    "darved2305": 1,
+    "devhimanshuhc": 1,
+    "haybraham360": 3,
     "httpsyash": 2,
     "kunalgoesbyken": 1,
-    "labishbardiya": 7,
-    "Margesh06": 9,
+    "labishbardiya": 8,
+    "Margesh06": 8,
     "Mayank21222": 2,
-    "MJdevs2710": 9,
+    "MJdevs2710": 12,
     "moah0911": 1,
     "Nisarg7823": 1,
+    "parthchilwerwar": 1,
     "Parthiban1805": 1,
     "Pr1ncePS2002": 1,
     "pranavkrishnadanda": 1,
     "Prem790": 1,
+    "Purv-Kabaria": 1,
     "rajofearth": 8,
     "sarcasticpanda": 3,
     "SaudSatopay": 3,
     "Shalini-190": 4,
+    "SohanKsheersagar": 2,
     "surajbhanjani": 2,
+    "SyedMoin-lab": 5,
     "Vedant817": 2,
-    "vinay7376": 1,
-    "yuvrajtiwary-bitmesraece": 3
+    "yuvrajtiwary-bitmesraece": 4
   },
   "maintainers": [
     {
       "user": "chinmayajha",
       "pulls": [
+        {
+          "pr": 1782,
+          "title": "feat(tn3270): drive a mainframe over TN3270",
+          "baseRefName": "feat/multi-device",
+          "mergedAt": "2026-12-06",
+          "landedIn": 811
+        },
+        {
+          "pr": 1755,
+          "title": "fix: get feat/multi-device's pytest green on ubuntu, macOS and Windows",
+          "baseRefName": "feat/multi-device",
+          "mergedAt": "2026-12-06",
+          "landedIn": 811
+        },
+        {
+          "pr": 1754,
+          "title": "build(deps): refresh poetry.lock content hash after rebase onto feat/multi-device",
+          "baseRefName": "feat/mainframe-automation",
+          "mergedAt": "2026-12-06"
+        },
+        {
+          "pr": 1742,
+          "title": "fix(captures): name every screenshot with one time stamp and its lookup",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-06"
+        },
+        {
+          "pr": 1741,
+          "title": "fix(tn3270): find a phrase across fields, name aid_timeout_ms, and give serve refusals their own hints",
+          "baseRefName": "feat/mainframe-automation",
+          "mergedAt": "2026-12-06"
+        },
+        {
+          "pr": 1740,
+          "title": "fix(locators): report a locator a source refuses as E0205, not E0201",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-06"
+        },
+        {
+          "pr": 1739,
+          "title": "fix(pool): meet at a check's rule as written, not as each device fills it in",
+          "baseRefName": "feat/multi-device",
+          "mergedAt": "2026-12-06",
+          "landedIn": 811
+        },
+        {
+          "pr": 1734,
+          "title": "fix(popups): try the popup rules while an assertion waits",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-06"
+        },
+        {
+          "pr": 1733,
+          "title": "fix(verifier): stop an invisible check from matching a near spelling",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-06"
+        },
+        {
+          "pr": 1732,
+          "title": "fix(dry_run): check the modules Execute Module and Run Loop run",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-06"
+        },
+        {
+          "pr": 1691,
+          "title": "fix(tn3270): fix auto-skip overflow, default API json body, DNS pin test, and shared URL parser",
+          "baseRefName": "feat/mainframe-automation",
+          "mergedAt": "2026-12-05"
+        },
+        {
+          "pr": 1688,
+          "title": "fix(mainframe): resolve security, transport, popup chaining, routing, helper, and test findings",
+          "baseRefName": "feat/mainframe-automation",
+          "mergedAt": "2026-12-05"
+        },
+        {
+          "pr": 1684,
+          "title": "fix(popup): treat changed popup text as dismissal for chained mainframe prompts",
+          "baseRefName": "feat/mainframe-automation",
+          "mergedAt": "2026-12-05"
+        },
+        {
+          "pr": 1681,
+          "title": "feat(tn3270): add runnable mainframe sample template, E2E journey test, and research docs",
+          "baseRefName": "feat/mainframe-automation",
+          "mergedAt": "2026-12-05"
+        },
+        {
+          "pr": 1679,
+          "title": "feat(tn3270): harden remote security and wire CLI, doctor, onboarding, and MCP surfaces",
+          "baseRefName": "feat/mainframe-automation",
+          "mergedAt": "2026-12-05"
+        },
+        {
+          "pr": 1669,
+          "title": "feat(tn3270): add PF-key/region/value locators, popup key handling, and plain-text API",
+          "baseRefName": "feat/mainframe-automation",
+          "mergedAt": "2026-12-05"
+        },
+        {
+          "pr": 1661,
+          "title": "feat(tn3270): add pure-Python TN3270E driver, screen source, and wire E2E",
+          "baseRefName": "feat/mainframe-automation",
+          "mergedAt": "2026-12-05"
+        },
+        {
+          "pr": 1659,
+          "title": "fix(serve): enforce remote caller target policy and safe redirects in Invoke API",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-05"
+        },
         {
           "pr": 1423,
           "title": "refactor(errors): keep the docs page of an error code on its ErrorSpec",
@@ -548,13 +815,19 @@
           "title": "fix: review fixes for the devices block",
           "baseRefName": "feat/multi-device",
           "mergedAt": "2026-12-01",
-          "stagedIn": 811
+          "landedIn": 811
         },
         {
           "pr": 828,
           "title": "fix: desktop text, step values and caption fields",
           "baseRefName": "main",
           "mergedAt": "2026-12-01"
+        },
+        {
+          "pr": 811,
+          "title": "feat: run one test case on several devices, and drive a mainframe over TN3270",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-06"
         }
       ]
     },
